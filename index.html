@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="สำรวจอวัยวะและเรียนรู้ว่าร่างกายย่อยอาหาร ดูดซึมสารอาหาร ใช้พลังงาน และกำจัดของเสียอย่างไร">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>สำรวจร่างกายมนุษย์</title>
+  <script src="./food-effects.js?v=ee784d492d" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=cee530dd0e">
+  <script src="./anatomy-art.js?v=b984a24167" defer></script>
+  <script src="./app.js?v=6d718e01f9" defer></script>
+  <script src="./lessons.js?v=ba3ae536b8" defer></script>
+  <script src="./journey.js?v=9b5351b760" defer></script>
+  <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
+  <script src="./walkthrough.js?v=4c1cd0bad1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>กายวิภาคมนุษย์</span>
+      </a>
+      <nav aria-label="เมนูหลัก">
+        <a href="./index.html" aria-current="page">แผนที่อวัยวะ</a>
+        <a href="./summary.html">สรุปเนื้อหา <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">สำรวจร่างกายมนุษย์</h1>
+      <p>ตามรอยอาหารหนึ่งคำ ตั้งแต่ร่างกายเริ่มเตรียมตัว ไปจนถึงการใช้สารอาหารและกำจัดของเสีย</p>
+    </section>
+
+    <nav class="lesson-navigation" aria-label="เลือกหัวข้อบทเรียน">
+      <a href="#journey" data-lesson="journey" aria-current="true">ร่างกายจัดการอาหารยังไง</a>
+      <a href="#food-effects" data-lesson="food-effects">อาหารส่งผลต่อร่างกายยังไง</a>
+    </nav>
+    <nav id="impact-navigation" class="lesson-navigation secondary-navigation" aria-label="ผลของอาหารต่อร่างกาย" hidden>
+      <a href="#food-energy" data-lesson="food-energy">พลังงาน</a>
+      <a href="#food-nutrition" data-lesson="food-nutrition">สารอาหาร</a>
+    </nav>
+    <nav id="weight-navigation" class="lesson-navigation weight-navigation" aria-label="เลือกเรื่องน้ำหนัก" hidden>
+      <a href="#weight-loss" data-lesson="weight-loss">ลดน้ำหนัก</a>
+      <a href="#weight-gain" data-lesson="weight-gain">เพิ่มน้ำหนัก</a>
+      <a href="#weight-maintain" data-lesson="weight-maintain">คงน้ำหนัก</a>
+    </nav>
+
+    <div id="food-overview" class="food-overview" hidden>
+      <section id="energy-intro" class="impact-card" aria-labelledby="energy-title">
+        <h2 id="energy-title" tabindex="-1">พลังงานจากอาหาร</h2>
+        <p>กิโลแคลอรี (kcal) คือหน่วยวัดพลังงาน ร่างกายใช้พลังงานเพื่อหายใจ ให้หัวใจเต้น ย่อยอาหาร และเคลื่อนไหว แม้ในวันที่ไม่ได้ออกกำลังกาย</p>
+        <dl class="energy-sources">
+          <div><dt>คาร์โบไฮเดรต</dt><dd><strong>4</strong> kcal/กรัม</dd></div>
+          <div><dt>โปรตีน</dt><dd><strong>4</strong> kcal/กรัม</dd></div>
+          <div><dt>ไขมัน</dt><dd><strong>9</strong> kcal/กรัม</dd></div>
+        </dl>
+        <details class="impact-note">
+          <summary>อายุ กิจกรรม กล้ามเนื้อ และไขมันมีผลยังไง?</summary>
+          <p>สูตรพื้นฐานใช้อายุ เพศ ส่วนสูง และน้ำหนักเพื่อประมาณพลังงานขณะพัก แล้วคูณด้วยตัวคูณกิจกรรมเพื่อประมาณพลังงานทั้งวัน</p>
+          <p>คนที่น้ำหนักเท่ากันอาจใช้พลังงานต่างกันตามสัดส่วนกล้ามเนื้อ อวัยวะ และไขมัน ถ้าทราบค่าไขมันหรือมวลไร้ไขมัน ให้เพิ่มค่านั้นเพื่อคำนวณจากองค์ประกอบร่างกาย</p>
+        </details>
+      </section>
+
+      <section id="nutrition-intro" class="impact-card" aria-labelledby="nutrition-title" hidden>
+        <h2 id="nutrition-title" tabindex="-1">สารอาหารที่ร่างกายใช้</h2>
+        <p>อาหารที่ให้พลังงานเท่ากันอาจมีสารอาหารต่างกัน ร่างกายใช้โปรตีนสร้างและซ่อมแซมเนื้อเยื่อ และใช้วิตามินกับแร่ธาตุในงานต่าง ๆ เช่น สร้างกระดูกและลำเลียงออกซิเจน</p>
+        <p>เลือกสารอาหารทีละชนิดแล้วเทียบปริมาณเฉลี่ยต่อวันกับค่าอ้างอิง ค่าที่ใช้ขึ้นกับชนิดสารอาหาร อายุ เพศ หรือน้ำหนัก</p>
+      </section>
+
+      <section class="impact-card impact-lab" aria-labelledby="profile-title">
+        <form id="impact-profile" class="impact-profile">
+          <h3 id="profile-title">ลองปรับข้อมูลตัวอย่าง</h3>
+          <p class="impact-muted">สำหรับผู้ใหญ่อายุ 19 ปีขึ้นไป ขณะไม่ได้ตั้งครรภ์หรือให้นมบุตร</p>
+          <div class="impact-fields">
+            <label>อายุ (ปี)<input id="impact-age" type="number" min="19" max="120" step="1" value="22" inputmode="numeric" required></label>
+            <label>เพศที่ใช้ในสมการ<select id="impact-sex"><option value="female">หญิง</option><option value="male">ชาย</option></select></label>
+            <label>น้ำหนัก (กก.)<input id="impact-weight" type="number" min="20" max="500" step="any" value="63" inputmode="decimal" required></label>
+            <label data-energy-field>ส่วนสูง (ซม.)<input id="impact-height" type="number" min="80" max="250" step="any" value="165" inputmode="decimal" required></label>
+            <div class="impact-wide" data-energy-field>
+              <label>ตัวคูณกิจกรรมในชีวิตประจำวัน
+                <select id="impact-activity" aria-describedby="impact-activity-help">
+                  <option value="1.4" data-example="นั่งเป็นหลัก เดินและทำงานบ้านตามปกติ" selected>1.4× · กิจวัตรทั่วไป</option>
+                  <option value="1.6" data-example="เช่น เดินเร็วเพิ่มจากกิจวัตรราว 60–80 นาทีต่อวัน">1.6× · เคลื่อนไหวเพิ่ม</option>
+                  <option value="1.75" data-example="เคลื่อนไหวมากเป็นประจำ เช่น ทำงานที่ใช้แรงหรือออกกำลังกายค่อนข้างหนัก">1.75× · กระฉับกระเฉง</option>
+                  <option value="2.0" data-example="ใช้แรงมากต่อเนื่อง เช่น ทำงานหนักหรือฝึกกีฬาเข้มข้นเป็นเวลานาน">2.0× · กิจกรรมหนัก</option>
+                </select>
+              </label>
+              <p id="impact-activity-help" class="impact-muted"></p>
+            </div>
+            <details class="impact-wide impact-note body-composition" data-energy-field>
+              <summary>ใช้องค์ประกอบร่างกาย (ถ้าทราบค่า)</summary>
+              <div class="impact-fields">
+                <label>ข้อมูลที่มี
+                  <select id="impact-composition-kind">
+                    <option value="fat-percent">เปอร์เซ็นต์ไขมัน (Body Fat %)</option>
+                    <option value="fat-mass">มวลไขมัน (Fat Mass)</option>
+                    <option value="fat-free-mass">มวลไร้ไขมัน (FFM)</option>
+                  </select>
+                </label>
+                <label><span id="impact-composition-label">ไขมันในร่างกาย (%)</span>
+                  <input id="impact-composition-value" type="number" min="0" step="any" inputmode="decimal" placeholder="เช่น 25" aria-describedby="impact-composition-help">
+                </label>
+              </div>
+              <p id="impact-composition" class="impact-muted" hidden></p>
+              <p id="impact-composition-help" class="impact-muted">มวลไร้ไขมัน (FFM) รวมกล้ามเนื้อ กระดูก อวัยวะ และน้ำ ถ้าใบวัดแสดงมวลกล้ามเนื้อ (SMM) ให้ดูค่าไขมันหรือ FFM ในใบเดียวกัน</p>
+            </details>
+          </div>
+        </form>
+
+        <div id="energy-calculator" class="energy-panels">
+          <section class="impact-result daily-energy" aria-labelledby="daily-energy-title">
+            <h3 id="daily-energy-title">พลังงานที่ร่างกายใช้โดยประมาณ</h3>
+            <p id="expenditure-value" class="daily-energy-value" aria-live="polite">—</p>
+            <p id="energy-breakdown" class="impact-muted" hidden></p>
+            <p id="energy-method" class="impact-muted"></p>
+            <p class="impact-muted">เป็นค่าประมาณทั้งวัน รวมพลังงานขณะพัก การย่อยอาหาร และกิจกรรม ค่าจริงของแต่ละคนอาจต่างจากนี้</p>
+          </section>
+          <section class="impact-result" aria-labelledby="calorie-comparison-title">
+            <h3 id="calorie-comparison-title">เปรียบเทียบพลังงานต่อวัน</h3>
+            <label class="impact-input">พลังงานที่กินและดื่ม (kcal/วัน)
+              <input id="impact-calories" type="number" min="0" step="any" value="2100" inputmode="decimal" required>
+            </label>
+            <div id="calorie-result" class="calorie-result">
+              <div class="calorie-verdict" role="status">
+                <strong id="calories-status"></strong>
+                <span id="calories-difference" hidden><b></b> kcal/วัน</span>
+                <p id="calories-explanation"></p>
+              </div>
+              <div class="impact-chart" id="energy-comparison">
+                <div class="impact-bar"><span>พลังงานที่กิน</span><strong id="calories-value"></strong><i aria-hidden="true"></i></div>
+                <div class="impact-bar" aria-describedby="expenditure-value"><span>พลังงานที่ร่างกายใช้โดยประมาณ</span><i aria-hidden="true"></i></div>
+              </div>
+              <a id="calorie-example" class="calorie-example" href="#weight-maintain" hidden>ดูแผนภาพกรณีนี้ →</a>
+            </div>
+            <p class="impact-muted">น้ำหนักในแต่ละวันยังขึ้นลงตามปริมาณน้ำในร่างกายได้</p>
+          </section>
+        </div>
+
+        <div id="nutrition-calculator" class="impact-result" hidden>
+          <h3>เปรียบเทียบสารอาหารต่อวัน</h3>
+          <label class="impact-input">สารอาหาร
+            <select id="impact-nutrient">
+              <option value="protein">โปรตีน</option>
+              <option value="iron">ธาตุเหล็ก</option>
+              <option value="calcium">แคลเซียม</option>
+              <option value="vitaminC">วิตามินซี</option>
+            </select>
+          </label>
+          <p id="nutrient-role"></p>
+          <label class="impact-input"><span id="nutrient-intake-label"></span>
+            <input id="nutrient-intake" type="number" min="0" step="any" inputmode="decimal" required>
+          </label>
+          <div class="intake-examples" role="group" aria-label="ทดลองปริมาณสารอาหาร">
+            <button type="button" data-intake-example="below">น้อยกว่าค่าอ้างอิง</button>
+            <button type="button" data-intake-example="equal">เท่าค่าอ้างอิง</button>
+            <button type="button" data-intake-example="above">มากกว่าค่าอ้างอิง</button>
+          </div>
+          <div class="impact-chart" id="nutrition-comparison" aria-live="polite">
+            <div class="impact-bar"><span>ค่าแนะนำอ้างอิง (RDA)</span><strong id="nutrient-reference"></strong><i aria-hidden="true"></i></div>
+            <div class="impact-bar"><span>ปริมาณที่ได้รับ</span><strong id="nutrient-total"></strong><i aria-hidden="true"></i></div>
+          </div>
+          <div class="impact-feedback" role="status">
+            <strong id="nutrient-status"></strong>
+            <p id="nutrient-explanation"></p>
+          </div>
+          <p id="nutrient-limit" class="impact-muted"></p>
+          <p class="impact-muted">ค่าอ้างอิงใช้ดูปริมาณที่กินเป็นประจำ ข้อมูลวันเดียวใช้วินิจฉัยภาวะขาดสารอาหารไม่ได้</p>
+        </div>
+      </section>
+
+      <section id="nutrition-next" class="impact-card nutrition-next" aria-labelledby="nutrition-next-title">
+        <div>
+          <h3 id="nutrition-next-title">ร่างกายต้องการสารอาหารด้วย</h3>
+          <p>อาหารที่ให้พลังงานเท่ากันอาจให้โปรตีน วิตามิน และแร่ธาตุต่างกัน</p>
+        </div>
+        <a class="play-button nutrition-next-link" href="#food-nutrition">ไปที่สารอาหาร →</a>
+      </section>
+      <p class="impact-muted impact-sources"><a href="./summary.html#sources">สมการและค่าอ้างอิงที่ใช้ ↗</a></p>
+    </div>
+
+    <div class="explorer">
+      <section class="lesson-player" data-topic="journey" aria-labelledby="lesson-title">
+        <div class="player-top">
+          <div>
+            <h2 id="lesson-title" tabindex="-1">จากอาหารหนึ่งคำสู่การใช้พลังงาน</h2>
+            <div class="player-controls" id="automatic-controls" hidden>
+              <button type="button" id="lesson-play" class="play-button">
+                <span id="play-icon" class="play-icon" aria-hidden="true"></span>
+                <span id="play-label">เล่นการใช้พลังงาน</span>
+              </button>
+              <button type="button" id="lesson-reset" class="reset-button" hidden>เริ่มใหม่</button>
+            </div>
+          </div>
+          <span class="snack-icon" aria-hidden="true"></span>
+        </div>
+        <div class="guide-navigation" id="guide-navigation" hidden>
+          <span id="guide-position"></span>
+          <div class="guide-buttons">
+            <button type="button" id="guide-previous" class="reset-button">← ก่อนหน้า</button>
+            <button type="button" id="guide-next" class="play-button">ถัดไป →</button>
+          </div>
+        </div>
+        <div class="stage-copy" aria-live="polite" aria-atomic="true">
+          <h3 id="stage-title"></h3>
+          <p id="stage-description"></p>
+        </div>
+        <div id="energy-balance" class="energy-balance" hidden>
+          <div class="energy-balance-heading">
+            <strong id="energy-balance-label"></strong>
+            <span>เฉลี่ยในระยะยาว</span>
+          </div>
+          <div class="energy-balance-row">
+            <span>พลังงานจากอาหาร</span>
+            <div class="energy-track" aria-hidden="true"><i id="energy-in"></i></div>
+          </div>
+          <div class="energy-balance-row">
+            <span>พลังงานที่ร่างกายใช้</span>
+            <div class="energy-track" aria-hidden="true"><i id="energy-out"></i></div>
+          </div>
+        </div>
+        <div id="guide-process" class="guide-process" hidden></div>
+        <div class="guide-actions">
+          <button type="button" id="guide-replay" class="guide-replay" hidden>↻ ดูภาพขั้นนี้ซ้ำ</button>
+          <button type="button" id="guide-map" class="guide-replay" hidden>ดูแผนภาพอวัยวะ ↓</button>
+        </div>
+        <ol class="stage-list" id="stage-list" aria-label="ลำดับบทเรียน"></ol>
+        <div id="flow-key" class="flow-key" hidden></div>
+      </section>
+
+      <figure class="anatomy" tabindex="-1">
+        <div class="figure-header">
+          <span><span class="view-dot" aria-hidden="true"></span> มุมมองโปร่งใส</span>
+          <div class="diagram-views" role="group" aria-label="ขนาดแผนภาพ">
+            <button type="button" data-diagram-view="full" aria-controls="diagram" aria-pressed="true">ทั้งตัว</button>
+            <button type="button" data-diagram-view="focus" aria-controls="diagram" aria-pressed="false">ซูมตามขั้น</button>
+            <div class="diagram-zoom" role="group" aria-label="ปรับการซูมเอง">
+              <button type="button" id="diagram-zoom-out" aria-label="ซูมออก" aria-controls="diagram" title="ซูมออก">−</button>
+              <button type="button" id="diagram-zoom-in" aria-label="ซูมเข้า" aria-controls="diagram" title="ซูมเข้า">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="กรองอวัยวะตามหน้าที่">
+          <button type="button" data-system="all" aria-pressed="true">ทั้งหมด</button>
+          <button type="button" data-system="digest" aria-pressed="false">การย่อยและดูดซึม</button>
+          <button type="button" data-system="energy" aria-pressed="false">การใช้พลังงาน</button>
+          <button type="button" data-system="waste" aria-pressed="false">การกำจัดของเสีย</button>
+        </div>
+        <div id="organ-relay" class="organ-relay" role="group" aria-label="อวัยวะที่ทำงานร่วมกันในขั้นนี้" hidden></div>
+        <div class="diagram" id="diagram" role="region" aria-label="แผนภาพร่างกาย" aria-describedby="diagram-help" tabindex="0">
+          <div class="image-plane">
+            <canvas id="anatomy-art" width="400" height="500" role="img" aria-label="ภาพร่างกายมนุษย์แบบโปร่งใส เห็นสมอง ต่อมน้ำลาย และอวัยวะภายในจากด้านหน้า"></canvas>
+            <canvas id="lesson-animation" width="400" height="500" aria-hidden="true"></canvas>
+            <div id="hotspots" class="hotspots"></div>
+            <div id="route-cargo" class="route-cargo" role="group" aria-label="สิ่งที่ลูกศรพาไป" hidden></div>
+            <div id="route-destinations" class="route-destinations" role="group" aria-label="ปลายทางของลูกศร" hidden></div>
+          </div>
+        </div>
+        <figcaption><span id="diagram-help">กดป้ายเพื่ออ่านคำอธิบายด้านล่าง · ลากภาพหรือใช้ปุ่มลูกศรเพื่อเลื่อน · หุบหรือกางสองนิ้วบนหน้าจอหรือแทร็กแพด หมุนล้อเมาส์ หรือใช้ + และ − เพื่อซูม</span>ลูกศรแสดงทิศทางแบบย่อ อวัยวะหลายส่วนทำงานพร้อมกันในร่างกายจริง</figcaption>
+      </figure>
+
+      <div class="side-panel">
+        <section id="organ-details" class="details" aria-labelledby="organ-name" aria-live="polite" aria-atomic="true">
+          <div class="details-top">
+            <span id="organ-system" class="organ-system"></span>
+            <h2 id="organ-name" tabindex="-1"></h2>
+            <p id="organ-location" class="organ-location"></p>
+          </div>
+          <div class="details-body">
+            <div id="organ-step" class="organ-step" hidden>
+              <h3>ในขั้นนี้</h3>
+              <ul id="organ-step-points" class="organ-points"></ul>
+            </div>
+            <p id="organ-intro" class="organ-intro"></p>
+            <h3 id="organ-points-title">หน้าที่สำคัญ</h3>
+            <ul id="organ-points" class="organ-points"></ul>
+            <button type="button" id="details-map" class="guide-replay" hidden>↑ กลับไปที่แผนภาพ</button>
+          </div>
+        </section>
+
+        <section class="organ-picker" aria-labelledby="picker-title">
+          <div class="picker-heading">
+            <h2 id="picker-title">เลือกอวัยวะ</h2>
+            <span id="organ-count"></span>
+          </div>
+          <div id="organ-list" class="organ-list" role="group" aria-label="รายชื่ออวัยวะ"></div>
+        </section>
+      </div>
+    </div>
+    <noscript><p>เปิด JavaScript เพื่อเลือกอวัยวะ หรืออ่าน <a href="./summary.html">สรุปเนื้อหาฉบับเต็ม</a></p></noscript>
+  </main>
+</body>
+</html>
