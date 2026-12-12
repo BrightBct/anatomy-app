@@ -983,30 +983,7 @@ function drawFlow(route, progress, showRelay) {
   animation.save();
   if (showRelay && progress < from) animation.globalAlpha = 0.26;
   if (showRelay && route.signal && progress > to && progress < 1) animation.globalAlpha = 0.62;
-  animation.beginPath();
-  animation.moveTo(...points[0]);
-  for (const point of points.slice(1)) animation.lineTo(...point);
-  animation.lineWidth = 5;
-  animation.strokeStyle = "#fffdf0";
-  animation.stroke();
-  animation.setLineDash(route.signal || (!showRelay && !route.solid) ? [3, 5] : []);
-  animation.lineWidth = 2.5;
-  animation.strokeStyle = color;
-  animation.stroke();
-  animation.setLineDash([]);
-
-  const [tipX, tipY] = points.at(-1);
-  const [prevX, prevY] = points.at(-2);
-  const angle = Math.atan2(tipY - prevY, tipX - prevX);
-  animation.save();
-  animation.translate(tipX, tipY);
-  animation.rotate(angle);
-  animation.beginPath();
-  animation.moveTo(-7, -4);
-  animation.lineTo(0, 0);
-  animation.lineTo(-7, 4);
-  animation.stroke();
-  animation.restore();
+  drawAnatomyArrow(animation, points, color, route.signal || (!showRelay && !route.solid));
   animation.restore();
 
   if (progress < from || progress > to) return;

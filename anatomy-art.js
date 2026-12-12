@@ -97,6 +97,32 @@ function drawOrganHighlights(ctx, roleMap, progress) {
   ctx.restore();
 }
 
+function drawAnatomyArrow(ctx, points, color, dashed = false) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(...points[0]);
+  for (const point of points.slice(1)) ctx.lineTo(...point);
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#fffdf0";
+  ctx.stroke();
+  ctx.setLineDash(dashed ? [3, 5] : []);
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = color;
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const [tipX, tipY] = points.at(-1);
+  const [prevX, prevY] = points.at(-2);
+  ctx.translate(tipX, tipY);
+  ctx.rotate(Math.atan2(tipY - prevY, tipX - prevX));
+  ctx.beginPath();
+  ctx.moveTo(-7, -4);
+  ctx.lineTo(0, 0);
+  ctx.lineTo(-7, 4);
+  ctx.stroke();
+  ctx.restore();
+}
+
 function anatomyContext(canvas) {
   const scale = Math.min(window.devicePixelRatio || 1, 2) * 1.4;
   canvas.width = Math.round(anatomyWidth * scale);
