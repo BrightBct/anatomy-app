@@ -138,7 +138,6 @@ a { color: inherit; }
 .nutrient-table tbody td:last-child { color: var(--muted); font-size: .74rem; text-align: end; }
 .nutrient-table td strong { color: var(--green); }
 .nutrient-table td span { color: var(--muted); }
-.nutrient-calculator .impact-input { max-width: 32rem; }
 @media (min-width: 740px) { .nutrient-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1050px) { .nutrient-tables { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .impact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
@@ -224,21 +223,6 @@ a { color: inherit; }
   font-weight: 700;
   text-underline-offset: 3px;
 }
-.impact-feedback { margin-bottom: 8px; font-size: .9rem; }
-.impact-feedback p { margin-top: 3px; }
-.intake-examples { display: flex; flex-wrap: wrap; gap: 5px; }
-.intake-examples button {
-  min-height: 34px;
-  padding: 4px 8px;
-  border: 1px solid #bacbc1;
-  border-radius: 7px;
-  background: var(--white);
-  color: var(--green);
-  font-size: .77rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.intake-examples button:hover { border-color: var(--green); }
 .nutrition-next {
   display: flex;
   flex-wrap: wrap;

@@ -6,9 +6,9 @@
   <meta name="description" content="สำรวจอวัยวะและเรียนรู้ว่าร่างกายย่อยอาหาร ดูดซึมสารอาหาร ใช้พลังงาน และกำจัดของเสียอย่างไร">
   <meta name="theme-color" content="#f6f7f3">
   <title>สำรวจร่างกายมนุษย์</title>
-  <script src="./nutrition-reference.js?v=e4764914c4" defer></script>
-  <script src="./food-effects.js?v=4d778d4100" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=2d04d05641">
+  <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
+  <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=9f8d7ad4af">
   <script src="./anatomy-art.js?v=b984a24167" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
@@ -149,37 +149,6 @@
         <div id="nutrient-reference-tables" class="nutrient-tables"></div>
         <p class="impact-muted">RDA คือปริมาณแนะนำ · AI คือค่าประมาณที่น่าจะเพียงพอ · AMDR คือช่วงสัดส่วนของพลังงาน</p>
         <p class="impact-muted">อ้างอิง DRI ของสหรัฐฯ และแคนาดาสำหรับผู้ใหญ่สุขภาพดี ปริมาณอ้างอิงเป็นค่าเฉลี่ยระยะยาว</p>
-      </section>
-
-      <section id="nutrition-calculator" class="impact-card nutrient-calculator" aria-labelledby="nutrition-calculator-title" hidden>
-        <h2 id="nutrition-calculator-title">ลองเปรียบเทียบทีละชนิด</h2>
-        <label class="impact-input">สารอาหาร
-          <select id="impact-nutrient">
-            <option value="protein">โปรตีน</option>
-            <option value="iron">ธาตุเหล็ก</option>
-            <option value="calcium">แคลเซียม</option>
-            <option value="vitaminC">วิตามินซี</option>
-          </select>
-        </label>
-        <p id="nutrient-role"></p>
-        <label class="impact-input"><span id="nutrient-intake-label"></span>
-          <input id="nutrient-intake" type="number" min="0" step="any" inputmode="decimal" required>
-        </label>
-        <div class="intake-examples" role="group" aria-label="ทดลองปริมาณสารอาหาร">
-          <button type="button" data-intake-example="below">น้อยกว่าค่าอ้างอิง</button>
-          <button type="button" data-intake-example="equal">เท่าค่าอ้างอิง</button>
-          <button type="button" data-intake-example="above">มากกว่าค่าอ้างอิง</button>
-        </div>
-        <div class="impact-chart" id="nutrition-comparison" aria-live="polite">
-          <div class="impact-bar"><span>ค่าแนะนำอ้างอิง (RDA)</span><strong id="nutrient-reference"></strong><i aria-hidden="true"></i></div>
-          <div class="impact-bar"><span>ปริมาณที่ได้รับ</span><strong id="nutrient-total"></strong><i aria-hidden="true"></i></div>
-        </div>
-        <div class="impact-feedback" role="status">
-          <strong id="nutrient-status"></strong>
-          <p id="nutrient-explanation"></p>
-        </div>
-        <p id="nutrient-limit" class="impact-muted"></p>
-        <p class="impact-muted">ค่าอ้างอิงใช้ดูปริมาณที่กินเป็นประจำ ข้อมูลวันเดียวใช้วินิจฉัยภาวะขาดสารอาหารไม่ได้</p>
       </section>
 
       <section id="nutrition-next" class="impact-card nutrition-next" aria-labelledby="nutrition-next-title">
