@@ -68,28 +68,29 @@ function organLabelMask(ids) {
   };
 }
 
-function drawOrganHighlights(ctx, roleMap, progress) {
+function drawOrganHighlights(ctx, roleMap, progress, emphasis) {
   ctx.save();
   for (const [id, role] of roleMap) {
     const region = highlightPaths.get(id);
     if (!region) continue;
     const { path, width } = region;
     const strength = role === "response" ? Math.min(1, 0.5 + progress * 1.6) : 1;
-    const color = anatomyRoleColors[role];
+    const color = emphasis?.color ?? anatomyRoleColors[role];
+    const borderWidth = emphasis ? 5.2 : 3.6;
     ctx.strokeStyle = "#faffff";
-    ctx.lineWidth = width ? width + 6.6 : 6.4;
+    ctx.lineWidth = (width ?? 0) + borderWidth + (width ? 3 : 2.8);
     ctx.globalAlpha = 0.9 * strength;
     ctx.stroke(path);
     ctx.strokeStyle = color;
-    ctx.lineWidth = width ? width + 3.6 : 3.6;
+    ctx.lineWidth = (width ?? 0) + borderWidth;
     ctx.stroke(path);
     ctx.globalAlpha = 0.95;
     if (width) {
-      ctx.strokeStyle = role === "source" ? "#ead8f2" : role === "response" ? "#d2f4e8" : "#ffefd1";
+      ctx.strokeStyle = emphasis?.tint ?? (role === "source" ? "#ead8f2" : role === "response" ? "#d2f4e8" : "#ffefd1");
       ctx.lineWidth = width - 1.5;
       ctx.stroke(path);
     } else {
-      ctx.globalAlpha = 0.24 * strength;
+      ctx.globalAlpha = (emphasis ? 0.46 : 0.24) * strength;
       ctx.fillStyle = color;
       ctx.fill(path);
     }
@@ -97,16 +98,16 @@ function drawOrganHighlights(ctx, roleMap, progress) {
   ctx.restore();
 }
 
-function drawAnatomyArrow(ctx, points, color, dashed = false) {
+function drawAnatomyArrow(ctx, points, color, dashed = false, width = 2.5) {
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(...points[0]);
   for (const point of points.slice(1)) ctx.lineTo(...point);
-  ctx.lineWidth = 5;
+  ctx.lineWidth = width + 2.5;
   ctx.strokeStyle = "#fffdf0";
   ctx.stroke();
-  ctx.setLineDash(dashed ? [3, 5] : []);
-  ctx.lineWidth = 2.5;
+  ctx.setLineDash(dashed ? [width * 1.2, width * 2] : []);
+  ctx.lineWidth = width;
   ctx.strokeStyle = color;
   ctx.stroke();
   ctx.setLineDash([]);
