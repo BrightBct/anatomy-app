@@ -15,28 +15,20 @@ const bodyCompositionInputs = {
 
 const nutrientExamples = {
   protein: {
-    unit: "กรัม",
-    reference: ({ weight }) => weight * 0.8,
     role: "ร่างกายใช้โปรตีนสร้างและซ่อมแซมกล้ามเนื้อ รวมทั้งสร้างเอนไซม์และโปรตีนชนิดอื่น",
     low: "ถ้าได้รับไม่พอเป็นเวลานาน ร่างกายอาจรักษามวลกล้ามเนื้อและซ่อมแซมเนื้อเยื่อได้ยากขึ้น",
   },
   iron: {
-    unit: "มก.",
-    reference: ({ age, sex }) => sex === "female" && age <= 50 ? 18 : 8,
     upper: () => 45,
     role: "ธาตุเหล็กเป็นส่วนประกอบของฮีโมโกลบินในเม็ดเลือดแดง ซึ่งพาออกซิเจนไปยังเนื้อเยื่อ",
     low: "ถ้าได้รับไม่พอเป็นเวลานาน เหล็กสะสมอาจลดลงจนกระทบการสร้างเม็ดเลือดแดง",
   },
   calcium: {
-    unit: "มก.",
-    reference: ({ age, sex }) => age >= 71 || (age >= 51 && sex === "female") ? 1200 : 1000,
     upper: ({ age }) => age <= 50 ? 2500 : 2000,
     role: "แคลเซียมช่วยรักษาความแข็งแรงของกระดูกและฟัน และช่วยให้กล้ามเนื้อหดตัว",
     low: "ถ้าได้รับไม่พอเป็นเวลานาน ร่างกายอาจดึงแคลเซียมจากกระดูกมารักษาระดับในเลือด",
   },
   vitaminC: {
-    unit: "มก.",
-    reference: ({ sex }) => sex === "female" ? 75 : 90,
     upper: () => 2000,
     role: "วิตามินซีช่วยสร้างคอลลาเจนที่ใช้ในผิวหนังและการสมานแผล และช่วยดูดซึมเหล็กจากพืช",
     low: "ถ้าได้รับไม่พอเป็นเวลานาน การสร้างคอลลาเจนและการสมานแผลอาจได้รับผลกระทบ",
@@ -60,6 +52,9 @@ const energyBreakdown = document.querySelector("#energy-breakdown");
 const energyFields = impactProfile.querySelectorAll("[data-energy-field]");
 const energyIntro = document.querySelector("#energy-intro");
 const nutritionIntro = document.querySelector("#nutrition-intro");
+const nutritionTargets = document.querySelector("#nutrition-targets");
+const nutritionTargetsProfile = document.querySelector("#nutrition-targets-profile");
+const nutrientReferenceTables = document.querySelector("#nutrient-reference-tables");
 const energyCalculator = document.querySelector("#energy-calculator");
 const nutritionCalculator = document.querySelector("#nutrition-calculator");
 const nutritionNext = document.querySelector("#nutrition-next");
@@ -203,19 +198,70 @@ function updateEnergyComparison() {
   renderCalorieResult(intake, expenditure, heading, description);
 }
 
-function nutrientReference() {
-  const nutrient = nutrientExamples[nutrientSelect.value];
+function buildNutrientTables() {
+  return dailyNutrientGroups.flatMap(({ title, nutrients }) => {
+    const table = document.createElement("table");
+    table.className = "nutrient-table";
+    table.createCaption().textContent = title;
+    const heading = table.createTHead().insertRow();
+    for (const label of ["สารอาหาร", "ปริมาณต่อวัน", "เกณฑ์"]) {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = label;
+      heading.append(cell);
+    }
+    const body = table.createTBody();
+    nutrientReferenceTables.append(table);
+    return nutrients.map((nutrient) => {
+      const row = body.insertRow();
+      const name = document.createElement("th");
+      name.scope = "row";
+      name.textContent = nutrient.name;
+      row.append(name);
+      const value = document.createElement("strong");
+      const unit = document.createElement("span");
+      row.insertCell().append(value, unit);
+      row.insertCell().textContent = nutrient.type;
+      return { nutrient, value, unit };
+    });
+  });
+}
+
+const nutrientTargetRows = buildNutrientTables();
+
+function updateNutrientTargets() {
   const profile = readImpactProfile();
-  const reference = Math.round(nutrient.reference(profile) * 10) / 10;
-  const upper = nutrient.upper?.(profile);
-  return { nutrient, reference, upper };
+  nutrientReferenceTables.hidden = !impactAge.validity.valid;
+  if (nutrientReferenceTables.hidden) {
+    nutritionTargetsProfile.textContent = "กรอกอายุตั้งแต่ 19 ถึง 120 ปีเพื่อดูค่าอ้างอิง";
+    return;
+  }
+  const weightValid = impactWeight.validity.valid;
+  const sexLabel = profile.sex === "male" ? "ชาย" : "หญิง";
+  nutritionTargetsProfile.textContent = sexLabel + " · อายุ " + profile.age + " ปี · "
+    + (weightValid ? "น้ำหนัก " + impactNumber.format(profile.weight) + " กก." : "กรอกน้ำหนักเพื่อคำนวณโปรตีน");
+  if (!weightValid) profile.weight = NaN;
+  for (const { nutrient, value, unit } of nutrientTargetRows) {
+    const amount = dailyNutrientAmount(nutrient, profile);
+    value.textContent = Number.isNaN(amount) ? "—" : typeof amount === "string" ? amount : impactNumber.format(amount);
+    unit.textContent = Number.isNaN(amount) ? "" : " " + nutrient.unit;
+  }
+}
+
+function nutrientReference() {
+  const nutrient = dailyNutrientsById.get(nutrientSelect.value);
+  const example = nutrientExamples[nutrient.id];
+  const profile = readImpactProfile();
+  const reference = dailyNutrientAmount(nutrient, profile);
+  const upper = example.upper?.(profile);
+  return { nutrient, example, reference, upper };
 }
 
 function updateNutrientComparison() {
-  const { nutrient, reference, upper } = nutrientReference();
+  const { nutrient, example, reference, upper } = nutrientReference();
   const intake = nutrientInput.valueAsNumber;
   const unit = nutrient.unit;
-  nutrientRole.textContent = nutrient.role;
+  nutrientRole.textContent = example.role;
   nutrientIntakeLabel.textContent = "ปริมาณที่ได้รับ (" + unit + "/วัน)";
   nutrientLimit.textContent = upper
     ? "ขีดสูงสุดอ้างอิง (UL) " + impactNumber.format(upper) + " " + unit + "/วัน รวมอาหาร เครื่องดื่ม และอาหารเสริม"
@@ -232,7 +278,7 @@ function updateNutrientComparison() {
   let description = "นี่คือปริมาณเฉลี่ยต่อวันที่ใช้เป็นเกณฑ์สำหรับผู้ใหญ่สุขภาพดีในกลุ่มนี้";
   if (intake < reference) {
     heading = "ต่ำกว่าค่าแนะนำอ้างอิง";
-    description = nutrient.low;
+    description = example.low;
   } else if (upper && intake > upper) {
     heading = "สูงกว่าขีดสูงสุดอ้างอิง";
     description = "เมื่อได้รับเกินระดับนี้เป็นประจำ ความเสี่ยงต่อผลเสียจากสารอาหารชนิดนี้อาจเพิ่มขึ้น";
@@ -247,11 +293,15 @@ function showFoodOverview(topic) {
   const energy = topic === "food-energy";
   impactOverview.hidden = !topic;
   if (!topic) return;
+  impactOverview.dataset.topic = topic;
   energyIntro.hidden = energyCalculator.hidden = nutritionNext.hidden = !energy;
-  nutritionIntro.hidden = nutritionCalculator.hidden = energy;
+  nutritionIntro.hidden = nutritionTargets.hidden = nutritionCalculator.hidden = energy;
   for (const field of energyFields) field.hidden = !energy;
   if (energy) updateEnergyComparison();
-  else updateNutrientComparison();
+  else {
+    updateNutrientTargets();
+    updateNutrientComparison();
+  }
 }
 
 impactProfile.addEventListener("submit", (event) => event.preventDefault());
@@ -262,8 +312,10 @@ impactCompositionKind.addEventListener("input", () => {
   impactCompositionValue.value = "";
 });
 impactProfile.addEventListener("input", () => {
-  if (energyCalculator.hidden) updateNutrientComparison();
-  else updateEnergyComparison();
+  if (energyCalculator.hidden) {
+    updateNutrientTargets();
+    updateNutrientComparison();
+  } else updateEnergyComparison();
 });
 calorieInput.addEventListener("input", updateEnergyComparison);
 nutrientInput.addEventListener("input", () => {

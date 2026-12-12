@@ -104,6 +104,43 @@ a { color: inherit; }
 .impact-note summary { cursor: pointer; color: var(--green); font-weight: 700; }
 .impact-note p:first-of-type { margin-top: 8px; }
 .impact-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(16px, 3vw, 32px); }
+[data-topic="food-nutrition"] .impact-profile { grid-column: 1 / -1; }
+@media (min-width: 701px) {
+  [data-topic="food-nutrition"] .impact-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.nutrient-tables { display: grid; gap: 12px; align-items: start; margin-block: 12px; }
+.nutrient-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: .83rem;
+  font-variant-numeric: tabular-nums;
+}
+.nutrient-table caption {
+  padding: 8px 10px;
+  border-radius: 8px 8px 0 0;
+  background: #e6f0e8;
+  color: var(--green);
+  font-size: .94rem;
+  font-weight: 750;
+  text-align: start;
+}
+.nutrient-table th, .nutrient-table td {
+  padding: 6px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.nutrient-table thead th { color: var(--muted); font-size: .74rem; font-weight: 600; }
+.nutrient-table thead th:nth-child(1) { width: 46%; }
+.nutrient-table thead th:nth-child(3) { width: 64px; text-align: end; }
+.nutrient-table tbody th { font-weight: 600; }
+.nutrient-table tbody td:last-child { color: var(--muted); font-size: .74rem; text-align: end; }
+.nutrient-table td strong { color: var(--green); }
+.nutrient-table td span { color: var(--muted); }
+.nutrient-calculator .impact-input { max-width: 32rem; }
+@media (min-width: 740px) { .nutrient-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1050px) { .nutrient-tables { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .impact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
 .impact-wide { grid-column: 1 / -1; }
 .impact-fields label, .impact-input { display: block; min-width: 0; font-size: .87rem; font-weight: 700; }
