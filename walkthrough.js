@@ -66,6 +66,7 @@ const animation = anatomyContext(document.querySelector("#lesson-animation"));
 const player = document.querySelector(".lesson-player");
 const playerTitle = document.querySelector("#lesson-title");
 const explorer = document.querySelector(".explorer");
+const issuesOverview = document.querySelector("#issues-overview");
 const lessonLinks = [...document.querySelectorAll("[data-lesson]")];
 const impactNavigation = document.querySelector("#impact-navigation");
 const weightNavigation = document.querySelector("#weight-navigation");
@@ -226,27 +227,30 @@ function chooseLesson(id, selectFilter = true) {
 
 function showLessonRoute() {
   const id = location.hash.slice(1);
+  const issues = id === "issues";
   const overview = id === "food-effects" || id === "food-energy" ? "food-energy"
     : id === "food-nutrition" ? "food-nutrition" : "";
   const scenario = Object.hasOwn(weightLessons, id);
   const impact = scenario ? "food-energy" : overview;
   const lesson = Object.hasOwn(lessons, id) ? id : "journey";
-  const wasOverview = explorer.hidden;
+  const explorerWasHidden = explorer.hidden;
   const previousFocus = document.activeElement;
   showFoodOverview(overview);
-  explorer.hidden = Boolean(overview);
+  issuesOverview.hidden = !issues;
+  explorer.hidden = Boolean(overview) || issues;
   impactNavigation.hidden = !impact;
   weightNavigation.hidden = !scenario;
-  const selectedLinks = impact ? ["food-effects", impact, id] : [lesson];
+  const selectedLinks = impact ? ["food-effects", impact, id] : [issues ? id : lesson];
   for (const link of lessonLinks) {
     if (selectedLinks.includes(link.dataset.lesson)) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   }
-  if (overview) stopFrame();
-  else if (lesson !== activeLesson || wasOverview) chooseLesson(lesson);
+  if (explorer.hidden) stopFrame();
+  else if (lesson !== activeLesson || explorerWasHidden) chooseLesson(lesson);
 
   if (previousFocus?.closest("[hidden]")) {
-    const heading = overview === "food-energy" ? document.querySelector("#energy-title")
+    const heading = issues ? document.querySelector("#issues-title")
+      : overview === "food-energy" ? document.querySelector("#energy-title")
       : overview === "food-nutrition" ? document.querySelector("#nutrition-title") : playerTitle;
     heading.focus();
   }
