@@ -8,10 +8,10 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=2b0ab6dd5a">
-  <script src="./anatomy-art.js?v=0c360c2f48" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=7dd0318956">
+  <script src="./anatomy-art.js?v=3bb21a5bb1" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=1f0cb19e10" defer></script>
+  <script src="./issues.js?v=c67ddb8136" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -207,9 +207,17 @@
         </div>
         <div class="impact-card issue-risk" data-issue-view="problems" hidden>
           <h2 id="issue-risk-title" tabindex="-1">ปัญหาที่อาจเกิดขึ้น</h2>
-          <div aria-live="polite">
-            <p id="issue-risk-condition">เลือกปัจจัยด้านบนเพื่อดูผลที่อาจเกิดขึ้นกับอวัยวะต่าง ๆ เมื่อได้รับบ่อยหรือต่อเนื่อง</p>
-            <div id="issue-risk-paths" class="issue-risk-paths"></div>
+          <p id="issue-risk-condition" aria-live="polite">เลือกปัจจัยด้านบนเพื่อดูผลที่อาจเกิดขึ้นกับอวัยวะต่าง ๆ เมื่อได้รับบ่อยหรือต่อเนื่อง</p>
+          <div id="issue-risk-choices" class="issue-risk-choices" role="group" aria-label="เลือกผลกระทบที่จะแสดง" hidden></div>
+          <div id="issue-risk-result" class="issue-result issue-risk-result">
+            <figure class="issue-figure">
+              <div class="issue-diagram">
+                <canvas id="issue-risk-anatomy" width="400" height="500" role="img" aria-label="แผนภาพผลกระทบต่ออวัยวะ"></canvas>
+                <div id="issue-risk-labels" class="issue-labels" aria-hidden="true"></div>
+              </div>
+              <figcaption id="issue-risk-caption" hidden>สีเน้นอวัยวะหรือเนื้อเยื่อที่เกี่ยวข้อง ลูกศรแสดงว่าผลกระทบอาจส่งต่อกันอย่างไร</figcaption>
+            </figure>
+            <div id="issue-risk-path" class="issue-risk-path" aria-live="polite"></div>
           </div>
           <ul id="issue-risk-sources" class="issue-risk-sources" aria-label="แหล่งอ้างอิงของปัจจัยนี้" hidden></ul>
         </div>

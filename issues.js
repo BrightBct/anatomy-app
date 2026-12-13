@@ -1,5 +1,22 @@
 const swallowedPath = [[200, 127], [200, 169], [201, 236], [213, 264], [247, 277], [239, 300], [219, 315], [170, 336], [187, 354], [213, 358]];
 
+const riskMarkers = {
+  lungs: { organ: "lungs", name: "ปอด", point: [164, 229], label: [74, 198] },
+  vessels: { organ: "vessels", name: "หลอดเลือด", point: [94, 271], label: [72, 334] },
+  heart: { organ: "heart", name: "หัวใจ", point: [227, 236], label: [324, 219] },
+  skin: { organ: "skin", name: "ผิวหนัง", point: [317, 336], label: [297, 392] },
+  eyes: { organ: "eyes", name: "ดวงตา", point: [232, 98], label: [316, 74] },
+  teeth: { organ: "teeth", name: "ฟัน", point: [201, 124], label: [296, 146] },
+  adipose: { organ: "adipose", name: "เนื้อเยื่อไขมัน", point: [251, 429], label: [302, 463] },
+  liver: { organ: "liver", name: "ตับ", point: [167, 270], label: [78, 240] },
+  muscle: { organ: "muscle", name: "กล้ามเนื้อ", point: [311, 297], label: [308, 258] },
+  pancreas: { organ: "pancreas", name: "ตับอ่อน", point: [224, 307], label: [203, 346] },
+  stomach: { organ: "stomach", name: "กระเพาะอาหาร", point: [255, 273], label: [306, 219] },
+  blood: { organ: "vessels", name: "กระแสเลือด", point: [97, 252], label: [76, 298] },
+  kidneys: { organ: "kidneys", name: "ไต", point: [265, 317], label: [307, 276] },
+  tissue: { organ: "arm-tissue", name: "เนื้อเยื่อ", point: [321, 356], label: [307, 417] },
+};
+
 const issueCases = {
   normal: {
     color: "#46586d", tint: "#e8eef4",
@@ -20,6 +37,11 @@ const issueCases = {
       condition: "เมื่อหายใจเอาฝุ่น PM2.5 เข้าไปซ้ำ ๆ เป็นเวลานาน",
       paths: [{
         title: "จากปอดไปถึงหัวใจ",
+        parts: ["lungs", "vessels", "heart"],
+        arrows: [
+          { points: [[159, 235], [136, 247], [103, 267]], text: "ผลจากการอักเสบ", label: [105, 237] },
+          { points: [[97, 277], [129, 294], [169, 294], [204, 269], [223, 244]], text: "เลือดไปเลี้ยงลดลง", label: [183, 292] },
+        ],
         steps: [
           ["ปอด", "ฝุ่นอาจทำให้ทางเดินหายใจอักเสบ และเมื่อได้รับต่อเนื่อง การทำงานของปอดอาจลดลง"],
           ["หลอดเลือด", "การอักเสบที่เกิดขึ้นหลังสูดฝุ่นอาจส่งผลต่อหลอดเลือด ทำให้หลอดเลือดทำงานผิดปกติ"],
@@ -47,12 +69,14 @@ const issueCases = {
       paths: [
         {
           title: "ผลต่อผิว",
+          parts: ["skin"],
           steps: [
             ["เซลล์ผิวหนัง", "รังสี UV ทำลายเซลล์ผิว เมื่อความเสียหายสะสม ผิวอาจแก่เร็วและเสี่ยงมะเร็งผิวหนังมากขึ้น"],
           ],
         },
         {
           title: "ผลต่อการมองเห็น",
+          parts: ["eyes"],
           steps: [
             ["เลนส์ตา", "การได้รับ UV สะสมเพิ่มความเสี่ยงที่เลนส์ตาจะขุ่น หรือที่เรียกว่าต้อกระจก"],
             ["การมองเห็น", "เมื่อเลนส์ขุ่น แสงผ่านได้ไม่ดี ภาพจึงอาจดูมัวลง"],
@@ -80,6 +104,11 @@ const issueCases = {
       paths: [
         {
           title: "ถ้าได้พลังงานเกินเป็นประจำ",
+          choice: "พลังงานเกิน",
+          parts: ["adipose", "liver"],
+          arrows: [
+            { points: [[245, 423], [210, 400], [175, 355], [168, 279]], text: "เสี่ยงไขมันพอกตับ", label: [176, 355] },
+          ],
           steps: [
             ["เนื้อเยื่อไขมัน", "ในงานทดลอง ผู้ที่กินอาหารแปรรูปสูงกินพลังงานมากขึ้นและน้ำหนักเพิ่มขึ้น เมื่อได้พลังงานเกินต่อเนื่อง ร่างกายสามารถสะสมส่วนเกินเป็นไขมัน"],
             ["ตับ", "เมื่อมีไขมันส่วนเกินมากขึ้น ความเสี่ยงที่ไขมันจะสะสมในตับก็เพิ่มขึ้น"],
@@ -87,6 +116,11 @@ const issueCases = {
         },
         {
           title: "ถ้าได้โซเดียมสูงเป็นประจำ",
+          choice: "โซเดียมสูง",
+          parts: ["vessels", "heart"],
+          arrows: [
+            { points: [[102, 268], [139, 254], [178, 252], [219, 239]], text: "ความดันสูง", label: [156, 253] },
+          ],
           steps: [
             ["หลอดเลือด", "อาหารแปรรูปบางชนิดมีโซเดียมสูง หากได้รับโซเดียมมากเป็นประจำ ความดันเลือดอาจสูงขึ้น"],
             ["หัวใจ", "ความดันเลือดที่สูงต่อเนื่องเพิ่มความเสี่ยงโรคหลอดเลือดหัวใจ"],
@@ -115,6 +149,8 @@ const issueCases = {
       paths: [
         {
           title: "เมื่อน้ำตาลสัมผัสฟันบ่อย",
+          choice: "น้ำตาลกับฟัน",
+          parts: ["teeth"],
           steps: [
             ["เคลือบฟัน", "แบคทีเรียในคราบฟันใช้น้ำตาลแล้วสร้างกรด กรดทำลายผิวฟันและเพิ่มความเสี่ยงฟันผุ"],
             ["เส้นประสาทในฟัน", "ถ้าฟันผุลึกถึงเนื้อเยื่อด้านใน อาจปวดฟันและเคี้ยวลำบาก"],
@@ -122,6 +158,14 @@ const issueCases = {
         },
         {
           title: "ถ้าดื่มจนได้พลังงานเกินและไขมันสะสมมากขึ้น",
+          choice: "พลังงานเกินและภาวะดื้อต่ออินซูลิน",
+          parts: ["adipose", "liver", "muscle", "pancreas"],
+          arrows: [
+            { points: [[243, 426], [191, 410], [147, 385], [166, 279]], text: "ดื้อต่ออินซูลิน", label: [125, 389] },
+            { points: [[258, 424], [286, 390], [306, 353], [311, 305]], text: "ดื้อต่ออินซูลิน", label: [308, 371] },
+            { points: [[174, 265], [188, 233], [218, 236], [224, 298]], text: "ต้องใช้อินซูลินเพิ่ม", label: [205, 219] },
+            { points: [[303, 299], [274, 319], [233, 309]] },
+          ],
           steps: [
             ["เนื้อเยื่อไขมัน", "พลังงานจากเครื่องดื่มหวานอาจทำให้ได้พลังงานเกินและน้ำหนักเพิ่มขึ้น"],
             ["ตับและกล้ามเนื้อ", "ไขมันส่วนเกินเพิ่มความเสี่ยงภาวะดื้อต่ออินซูลิน ซึ่งทำให้ตับและกล้ามเนื้อตอบสนองต่ออินซูลินได้ลดลง"],
@@ -155,6 +199,11 @@ const issueCases = {
       paths: [
         {
           title: "จากแผลในกระเพาะไปถึงการเสียเลือด",
+          choice: "กระเพาะอาหารและเลือด",
+          parts: ["stomach", "blood"],
+          arrows: [
+            { points: [[250, 266], [220, 226], [155, 228], [104, 249]], text: "เสียเลือด", label: [171, 228] },
+          ],
           steps: [
             ["กระเพาะอาหาร", "ยากลุ่มนี้อาจทำให้เยื่อบุกระเพาะถูกทำลายได้ง่ายขึ้น และเกิดแผลที่มีเลือดออกได้"],
             ["เลือด", "ถ้าเสียเลือดทีละน้อยเป็นเวลานาน อาจเกิดภาวะโลหิตจางและรู้สึกเหนื่อยง่าย"],
@@ -162,6 +211,11 @@ const issueCases = {
         },
         {
           title: "จากไตไปถึงสมดุลน้ำในร่างกาย",
+          choice: "ไตและสมดุลน้ำ",
+          parts: ["kidneys", "tissue"],
+          arrows: [
+            { points: [[264, 325], [265, 351], [287, 374], [313, 361]], text: "น้ำส่วนเกินคั่ง", label: [270, 369] },
+          ],
           steps: [
             ["ไต", "การใช้ยากลุ่มนี้นาน ๆ อาจทำให้ไตเสียหายและกรองเลือดได้ลดลง"],
             ["น้ำและของเสียในร่างกาย", "ถ้าไตทำงานลดลงมาก น้ำส่วนเกินและของเสียอาจคั่ง เช่น มีอาการบวมที่ขาหรือข้อเท้า"],
@@ -195,7 +249,12 @@ const issueTitle = document.querySelector("#issue-factor-title");
 const issueSummary = document.querySelector("#issue-factor-summary");
 const issueSteps = document.querySelector("#issue-factor-steps");
 const issueRiskCondition = document.querySelector("#issue-risk-condition");
-const issueRiskPaths = document.querySelector("#issue-risk-paths");
+const issueRiskChoices = document.querySelector("#issue-risk-choices");
+const issueRiskCanvas = document.querySelector("#issue-risk-anatomy");
+const issueRiskContext = anatomyContext(issueRiskCanvas);
+const issueRiskLabels = document.querySelector("#issue-risk-labels");
+const issueRiskCaption = document.querySelector("#issue-risk-caption");
+const issueRiskPath = document.querySelector("#issue-risk-path");
 const issueRiskSources = document.querySelector("#issue-risk-sources");
 const issueRiskPrompt = issueRiskCondition.textContent;
 const issueProtection = document.querySelector("#issue-protection");
@@ -208,19 +267,39 @@ function setIssueTone(element, { color, tint }) {
   element.style.setProperty("--issue-tint", tint);
 }
 
-function drawIssueMarker(point, label, color) {
-  issueContext.beginPath();
-  issueContext.moveTo(...point);
-  issueContext.lineTo(...label);
-  issueContext.strokeStyle = color;
-  issueContext.lineWidth = 1.8;
-  issueContext.stroke();
-  issueContext.beginPath();
-  issueContext.arc(...point, 4.8, 0, Math.PI * 2);
-  issueContext.fillStyle = color;
-  issueContext.fill();
-  issueContext.strokeStyle = "#ffffff";
-  issueContext.stroke();
+function drawIssueMarker(context, point, label, color) {
+  context.beginPath();
+  context.moveTo(...point);
+  context.lineTo(...label);
+  context.strokeStyle = color;
+  context.lineWidth = 1.8;
+  context.stroke();
+  context.beginPath();
+  context.arc(...point, 4.8, 0, Math.PI * 2);
+  context.fillStyle = color;
+  context.fill();
+  context.strokeStyle = "#ffffff";
+  context.stroke();
+}
+
+function drawIssueBody(context, markers, tone) {
+  context.clearRect(0, 0, anatomyWidth, anatomyHeight);
+  context.save();
+  context.globalAlpha = 0.52;
+  drawAnatomy(context);
+  context.restore();
+  const highlights = new Map(markers.filter(({ organ }) => organ).map(({ organ }) => [organ, "focus"]));
+  drawOrganHighlights(context, highlights, 1, tone);
+}
+
+function placeIssueLabel(layer, text, [x, y], tone, className = "") {
+  const label = document.createElement("span");
+  label.className = className;
+  label.textContent = text;
+  setIssueTone(label, tone);
+  label.style.left = (x / anatomyWidth * 100) + "%";
+  label.style.top = (y / anatomyHeight * 100) + "%";
+  layer.append(label);
 }
 
 function createIssueRiskPath({ title, steps }) {
@@ -243,9 +322,53 @@ function createIssueRiskPath({ title, steps }) {
   return path;
 }
 
-function renderIssueRisk({ condition = issueRiskPrompt, paths = [], sources = [] } = {}) {
+function renderIssueRiskPath(path, tone) {
+  const markers = path?.parts.map(part => riskMarkers[part]) ?? [];
+  const title = path?.title ?? issueCases.normal.title;
+  issueRiskLabels.replaceChildren();
+  issueRiskCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + [title, ...markers.map(({ name }) => name)].join(" · "));
+  issueRiskCaption.hidden = !path;
+  drawIssueBody(issueRiskContext, markers, tone);
+
+  for (const { points, text, label } of path?.arrows ?? []) {
+    drawAnatomyArrow(issueRiskContext, points, tone.color, false, 3.8);
+    if (text) placeIssueLabel(issueRiskLabels, text, label, tone, "issue-arrow-label");
+  }
+  for (const { point, label, name } of markers) {
+    drawIssueMarker(issueRiskContext, point, label, tone.color);
+    placeIssueLabel(issueRiskLabels, name, label, tone);
+  }
+
+  if (path) {
+    issueRiskPath.replaceChildren(createIssueRiskPath(path));
+  } else {
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    const detail = document.createElement("p");
+    detail.textContent = issueCases.normal.summary;
+    issueRiskPath.replaceChildren(heading, detail);
+  }
+}
+
+function renderIssueRisk(tone, { condition = issueRiskPrompt, paths = [], sources = [] } = {}) {
   issueRiskCondition.textContent = condition;
-  issueRiskPaths.replaceChildren(...paths.map(createIssueRiskPath));
+  issueRiskChoices.replaceChildren();
+  issueRiskChoices.hidden = paths.length < 2;
+  if (paths.length > 1) {
+    for (const [index, path] of paths.entries()) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = path.choice ?? path.title;
+      button.setAttribute("aria-controls", "issue-risk-result");
+      button.setAttribute("aria-pressed", String(index === 0));
+      button.addEventListener("click", () => {
+        for (const choice of issueRiskChoices.children) choice.setAttribute("aria-pressed", String(choice === button));
+        renderIssueRiskPath(path, tone);
+      });
+      issueRiskChoices.append(button);
+    }
+  }
+  renderIssueRiskPath(paths[0], tone);
   issueRiskSources.replaceChildren(...sources.map(([name, url]) => {
     const item = document.createElement("li");
     const link = document.createElement("a");
@@ -267,20 +390,12 @@ function renderIssueFactor(id) {
   }
   issueTitle.textContent = factor.title;
   issueSummary.textContent = protectedSkin ? factor.protectedSummary : factor.summary;
-  renderIssueRisk(factor.risk);
   issueProtection.hidden = !showingSun;
   issueCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + factor.title);
   issueLabels.replaceChildren();
   issueSteps.replaceChildren();
 
-  issueContext.clearRect(0, 0, anatomyWidth, anatomyHeight);
-  issueContext.save();
-  issueContext.globalAlpha = 0.52;
-  drawAnatomy(issueContext);
-  issueContext.restore();
-  const highlights = new Map(factor.markers.filter(({ organ }) => organ)
-    .map(({ organ }) => [organ, "focus"]));
-  drawOrganHighlights(issueContext, highlights, 1, protectedSkin ? sunscreenTone : factor);
+  drawIssueBody(issueContext, factor.markers, protectedSkin ? sunscreenTone : factor);
   issueContext.save();
   if (protectedSkin) issueContext.globalAlpha = 0.34;
   for (const { points, dashed } of factor.routes) drawAnatomyArrow(issueContext, points, factor.color, dashed, 4.2);
@@ -288,13 +403,8 @@ function renderIssueFactor(id) {
 
   for (const { organ, name = organsById.get(organ)?.name, point, label, detail } of factor.markers) {
     const tone = protectedSkin && organ === "skin" ? sunscreenTone : factor;
-    drawIssueMarker(point, label, tone.color);
-    const marker = document.createElement("span");
-    marker.textContent = name;
-    setIssueTone(marker, tone);
-    marker.style.left = (label[0] / anatomyWidth * 100) + "%";
-    marker.style.top = (label[1] / anatomyHeight * 100) + "%";
-    issueLabels.append(marker);
+    drawIssueMarker(issueContext, point, label, tone.color);
+    placeIssueLabel(issueLabels, name, label, tone);
     if (!detail) continue;
     const item = document.createElement("div");
     const term = document.createElement("dt");
@@ -306,9 +416,15 @@ function renderIssueFactor(id) {
   }
 }
 
+function selectIssueFactor(id) {
+  const factor = issueCases[id];
+  renderIssueFactor(id);
+  renderIssueRisk(factor, factor.risk);
+}
+
 issueSunscreen.addEventListener("change", () => renderIssueFactor("sun"));
 for (const button of issueButtons) {
   setIssueTone(button, issueCases[button.dataset.issueFactor]);
-  button.addEventListener("click", () => renderIssueFactor(button.dataset.issueFactor));
+  button.addEventListener("click", () => selectIssueFactor(button.dataset.issueFactor));
 }
-renderIssueFactor("normal");
+selectIssueFactor("normal");
