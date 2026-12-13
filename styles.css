@@ -151,6 +151,16 @@ a { color: inherit; }
 .factor-examples > div:last-child { padding-bottom: 0; }
 .factor-examples dt { color: var(--green); font-weight: 750; }
 .factor-examples dd { margin: 3px 0 0; color: var(--muted); line-height: 1.65; }
+.issue-risk {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-inline-start: 4px solid #a54818;
+  border-radius: 8px;
+  background: #fff0df;
+  color: #6e3517;
+}
+.issue-risk h4 { margin: 0 0 4px; }
+.issue-risk p { margin: 0; color: inherit; }
 @media (max-width: 700px) { .issue-result { grid-template-columns: minmax(0, 1fr); } }
 .energy-sources { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .energy-sources div { flex: 1 1 84px; padding: 9px; border-radius: 8px; background: #fff2de; color: #6b440e; text-align: center; }

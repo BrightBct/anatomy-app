@@ -8,10 +8,10 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=c43022da16">
+  <link rel="stylesheet" href="./styles.css?v=dc1c67985f">
   <script src="./anatomy-art.js?v=0c360c2f48" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=0e3ee270a5" defer></script>
+  <script src="./issues.js?v=699a9f11d9" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -178,8 +178,8 @@
         </div>
         <div role="group" aria-labelledby="internal-factors-title">
           <h3 id="internal-factors-title">ปัจจัยที่มีผลภายในร่างกาย</h3>
-          <button type="button" data-issue-factor="food" aria-controls="issue-result" aria-pressed="false">อาหาร</button>
-          <button type="button" data-issue-factor="water" aria-controls="issue-result" aria-pressed="false">น้ำ</button>
+          <button type="button" data-issue-factor="food" aria-controls="issue-result" aria-pressed="false">อาหารแปรรูปสูง</button>
+          <button type="button" data-issue-factor="milk-tea" aria-controls="issue-result" aria-pressed="false">ชานมหวาน</button>
           <button type="button" data-issue-factor="medicine" aria-controls="issue-result" aria-pressed="false">ยาที่กิน</button>
         </div>
       </div>
@@ -197,6 +197,10 @@
             <h3 id="issue-factor-title"></h3>
             <p id="issue-factor-summary"></p>
             <dl id="issue-factor-steps" class="factor-examples"></dl>
+            <div id="issue-risk" class="issue-risk" hidden>
+              <h4 id="issue-risk-title"></h4>
+              <p id="issue-risk-detail"></p>
+            </div>
           </div>
           <label id="issue-protection" class="issue-protection" hidden>
             <input id="issue-sunscreen" type="checkbox"> ลองใช้ครีมกันแดด

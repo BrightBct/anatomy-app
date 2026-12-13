@@ -39,8 +39,12 @@ const issueCases = {
   },
   food: {
     color: "#146648", tint: "#e0f2e8",
-    title: "อาหารผ่านทางเดินอาหาร",
-    summary: "ร่างกายย่อยอาหารและดูดซึมสารอาหารไปให้เซลล์ใช้",
+    title: "อาหารแปรรูปสูงกับพลังงานที่ได้รับ",
+    summary: "บะหมี่กึ่งสำเร็จรูปและขนมขบเคี้ยวบางชนิดเป็นตัวอย่างของอาหารแปรรูปสูง ร่างกายย่อยและดูดซึมสารอาหารตามทางเดินอาหารเหมือนอาหารทั่วไป",
+    risk: {
+      title: "เมื่อกินอาหารแปรรูปสูงเป็นหลัก",
+      detail: "ในงานทดลอง ผู้เข้าร่วมกินพลังงานมากขึ้นและน้ำหนักเพิ่มขึ้นในช่วงที่กินอาหารแปรรูปสูง หากได้รับพลังงานเกินที่ร่างกายใช้เป็นประจำ น้ำหนักมีแนวโน้มเพิ่มขึ้น",
+    },
     markers: [
       { organ: "mouth", point: [200, 127], label: [104, 117], detail: "ฟันบดอาหารและน้ำลายเริ่มย่อยแป้ง" },
       { organ: "stomach", point: [247, 277], label: [336, 249], detail: "กระเพาะคลุกอาหารกับกรดและเอนไซม์" },
@@ -48,18 +52,22 @@ const issueCases = {
     ],
     routes: [{ points: swallowedPath }],
   },
-  water: {
+  "milk-tea": {
     color: "#185ba7", tint: "#e2eeff",
-    title: "น้ำจากทางเดินอาหารสู่เลือด",
-    summary: "น้ำที่ดื่มถูกดูดซึมเข้าสู่เลือด ไตช่วยปรับปริมาณน้ำที่เก็บไว้และขับออก",
+    title: "น้ำตาลในชานมหวานไปไหน?",
+    summary: "ชานมหวานเป็นตัวอย่างของเครื่องดื่มที่เติมน้ำตาล ปริมาณน้ำตาลขึ้นอยู่กับสูตรและขนาดแก้ว",
+    risk: {
+      title: "เมื่อดื่มเครื่องดื่มหวานบ่อย ๆ",
+      detail: "น้ำตาลเพิ่มพลังงานที่ได้รับในแต่ละวัน และอาจเพิ่มโอกาสน้ำหนักขึ้น น้ำตาลที่สัมผัสฟันบ่อย ๆ ยังเพิ่มความเสี่ยงฟันผุ",
+    },
     markers: [
-      { organ: "mouth", point: [200, 127], label: [104, 117], detail: "น้ำที่ดื่มไหลผ่านทางเดินอาหาร" },
-      { organ: "small-intestine", point: [213, 358], label: [78, 384], detail: "น้ำถูกดูดซึมเข้าสู่กระแสเลือด" },
-      { organ: "kidneys", point: [265, 319], label: [340, 310], detail: "ไตกรองเลือดและปรับปริมาณน้ำที่ขับออกทางปัสสาวะ" },
+      { organ: "mouth", point: [200, 127], label: [104, 117], detail: "น้ำตาลสัมผัสฟันขณะดื่ม ชานมที่กลืนลงไปผ่านกระเพาะก่อนถึงลำไส้เล็ก" },
+      { organ: "small-intestine", point: [213, 358], label: [304, 395], detail: "ลำไส้เล็กย่อยน้ำตาลบางชนิดให้เป็นน้ำตาลโมเลกุลเล็ก แล้วดูดซึมเข้าสู่เลือด" },
+      { name: "กระแสเลือด", point: [93, 315], label: [75, 273], detail: "ระดับกลูโคสในเลือดอาจสูงขึ้นชั่วคราว แล้วอินซูลินช่วยให้เซลล์รับกลูโคสไปใช้หรือเก็บไว้" },
     ],
     routes: [
       { points: swallowedPath },
-      { points: [[213, 358], [238, 348], [252, 332], [265, 319]], dashed: true },
+      { points: [[213, 358], [160, 345], [120, 331], [93, 315]], dashed: true },
     ],
   },
   medicine: {
@@ -85,6 +93,9 @@ const issueLabels = document.querySelector("#issue-labels");
 const issueTitle = document.querySelector("#issue-factor-title");
 const issueSummary = document.querySelector("#issue-factor-summary");
 const issueSteps = document.querySelector("#issue-factor-steps");
+const issueRisk = document.querySelector("#issue-risk");
+const issueRiskTitle = document.querySelector("#issue-risk-title");
+const issueRiskDetail = document.querySelector("#issue-risk-detail");
 const issueProtection = document.querySelector("#issue-protection");
 const issueSunscreen = document.querySelector("#issue-sunscreen");
 const issueButtons = [...document.querySelectorAll("[data-issue-factor]")];
@@ -120,6 +131,9 @@ function renderIssueFactor(id) {
   }
   issueTitle.textContent = factor.title;
   issueSummary.textContent = protectedSkin ? factor.protectedSummary : factor.summary;
+  issueRisk.hidden = !factor.risk;
+  issueRiskTitle.textContent = factor.risk?.title ?? "";
+  issueRiskDetail.textContent = factor.risk?.detail ?? "";
   issueProtection.hidden = !showingSun;
   issueCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + factor.title);
   issueLabels.replaceChildren();
