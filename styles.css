@@ -152,16 +152,62 @@ a { color: inherit; }
 .factor-examples dt { color: var(--green); font-weight: 750; }
 .factor-examples dd { margin: 3px 0 0; color: var(--muted); line-height: 1.65; }
 .issue-risk {
-  margin-top: 14px;
-  padding: 10px 12px;
-  border-inline-start: 4px solid #a54818;
-  border-radius: 8px;
-  background: #fff0df;
-  color: #6e3517;
+  --risk-ink: #773615;
+  grid-column: 1 / -1;
+  border-color: #dfbdab;
+  border-top: 4px solid #a54818;
+  background: #fff5eb;
+  color: var(--risk-ink);
 }
-.issue-risk h4 { margin: 0 0 4px; }
-.issue-risk p { margin: 0; color: inherit; }
-@media (max-width: 700px) { .issue-result { grid-template-columns: minmax(0, 1fr); } }
+.issue-risk p { color: inherit; }
+.issue-risk-paths:not(:empty) { display: grid; gap: 16px; margin-top: 15px; }
+.issue-risk-paths h4 { margin: 0 0 6px; font-size: .94rem; }
+.issue-risk-flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.issue-risk-flow li {
+  position: relative;
+  padding: 10px 12px;
+  border: 1px solid #dfbdab;
+  border-radius: 9px;
+  background: var(--white);
+}
+.issue-risk-flow p { margin: 3px 0 0; color: var(--ink); font-size: .9rem; }
+.issue-risk-flow li:not(:last-child)::after {
+  position: absolute;
+  inset-inline-start: calc(100% + 8px);
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  content: "";
+}
+.issue-risk-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .78rem;
+}
+@media (max-width: 700px) {
+  .issue-result { grid-template-columns: minmax(0, 1fr); }
+  .issue-risk-flow { grid-auto-flow: row; gap: 22px; }
+  .issue-risk-flow li:not(:last-child)::after {
+    inset-inline-start: calc(50% - 6px);
+    top: calc(100% + 3px);
+    transform: rotate(135deg);
+  }
+}
 .energy-sources { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .energy-sources div { flex: 1 1 84px; padding: 9px; border-radius: 8px; background: #fff2de; color: #6b440e; text-align: center; }
 .energy-sources dt { font-size: .82rem; }

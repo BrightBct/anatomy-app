@@ -16,6 +16,21 @@ const issueCases = {
     color: "#663c96", tint: "#f1e8fa",
     title: "ฝุ่นจากอากาศเข้าสู่ปอด",
     summary: "ฝุ่นขนาดเล็กอย่าง PM2.5 ลงไปได้ลึกในปอดและส่งผลต่อระบบหายใจ",
+    risk: {
+      condition: "เมื่อหายใจเอาฝุ่น PM2.5 เข้าไปซ้ำ ๆ เป็นเวลานาน",
+      paths: [{
+        title: "จากปอดไปถึงหัวใจ",
+        steps: [
+          ["ปอด", "ฝุ่นอาจทำให้ทางเดินหายใจอักเสบ และเมื่อได้รับต่อเนื่อง การทำงานของปอดอาจลดลง"],
+          ["หลอดเลือด", "การอักเสบที่เกิดขึ้นหลังสูดฝุ่นอาจส่งผลต่อหลอดเลือด ทำให้หลอดเลือดทำงานผิดปกติ"],
+          ["หัวใจ", "เมื่อหลอดเลือดที่เลี้ยงหัวใจตีบลง เลือดไปเลี้ยงหัวใจได้น้อยลง ความเสี่ยงโรคหัวใจจึงเพิ่มขึ้น"],
+        ],
+      }],
+      sources: [
+        ["EPA · ฝุ่นกับปอดและหัวใจ", "https://www.epa.gov/pmcourse/course-outline-and-key-points-particle-pollution"],
+        ["EPA · ผลต่อหลอดเลือด", "https://www.epa.gov/air-research/clinical-outcomes-related-particulate-matter-exposure-and-cardiovascular-disease"],
+      ],
+    },
     markers: [
       { name: "จมูก", point: [199, 110], label: [294, 105], detail: "ฝุ่นปะปนมากับอากาศที่หายใจเข้า" },
       { organ: "lungs", point: [173, 226], label: [90, 233], detail: "ฝุ่นขนาดเล็กเดินทางไปถึงส่วนลึกของปอดได้" },
@@ -27,6 +42,25 @@ const issueCases = {
     title: "รังสี UV สัมผัสผิวหนัง",
     summary: "แสงแดดมีรังสี UV ซึ่งอาจทำให้ผิวไหม้ ลองเปิดครีมกันแดดเพื่อเทียบภาพ",
     protectedSummary: "สีเขียวแสดงผิวบริเวณที่ทาครีมกันแดด ลูกศรสีส้มที่จางลงแสดงว่ารังสี UV ถึงผิวน้อยลง",
+    risk: {
+      condition: "เมื่อผิวหรือดวงตาได้รับรังสี UV มากซ้ำ ๆ เป็นเวลานาน",
+      paths: [
+        {
+          title: "ผลต่อผิว",
+          steps: [
+            ["เซลล์ผิวหนัง", "รังสี UV ทำลายเซลล์ผิว เมื่อความเสียหายสะสม ผิวอาจแก่เร็วและเสี่ยงมะเร็งผิวหนังมากขึ้น"],
+          ],
+        },
+        {
+          title: "ผลต่อการมองเห็น",
+          steps: [
+            ["เลนส์ตา", "การได้รับ UV สะสมเพิ่มความเสี่ยงที่เลนส์ตาจะขุ่น หรือที่เรียกว่าต้อกระจก"],
+            ["การมองเห็น", "เมื่อเลนส์ขุ่น แสงผ่านได้ไม่ดี ภาพจึงอาจดูมัวลง"],
+          ],
+        },
+      ],
+      sources: [["WHO · รังสี UV กับผิวหนังและดวงตา", "https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation"]],
+    },
     markers: [
       { name: "รังสี UV", point: [343, 131], label: [343, 96] },
       { organ: "skin", point: [319, 340], label: [309, 396], detail: "บริเวณแขนเป็นตัวอย่างจุดที่แสงแดดสัมผัสผิว" },
@@ -42,8 +76,28 @@ const issueCases = {
     title: "อาหารแปรรูปสูงกับพลังงานที่ได้รับ",
     summary: "บะหมี่กึ่งสำเร็จรูปและขนมขบเคี้ยวบางชนิดเป็นตัวอย่างของอาหารแปรรูปสูง ร่างกายย่อยและดูดซึมสารอาหารตามทางเดินอาหารเหมือนอาหารทั่วไป",
     risk: {
-      title: "เมื่อกินอาหารแปรรูปสูงเป็นหลัก",
-      detail: "ในงานทดลอง ผู้เข้าร่วมกินพลังงานมากขึ้นและน้ำหนักเพิ่มขึ้นในช่วงที่กินอาหารแปรรูปสูง หากได้รับพลังงานเกินที่ร่างกายใช้เป็นประจำ น้ำหนักมีแนวโน้มเพิ่มขึ้น",
+      condition: "เมื่อกินอาหารแปรรูปสูงเป็นหลัก ร่างกายอาจได้รับพลังงานหรือโซเดียมมากขึ้น ขึ้นอยู่กับชนิดและปริมาณที่กิน",
+      paths: [
+        {
+          title: "ถ้าได้พลังงานเกินเป็นประจำ",
+          steps: [
+            ["เนื้อเยื่อไขมัน", "ในงานทดลอง ผู้ที่กินอาหารแปรรูปสูงกินพลังงานมากขึ้นและน้ำหนักเพิ่มขึ้น เมื่อได้พลังงานเกินต่อเนื่อง ร่างกายสามารถสะสมส่วนเกินเป็นไขมัน"],
+            ["ตับ", "เมื่อมีไขมันส่วนเกินมากขึ้น ความเสี่ยงที่ไขมันจะสะสมในตับก็เพิ่มขึ้น"],
+          ],
+        },
+        {
+          title: "ถ้าได้โซเดียมสูงเป็นประจำ",
+          steps: [
+            ["หลอดเลือด", "อาหารแปรรูปบางชนิดมีโซเดียมสูง หากได้รับโซเดียมมากเป็นประจำ ความดันเลือดอาจสูงขึ้น"],
+            ["หัวใจ", "ความดันเลือดที่สูงต่อเนื่องเพิ่มความเสี่ยงโรคหลอดเลือดหัวใจ"],
+          ],
+        },
+      ],
+      sources: [
+        ["Hall และคณะ · อาหารแปรรูปสูงกับน้ำหนัก", "https://pubmed.ncbi.nlm.nih.gov/31105044/"],
+        ["NIDDK · ไขมันพอกตับ", "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/symptoms-causes"],
+        ["WHO · โซเดียมกับความดันเลือด", "https://www.who.int/tools/elena/interventions/sodium-cvd-adults"],
+      ],
     },
     markers: [
       { organ: "mouth", point: [200, 127], label: [104, 117], detail: "ฟันบดอาหารและน้ำลายเริ่มย่อยแป้ง" },
@@ -57,8 +111,30 @@ const issueCases = {
     title: "น้ำตาลในชานมหวานไปไหน?",
     summary: "ชานมหวานเป็นตัวอย่างของเครื่องดื่มที่เติมน้ำตาล ปริมาณน้ำตาลขึ้นอยู่กับสูตรและขนาดแก้ว",
     risk: {
-      title: "เมื่อดื่มเครื่องดื่มหวานบ่อย ๆ",
-      detail: "น้ำตาลเพิ่มพลังงานที่ได้รับในแต่ละวัน และอาจเพิ่มโอกาสน้ำหนักขึ้น น้ำตาลที่สัมผัสฟันบ่อย ๆ ยังเพิ่มความเสี่ยงฟันผุ",
+      condition: "เมื่อดื่มชานมหวานหรือเครื่องดื่มเติมน้ำตาลบ่อย ๆ",
+      paths: [
+        {
+          title: "เมื่อน้ำตาลสัมผัสฟันบ่อย",
+          steps: [
+            ["เคลือบฟัน", "แบคทีเรียในคราบฟันใช้น้ำตาลแล้วสร้างกรด กรดทำลายผิวฟันและเพิ่มความเสี่ยงฟันผุ"],
+            ["เส้นประสาทในฟัน", "ถ้าฟันผุลึกถึงเนื้อเยื่อด้านใน อาจปวดฟันและเคี้ยวลำบาก"],
+          ],
+        },
+        {
+          title: "ถ้าดื่มจนได้พลังงานเกินและไขมันสะสมมากขึ้น",
+          steps: [
+            ["เนื้อเยื่อไขมัน", "พลังงานจากเครื่องดื่มหวานอาจทำให้ได้พลังงานเกินและน้ำหนักเพิ่มขึ้น"],
+            ["ตับและกล้ามเนื้อ", "ไขมันส่วนเกินเพิ่มความเสี่ยงภาวะดื้อต่ออินซูลิน ซึ่งทำให้ตับและกล้ามเนื้อตอบสนองต่ออินซูลินได้ลดลง"],
+            ["ตับอ่อน", "เมื่อเซลล์ตอบสนองต่ออินซูลินลดลง ตับอ่อนอาจต้องสร้างอินซูลินเพิ่ม ถ้าชดเชยไม่ไหว น้ำตาลในเลือดอาจสูงต่อเนื่อง"],
+          ],
+        },
+      ],
+      sources: [
+        ["WHO · น้ำตาลและฟันผุ", "https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries"],
+        ["NIDCR · เมื่อฟันผุลึก", "https://www.nidcr.nih.gov/health-info/tooth-decay"],
+        ["WHO · เครื่องดื่มหวานและน้ำหนัก", "https://www.who.int/tools/elena/interventions/ssbs-adult-weight"],
+        ["NIDDK · ภาวะดื้อต่ออินซูลิน", "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance"],
+      ],
     },
     markers: [
       { organ: "mouth", point: [200, 127], label: [104, 117], detail: "น้ำตาลสัมผัสฟันขณะดื่ม ชานมที่กลืนลงไปผ่านกระเพาะก่อนถึงลำไส้เล็ก" },
@@ -72,8 +148,33 @@ const issueCases = {
   },
   medicine: {
     color: "#9c305a", tint: "#fce8ef",
-    title: "ยาที่กินถูกดูดซึมเข้าสู่เลือดได้",
-    summary: "เลือดพายาที่ดูดซึมแล้วไปยังส่วนต่าง ๆ ของร่างกาย การออกฤทธิ์และผลข้างเคียงขึ้นกับชนิดยา",
+    title: "ยาแก้ปวดกลุ่ม NSAIDs เข้าสู่เลือด",
+    summary: "ไอบูโพรเฟนเป็นตัวอย่างของยาแก้ปวดกลุ่ม NSAIDs เมื่อยาถูกดูดซึม เลือดจะพายาไปยังส่วนต่าง ๆ ของร่างกาย",
+    risk: {
+      condition: "เมื่อใช้ยาแก้ปวดกลุ่ม NSAIDs เป็นเวลานาน ความเสี่ยงขึ้นอยู่กับชนิดยา ขนาดยา และสุขภาพของแต่ละคน",
+      paths: [
+        {
+          title: "จากแผลในกระเพาะไปถึงการเสียเลือด",
+          steps: [
+            ["กระเพาะอาหาร", "ยากลุ่มนี้อาจทำให้เยื่อบุกระเพาะถูกทำลายได้ง่ายขึ้น และเกิดแผลที่มีเลือดออกได้"],
+            ["เลือด", "ถ้าเสียเลือดทีละน้อยเป็นเวลานาน อาจเกิดภาวะโลหิตจางและรู้สึกเหนื่อยง่าย"],
+          ],
+        },
+        {
+          title: "จากไตไปถึงสมดุลน้ำในร่างกาย",
+          steps: [
+            ["ไต", "การใช้ยากลุ่มนี้นาน ๆ อาจทำให้ไตเสียหายและกรองเลือดได้ลดลง"],
+            ["น้ำและของเสียในร่างกาย", "ถ้าไตทำงานลดลงมาก น้ำส่วนเกินและของเสียอาจคั่ง เช่น มีอาการบวมที่ขาหรือข้อเท้า"],
+          ],
+        },
+      ],
+      sources: [
+        ["NIDDK · แผลในกระเพาะอาหาร", "https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes"],
+        ["NIDDK · เลือดออกในทางเดินอาหาร", "https://www.niddk.nih.gov/health-information/digestive-diseases/gastrointestinal-bleeding/symptoms-causes"],
+        ["NIDDK · การใช้ยากับสุขภาพไต", "https://www.niddk.nih.gov/health-information/kidney-disease/keeping-kidneys-safe"],
+        ["NIDDK · ผลจากการกรองของไตที่ลดลง", "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/what-is-kidney-failure"],
+      ],
+    },
     markers: [
       { organ: "mouth", point: [200, 127], label: [104, 117], detail: "เริ่มจากการกลืนยา" },
       { organ: "small-intestine", point: [213, 358], label: [304, 395], detail: "ยาที่กินหลายชนิดถูกดูดซึมที่ลำไส้เล็ก" },
@@ -93,9 +194,10 @@ const issueLabels = document.querySelector("#issue-labels");
 const issueTitle = document.querySelector("#issue-factor-title");
 const issueSummary = document.querySelector("#issue-factor-summary");
 const issueSteps = document.querySelector("#issue-factor-steps");
-const issueRisk = document.querySelector("#issue-risk");
-const issueRiskTitle = document.querySelector("#issue-risk-title");
-const issueRiskDetail = document.querySelector("#issue-risk-detail");
+const issueRiskCondition = document.querySelector("#issue-risk-condition");
+const issueRiskPaths = document.querySelector("#issue-risk-paths");
+const issueRiskSources = document.querySelector("#issue-risk-sources");
+const issueRiskPrompt = issueRiskCondition.textContent;
 const issueProtection = document.querySelector("#issue-protection");
 const issueSunscreen = document.querySelector("#issue-sunscreen");
 const issueButtons = [...document.querySelectorAll("[data-issue-factor]")];
@@ -121,6 +223,40 @@ function drawIssueMarker(point, label, color) {
   issueContext.stroke();
 }
 
+function createIssueRiskPath({ title, steps }) {
+  const path = document.createElement("div");
+  const heading = document.createElement("h4");
+  heading.textContent = title;
+  const flow = document.createElement("ol");
+  flow.className = "issue-risk-flow";
+  flow.setAttribute("role", "list");
+  for (const [name, detail] of steps) {
+    const step = document.createElement("li");
+    const label = document.createElement("strong");
+    label.textContent = name;
+    const explanation = document.createElement("p");
+    explanation.textContent = detail;
+    step.append(label, explanation);
+    flow.append(step);
+  }
+  path.append(heading, flow);
+  return path;
+}
+
+function renderIssueRisk({ condition = issueRiskPrompt, paths = [], sources = [] } = {}) {
+  issueRiskCondition.textContent = condition;
+  issueRiskPaths.replaceChildren(...paths.map(createIssueRiskPath));
+  issueRiskSources.replaceChildren(...sources.map(([name, url]) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = name;
+    item.append(link);
+    return item;
+  }));
+  issueRiskSources.hidden = sources.length === 0;
+}
+
 function renderIssueFactor(id) {
   const factor = issueCases[id];
   const showingSun = id === "sun";
@@ -131,9 +267,7 @@ function renderIssueFactor(id) {
   }
   issueTitle.textContent = factor.title;
   issueSummary.textContent = protectedSkin ? factor.protectedSummary : factor.summary;
-  issueRisk.hidden = !factor.risk;
-  issueRiskTitle.textContent = factor.risk?.title ?? "";
-  issueRiskDetail.textContent = factor.risk?.detail ?? "";
+  renderIssueRisk(factor.risk);
   issueProtection.hidden = !showingSun;
   issueCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + factor.title);
   issueLabels.replaceChildren();

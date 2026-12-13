@@ -8,10 +8,10 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=dc1c67985f">
+  <link rel="stylesheet" href="./styles.css?v=5bfba77b5c">
   <script src="./anatomy-art.js?v=0c360c2f48" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=699a9f11d9" defer></script>
+  <script src="./issues.js?v=1dc84a50fd" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -40,7 +40,7 @@
     <nav class="lesson-navigation" aria-label="เลือกหัวข้อบทเรียน">
       <a href="#journey" data-lesson="journey" aria-current="true">ร่างกายจัดการอาหารยังไง</a>
       <a href="#food-effects" data-lesson="food-effects">อาหารส่งผลต่อร่างกายยังไง</a>
-      <a href="#issues" data-lesson="issues">ปัญหาที่อาจเกิดขึ้น</a>
+      <a href="#issues" data-lesson="issues">ปัจจัยเสี่ยง</a>
     </nav>
     <nav id="impact-navigation" class="lesson-navigation secondary-navigation" aria-label="ผลของอาหารต่อร่างกาย" hidden>
       <a href="#food-energy" data-lesson="food-energy">พลังงาน</a>
@@ -166,7 +166,7 @@
     <section id="issues-overview" class="issues-overview" aria-labelledby="issues-title" hidden>
       <div class="impact-card issues-baseline">
         <h2 id="issues-title" tabindex="-1">อะไรทำให้ร่างกายทำงานเปลี่ยนไป?</h2>
-        <p>เริ่มจากร่างกายที่ทำงานตามปกติ แล้วเลือกปัจจัยเพื่อดูจุดที่มีผลต่อร่างกาย ผลขึ้นอยู่กับชนิด ปริมาณ และระยะเวลาที่ได้รับ</p>
+        <p>เริ่มจากร่างกายที่ทำงานตามปกติ แล้วเลือกปัจจัยเพื่อดูว่าร่างกายได้รับอะไร และอวัยวะใดอาจได้รับผลเมื่อเจอปัจจัยนั้นซ้ำ ๆ</p>
       </div>
 
       <div class="impact-card issue-controls">
@@ -180,7 +180,7 @@
           <h3 id="internal-factors-title">ปัจจัยที่มีผลภายในร่างกาย</h3>
           <button type="button" data-issue-factor="food" aria-controls="issue-result" aria-pressed="false">อาหารแปรรูปสูง</button>
           <button type="button" data-issue-factor="milk-tea" aria-controls="issue-result" aria-pressed="false">ชานมหวาน</button>
-          <button type="button" data-issue-factor="medicine" aria-controls="issue-result" aria-pressed="false">ยาที่กิน</button>
+          <button type="button" data-issue-factor="medicine" aria-controls="issue-result" aria-pressed="false">ยาแก้ปวดกลุ่ม NSAIDs</button>
         </div>
       </div>
 
@@ -197,15 +197,19 @@
             <h3 id="issue-factor-title"></h3>
             <p id="issue-factor-summary"></p>
             <dl id="issue-factor-steps" class="factor-examples"></dl>
-            <div id="issue-risk" class="issue-risk" hidden>
-              <h4 id="issue-risk-title"></h4>
-              <p id="issue-risk-detail"></p>
-            </div>
           </div>
           <label id="issue-protection" class="issue-protection" hidden>
             <input id="issue-sunscreen" type="checkbox"> ลองใช้ครีมกันแดด
           </label>
         </div>
+        <section class="impact-card issue-risk" aria-labelledby="issue-risk-title">
+          <h3 id="issue-risk-title">ปัญหาที่อาจเกิดขึ้น</h3>
+          <div aria-live="polite">
+            <p id="issue-risk-condition">เลือกปัจจัยด้านบนเพื่อดูผลที่อาจเกิดขึ้นกับอวัยวะต่าง ๆ เมื่อได้รับบ่อยหรือต่อเนื่อง</p>
+            <div id="issue-risk-paths" class="issue-risk-paths"></div>
+          </div>
+          <ul id="issue-risk-sources" class="issue-risk-sources" aria-label="แหล่งอ้างอิงของปัจจัยนี้" hidden></ul>
+        </section>
       </div>
       <p class="impact-muted impact-sources"><a href="./summary.html#sources">แหล่งอ้างอิง ↗</a></p>
     </section>
