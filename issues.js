@@ -225,7 +225,7 @@ function drawIssueMarker(point, label, color) {
 
 function createIssueRiskPath({ title, steps }) {
   const path = document.createElement("div");
-  const heading = document.createElement("h4");
+  const heading = document.createElement("h3");
   heading.textContent = title;
   const flow = document.createElement("ol");
   flow.className = "issue-risk-flow";

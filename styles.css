@@ -77,9 +77,9 @@ a { color: inherit; }
 .lesson-navigation a[aria-current="true"] { background: var(--green); color: white; border-color: var(--green); }
 .secondary-navigation a, .weight-navigation a { min-height: 38px; font-size: .82rem; }
 .secondary-navigation a[aria-current="true"], .weight-navigation a[aria-current="true"] { background: #e5efe8; color: var(--green); }
-@media (max-width: 400px) {
-  .lesson-navigation[aria-label="เลือกหัวข้อบทเรียน"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .lesson-navigation a { padding-inline: 10px; }
+@media (max-width: 700px) {
+  .lesson-navigation[aria-label="เลือกหัวข้อบทเรียน"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lesson-navigation[aria-label="เลือกหัวข้อบทเรียน"] a { padding-inline: 10px; }
 }
 
 .food-overview, .issues-overview { display: grid; gap: 14px; margin-bottom: 36px; }
@@ -153,7 +153,6 @@ a { color: inherit; }
 .factor-examples dd { margin: 3px 0 0; color: var(--muted); line-height: 1.65; }
 .issue-risk {
   --risk-ink: #773615;
-  grid-column: 1 / -1;
   border-color: #dfbdab;
   border-top: 4px solid #a54818;
   background: #fff5eb;
@@ -161,7 +160,7 @@ a { color: inherit; }
 }
 .issue-risk p { color: inherit; }
 .issue-risk-paths:not(:empty) { display: grid; gap: 16px; margin-top: 15px; }
-.issue-risk-paths h4 { margin: 0 0 6px; font-size: .94rem; }
+.issue-risk-paths h3 { margin: 0 0 6px; font-size: .94rem; }
 .issue-risk-flow {
   display: grid;
   grid-auto-flow: column;
