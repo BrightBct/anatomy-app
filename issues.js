@@ -564,6 +564,11 @@ const issueRiskPrompt = issueRiskCondition.textContent;
 const issueProtection = document.querySelector("#issue-protection");
 const issueSunscreen = document.querySelector("#issue-sunscreen");
 const issueButtons = [...document.querySelectorAll("[data-issue-factor]")];
+const issueCategories = [...document.querySelectorAll("[data-issue-category]")].map(button => {
+  const panel = document.getElementById(button.getAttribute("aria-controls"));
+  const factors = [...panel.querySelectorAll("[data-issue-factor]")].map(option => option.dataset.issueFactor);
+  return { button, panel, factors, selectedFactor: factors[0] };
+});
 const sunscreenTone = { color: "#13775b", tint: "#d8f4e9" };
 const crystalTone = { color: "#865116", tint: "#f2bc4e" };
 setIssueTone(issueRiskCompare, sunscreenTone);
@@ -758,6 +763,12 @@ function renderIssueFactor(id) {
 
 function selectIssueFactor(id) {
   const factor = issueCases[id];
+  for (const category of issueCategories) {
+    const active = category.factors.includes(id);
+    category.panel.hidden = !active;
+    category.button.setAttribute("aria-pressed", String(active));
+    if (active) category.selectedFactor = id;
+  }
   renderIssueFactor(id);
   renderIssueRisk(factor, factor.risk);
 }
@@ -766,5 +777,10 @@ issueSunscreen.addEventListener("change", () => renderIssueFactor("sun"));
 for (const button of issueButtons) {
   setIssueTone(button, issueCases[button.dataset.issueFactor]);
   button.addEventListener("click", () => selectIssueFactor(button.dataset.issueFactor));
+}
+for (const category of issueCategories) {
+  category.button.addEventListener("click", () => {
+    if (category.panel.hidden) selectIssueFactor(category.selectedFactor);
+  });
 }
 selectIssueFactor("normal");

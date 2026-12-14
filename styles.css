@@ -96,9 +96,12 @@ a { color: inherit; }
 .impact-card p { margin: 0 0 9px; color: var(--muted); line-height: 1.65; }
 .impact-card p:last-child { margin-bottom: 0; }
 .issues-baseline { background: #e6f0e8; }
-.issue-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px clamp(14px, 2.5vw, 25px); }
-.issue-controls [role="group"] { display: flex; flex-wrap: wrap; gap: 5px; }
-.issue-controls h3 { flex-basis: 100%; margin-bottom: 0; color: var(--muted); font-size: .83rem; }
+.issue-category-picker, .issue-category { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.issue-category {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
 .issue-controls button, .issue-risk-choices button, .issue-risk-compare {
   min-height: 37px;
   padding: 5px 11px;
@@ -114,6 +117,11 @@ a { color: inherit; }
 .issue-controls button[aria-pressed="true"], .issue-risk-choices button[aria-pressed="true"], .issue-risk-compare[aria-pressed="true"] {
   background: var(--issue-accent, var(--green));
   color: var(--white);
+}
+.issue-category-picker button { min-height: 42px; }
+@media (max-width: 550px) {
+  .issue-category-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .issue-category-picker button { height: 100%; text-wrap: balance; }
 }
 .issue-result { display: grid; align-items: stretch; gap: 14px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .issue-figure {
