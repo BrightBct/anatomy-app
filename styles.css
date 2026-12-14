@@ -95,13 +95,15 @@ a { color: inherit; }
 .impact-card h3 { font-size: 1.12rem; }
 .impact-card p { margin: 0 0 9px; color: var(--muted); line-height: 1.65; }
 .impact-card p:last-child { margin-bottom: 0; }
-.issues-baseline { background: #e6f0e8; }
+.issues-baseline { margin-bottom: 14px; background: #e6f0e8; }
 .issue-category-picker, .issue-category { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.issue-category {
+.issue-category, .issue-view-navigation {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
+.issue-view-navigation { margin-bottom: 0; }
+#issue-example-prompt { margin-top: 9px; font-size: .85rem; }
 .issue-controls button, .issue-risk-choices button, .issue-risk-compare {
   min-height: 37px;
   padding: 5px 11px;
@@ -120,7 +122,7 @@ a { color: inherit; }
 }
 .issue-category-picker button { min-height: 42px; }
 @media (max-width: 550px) {
-  .issue-category-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .issue-category-picker, .issue-view-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .issue-category-picker button { height: 100%; text-wrap: balance; }
 }
 .issue-result { display: grid; align-items: stretch; gap: 14px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }

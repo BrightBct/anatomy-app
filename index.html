@@ -8,14 +8,14 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=ed7231f05c">
+  <link rel="stylesheet" href="./styles.css?v=c8de809031">
   <script src="./anatomy-art.js?v=414c779bd2" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=50d7846311" defer></script>
+  <script src="./issues.js?v=0d7327f72f" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
-  <script src="./walkthrough.js?v=0f7e7cd99c" defer></script>
+  <script src="./walkthrough.js?v=d958857833" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -41,10 +41,6 @@
       <a href="#journey" data-lesson="journey" aria-current="true">ร่างกายจัดการอาหารยังไง</a>
       <a href="#food-effects" data-lesson="food-effects">อาหารส่งผลต่อร่างกายยังไง</a>
       <a href="#issues" data-lesson="risks">ปัจจัยเสี่ยงและผลกระทบ</a>
-    </nav>
-    <nav id="risk-navigation" class="lesson-navigation secondary-navigation" aria-label="ปัจจัยเสี่ยงและผลกระทบ" hidden>
-      <a href="#issues" data-lesson="issues">ปัจจัยเสี่ยง</a>
-      <a href="#problems" data-lesson="problems">ปัญหาที่อาจเกิดขึ้น</a>
     </nav>
     <nav id="impact-navigation" class="lesson-navigation secondary-navigation" aria-label="ผลของอาหารต่อร่างกาย" hidden>
       <a href="#food-energy" data-lesson="food-energy">พลังงาน</a>
@@ -197,14 +193,18 @@
         <div id="issue-category-medicine" class="issue-category" role="group" aria-labelledby="issue-category-medicine-label" hidden>
           <button type="button" data-issue-factor="medicine" aria-controls="issue-result" aria-pressed="false">ยาแก้ปวดกลุ่ม NSAIDs</button>
         </div>
-      </div>
-
-      <div class="impact-card issues-baseline" data-issue-view="issues">
-        <h2 id="issues-title" tabindex="-1">อะไรทำให้ร่างกายทำงานเปลี่ยนไป?</h2>
-        <p>เลือกปัจจัยด้านบนเพื่อดูว่าร่างกายได้รับอะไร และเกี่ยวข้องกับอวัยวะใดบ้าง</p>
+        <p id="issue-example-prompt" hidden>เลือกตัวอย่างเพื่อดูปัจจัยเสี่ยงและปัญหาที่อาจเกิดขึ้น</p>
+        <nav id="risk-navigation" class="lesson-navigation secondary-navigation issue-view-navigation" aria-label="เลือกมุมมองของตัวอย่าง" hidden>
+          <a href="#issues" data-lesson="issues" aria-controls="issue-result">ปัจจัยเสี่ยง</a>
+          <a href="#problems" data-lesson="problems" aria-controls="issue-result">ปัญหาที่อาจเกิดขึ้น</a>
+        </nav>
       </div>
 
       <div id="issue-result">
+        <div class="impact-card issues-baseline" data-issue-view="issues">
+          <h2 id="issues-title" tabindex="-1">อะไรทำให้ร่างกายทำงานเปลี่ยนไป?</h2>
+          <p>เลือกปัจจัยด้านบนเพื่อดูว่าร่างกายได้รับอะไร และเกี่ยวข้องกับอวัยวะใดบ้าง</p>
+        </div>
         <div class="issue-result" data-issue-view="issues">
           <figure class="issue-figure">
             <div class="issue-diagram">

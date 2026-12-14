@@ -564,10 +564,12 @@ const issueRiskPrompt = issueRiskCondition.textContent;
 const issueProtection = document.querySelector("#issue-protection");
 const issueSunscreen = document.querySelector("#issue-sunscreen");
 const issueButtons = [...document.querySelectorAll("[data-issue-factor]")];
+const issueExamplePrompt = document.querySelector("#issue-example-prompt");
+const issueViewNavigation = document.querySelector("#risk-navigation");
 const issueCategories = [...document.querySelectorAll("[data-issue-category]")].map(button => {
   const panel = document.getElementById(button.getAttribute("aria-controls"));
   const factors = [...panel.querySelectorAll("[data-issue-factor]")].map(option => option.dataset.issueFactor);
-  return { button, panel, factors, selectedFactor: factors[0] };
+  return { button, panel, factors, selectedFactor: null };
 });
 const sunscreenTone = { color: "#13775b", tint: "#d8f4e9" };
 const crystalTone = { color: "#865116", tint: "#f2bc4e" };
@@ -761,14 +763,22 @@ function renderIssueFactor(id) {
   }
 }
 
-function selectIssueFactor(id) {
-  const factor = issueCases[id];
+function showIssueCategory(selectedCategory) {
   for (const category of issueCategories) {
-    const active = category.factors.includes(id);
+    const active = category === selectedCategory;
     category.panel.hidden = !active;
     category.button.setAttribute("aria-pressed", String(active));
-    if (active) category.selectedFactor = id;
   }
+}
+
+function selectIssueFactor(id) {
+  const factor = issueCases[id];
+  const category = issueCategories.find(option => option.factors.includes(id));
+  showIssueCategory(category);
+  if (category) category.selectedFactor = id;
+  issueExamplePrompt.hidden = true;
+  issueViewNavigation.hidden = !category;
+  issueResult.hidden = false;
   renderIssueFactor(id);
   renderIssueRisk(factor, factor.risk);
 }
@@ -780,7 +790,16 @@ for (const button of issueButtons) {
 }
 for (const category of issueCategories) {
   category.button.addEventListener("click", () => {
-    if (category.panel.hidden) selectIssueFactor(category.selectedFactor);
+    if (!category.panel.hidden) return;
+    if (category.selectedFactor) {
+      selectIssueFactor(category.selectedFactor);
+      return;
+    }
+    showIssueCategory(category);
+    for (const button of issueButtons) button.setAttribute("aria-pressed", "false");
+    issueExamplePrompt.hidden = false;
+    issueViewNavigation.hidden = true;
+    issueResult.hidden = true;
   });
 }
 selectIssueFactor("normal");
