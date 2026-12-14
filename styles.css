@@ -78,8 +78,8 @@ a { color: inherit; }
 .secondary-navigation a, .weight-navigation a { min-height: 38px; font-size: .82rem; }
 .secondary-navigation a[aria-current="true"], .weight-navigation a[aria-current="true"] { background: #e5efe8; color: var(--green); }
 @media (max-width: 700px) {
-  .lesson-navigation[aria-label="เลือกหัวข้อบทเรียน"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lesson-navigation[aria-label="เลือกหัวข้อบทเรียน"] a { padding-inline: 10px; }
+  #lesson-navigation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #lesson-navigation a { padding-inline: 6px; font-size: .85rem; }
 }
 
 .food-overview, .issues-overview { display: grid; gap: 14px; margin-bottom: 36px; }

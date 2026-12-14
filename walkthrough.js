@@ -69,6 +69,7 @@ const explorer = document.querySelector(".explorer");
 const issuesOverview = document.querySelector("#issues-overview");
 const issueViews = [...issuesOverview.querySelectorAll("[data-issue-view]")];
 const lessonLinks = [...document.querySelectorAll("[data-lesson]")];
+const riskNavigation = document.querySelector("#risk-navigation");
 const impactNavigation = document.querySelector("#impact-navigation");
 const weightNavigation = document.querySelector("#weight-navigation");
 const play = document.querySelector("#lesson-play");
@@ -242,9 +243,10 @@ function showLessonRoute() {
   issuesOverview.setAttribute("aria-labelledby", issueHeading.id);
   issuesOverview.hidden = !issueTopic;
   explorer.hidden = Boolean(overview) || issueTopic;
+  riskNavigation.hidden = !issueTopic;
   impactNavigation.hidden = !impact;
   weightNavigation.hidden = !scenario;
-  const selectedLinks = impact ? ["food-effects", impact, id] : [issueTopic ? id : lesson];
+  const selectedLinks = issueTopic ? ["risks", id] : impact ? ["food-effects", impact, id] : [lesson];
   for (const link of lessonLinks) {
     if (selectedLinks.includes(link.dataset.lesson)) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
