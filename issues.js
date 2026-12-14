@@ -18,7 +18,26 @@ const riskMarkers = {
   intestine: { organ: "small-intestine", name: "ลำไส้เล็ก", point: [210, 356], label: [317, 349] },
   bone: { organ: "bone", name: "กระดูก", point: [240, 429], label: [322, 445] },
   marrow: { organ: "bone-marrow", name: "ไขกระดูก", point: [156, 419], label: [86, 454] },
+  ureters: { organ: "ureters", name: "ท่อไต", point: [232, 371], label: [316, 414] },
+  legMuscle: { organ: "leg-muscle", name: "กล้ามเนื้อขา", point: [162, 429], label: [267, 449] },
+  brain: { organ: "brain", name: "สมอง", point: [200, 64], label: [302, 63] },
 };
+
+const calciumAdequate = {
+  title: "เมื่อได้รับแร่ธาตุเพียงพอ",
+  choice: "ได้รับแร่ธาตุเพียงพอ",
+  parts: ["intestine", "bone"],
+  arrows: [
+    { points: [[210, 363], [211, 387], [227, 408], [237, 420]], text: "แคลเซียมจากอาหาร", label: [176, 394] },
+  ],
+  steps: [
+    ["ลำไส้เล็ก", "อาหารเป็นแหล่งหลักของแคลเซียมและแมกนีเซียม ลำไส้ดูดซึมแร่ธาตุเหล่านี้จากสิ่งที่กินและดื่ม"],
+    ["กระดูก", "เมื่อได้แคลเซียมเพียงพอ ร่างกายมีแคลเซียมสำหรับสร้างและรักษามวลกระดูก แม้เลือกดื่มน้ำที่มีแร่ธาตุน้อย"],
+  ],
+};
+
+const kidneyToUreter = [[259, 322], [249, 337], [241, 351], [235, 363]];
+const bloodToLegMuscle = [[97, 260], [115, 315], [142, 374], [159, 419]];
 
 const issueCases = {
   normal: {
@@ -41,6 +60,18 @@ const issueCases = {
       paths: [{
         title: "จากปอดไปถึงหัวใจ",
         parts: ["lungs", "vessels", "heart"],
+        comparison: {
+          title: "การส่งออกซิเจนตามปกติ",
+          arrows: [
+            { points: [[169, 227], [187, 220], [218, 233]], text: "เลือดรับออกซิเจน", label: [181, 191] },
+            { points: [[223, 243], [192, 268], [149, 279], [102, 274]], text: "หัวใจสูบฉีดเลือด", label: [182, 298] },
+          ],
+          steps: [
+            ["ปอด", "ออกซิเจนจากอากาศผ่านถุงลมเข้าสู่เลือด"],
+            ["หัวใจ", "หัวใจรับเลือดจากปอดและสูบฉีดไปทั่วร่างกาย"],
+            ["หลอดเลือด", "เลือดนำออกซิเจนไปให้เนื้อเยื่อต่าง ๆ ใช้"],
+          ],
+        },
         arrows: [
           { points: [[159, 235], [136, 247], [103, 267]], text: "ผลจากการอักเสบ", label: [105, 237] },
           { points: [[97, 277], [129, 294], [169, 294], [204, 269], [223, 244]], text: "เลือดไปเลี้ยงลดลง", label: [183, 292] },
@@ -73,6 +104,10 @@ const issueCases = {
         {
           title: "ผลต่อผิว",
           parts: ["skin"],
+          comparison: {
+            title: "ผิวหนังทำหน้าที่เป็นเกราะป้องกัน",
+            steps: [["ผิวหนัง", "ผิวชั้นนอกช่วยลดการสูญเสียน้ำและกั้นสิ่งระคายเคืองจากภายนอก"]],
+          },
           steps: [
             ["เซลล์ผิวหนัง", "รังสี UV ทำลายเซลล์ผิว เมื่อความเสียหายสะสม ผิวอาจแก่เร็วและเสี่ยงมะเร็งผิวหนังมากขึ้น"],
           ],
@@ -80,6 +115,10 @@ const issueCases = {
         {
           title: "ผลต่อการมองเห็น",
           parts: ["eyes"],
+          comparison: {
+            title: "เมื่อเลนส์ตาใส",
+            steps: [["เลนส์ตา", "เลนส์ใสยอมให้แสงผ่านและช่วยรวมแสงให้ภาพตกบนจอประสาทตา"]],
+          },
           steps: [
             ["เลนส์ตา", "การได้รับ UV สะสมเพิ่มความเสี่ยงที่เลนส์ตาจะขุ่น หรือที่เรียกว่าต้อกระจก"],
             ["การมองเห็น", "เมื่อเลนส์ขุ่น แสงผ่านได้ไม่ดี ภาพจึงอาจดูมัวลง"],
@@ -109,6 +148,13 @@ const issueCases = {
           title: "ถ้าได้พลังงานเกินเป็นประจำ",
           choice: "พลังงานเกิน",
           parts: ["adipose", "liver"],
+          comparison: {
+            title: "เมื่อพลังงานที่ได้รับใกล้เคียงกับที่ใช้",
+            steps: [
+              ["เนื้อเยื่อไขมัน", "เนื้อเยื่อไขมันเก็บและปล่อยพลังงานตามความต้องการของร่างกาย"],
+              ["ตับ", "ตับช่วยจัดการสารอาหารและปรับพลังงานที่ส่งออกไปตามช่วงเวลาที่กินหรืออดอาหาร"],
+            ],
+          },
           arrows: [
             { points: [[245, 423], [210, 400], [175, 355], [168, 279]], text: "เสี่ยงไขมันพอกตับ", label: [176, 355] },
           ],
@@ -121,6 +167,13 @@ const issueCases = {
           title: "ถ้าได้โซเดียมสูงเป็นประจำ",
           choice: "โซเดียมสูง",
           parts: ["vessels", "heart"],
+          comparison: {
+            title: "เมื่อความดันเลือดอยู่ในช่วงปกติ",
+            steps: [
+              ["หัวใจ", "หัวใจสูบฉีดเลือดเพื่อไปเลี้ยงส่วนต่าง ๆ"],
+              ["หลอดเลือด", "หลอดเลือดปรับการหดและคลายตัวเพื่อช่วยควบคุมความดันเลือด"],
+            ],
+          },
           arrows: [
             { points: [[102, 268], [139, 254], [178, 252], [219, 239]], text: "ความดันสูง", label: [156, 253] },
           ],
@@ -154,6 +207,10 @@ const issueCases = {
           title: "เมื่อน้ำตาลสัมผัสฟันบ่อย",
           choice: "น้ำตาลกับฟัน",
           parts: ["teeth"],
+          comparison: {
+            title: "เมื่อเคลือบฟันแข็งแรง",
+            steps: [["เคลือบฟัน", "ผิวแข็งชั้นนอกช่วยปกป้องเนื้อฟันและเนื้อเยื่อด้านในขณะกัดและเคี้ยว"]],
+          },
           steps: [
             ["เคลือบฟัน", "แบคทีเรียในคราบฟันใช้น้ำตาลแล้วสร้างกรด กรดทำลายผิวฟันและเพิ่มความเสี่ยงฟันผุ"],
             ["เส้นประสาทในฟัน", "ถ้าฟันผุลึกถึงเนื้อเยื่อด้านใน อาจปวดฟันและเคี้ยวลำบาก"],
@@ -163,6 +220,18 @@ const issueCases = {
           title: "ถ้าดื่มจนได้พลังงานเกินและไขมันสะสมมากขึ้น",
           choice: "พลังงานเกินและภาวะดื้อต่ออินซูลิน",
           parts: ["adipose", "liver", "muscle", "pancreas"],
+          comparison: {
+            title: "เมื่อตับและกล้ามเนื้อตอบสนองต่ออินซูลินได้ดี",
+            parts: ["pancreas", "liver", "muscle"],
+            arrows: [
+              { points: [[219, 301], [205, 280], [175, 271]], text: "อินซูลิน", label: [210, 249] },
+              { points: [[232, 307], [266, 313], [304, 301]], text: "อินซูลิน", label: [278, 329] },
+            ],
+            steps: [
+              ["ตับอ่อน", "เมื่อระดับน้ำตาลในเลือดสูงขึ้นหลังอาหาร ตับอ่อนหลั่งอินซูลิน"],
+              ["ตับและกล้ามเนื้อ", "อินซูลินช่วยให้กล้ามเนื้อรับกลูโคสไปใช้ และช่วยให้ทั้งตับและกล้ามเนื้อเก็บกลูโคสไว้ใช้ภายหลัง"],
+            ],
+          },
           arrows: [
             { points: [[243, 426], [191, 410], [147, 385], [166, 279]], text: "ดื้อต่ออินซูลิน", label: [125, 389] },
             { points: [[258, 424], [286, 390], [306, 353], [311, 305]], text: "ดื้อต่ออินซูลิน", label: [308, 371] },
@@ -209,6 +278,14 @@ const issueCases = {
           title: "เมื่อได้พลังงานและโปรตีนไม่พอ",
           choice: "พลังงานและโปรตีนไม่พอ",
           parts: ["intestine", "muscle"],
+          comparison: {
+            title: "เมื่อได้รับพลังงานและโปรตีนเพียงพอ",
+            arrows: [{ points: [[216, 351], [246, 329], [278, 318], [303, 302]], text: "สารอาหารเพียงพอ", label: [223, 310] }],
+            steps: [
+              ["ลำไส้เล็ก", "ดูดซึมสารอาหาร เช่น กรดอะมิโนจากโปรตีนและกลูโคสจากคาร์โบไฮเดรต"],
+              ["กล้ามเนื้อ", "ใช้พลังงานเพื่อหดตัว และใช้กรดอะมิโนในการสร้างและซ่อมแซมโปรตีนในกล้ามเนื้อ"],
+            ],
+          },
           arrows: [
             { points: [[216, 351], [246, 329], [278, 318], [303, 302]], text: "พลังงานและโปรตีนไม่พอ", label: [223, 310] },
           ],
@@ -221,6 +298,18 @@ const issueCases = {
           title: "เมื่อได้ธาตุเหล็กไม่พอจนเกิดภาวะขาดธาตุเหล็ก",
           choice: "ธาตุเหล็กไม่พอ",
           parts: ["intestine", "marrow", "blood"],
+          comparison: {
+            title: "เมื่อได้รับธาตุเหล็กเพียงพอ",
+            arrows: [
+              { points: [[206, 362], [187, 389], [163, 414]], text: "ธาตุเหล็ก", label: [225, 399] },
+              { points: [[150, 412], [120, 386], [101, 334], [98, 263]], text: "เม็ดเลือดแดง", label: [109, 358] },
+            ],
+            steps: [
+              ["ลำไส้เล็ก", "ดูดซึมธาตุเหล็กจากอาหารและส่งต่อทางเลือด"],
+              ["ไขกระดูก", "ใช้ธาตุเหล็กสร้างฮีโมโกลบินในเม็ดเลือดแดง"],
+              ["เลือด", "ฮีโมโกลบินพาออกซิเจนจากปอดไปเลี้ยงเนื้อเยื่อ"],
+            ],
+          },
           arrows: [
             { points: [[206, 362], [187, 389], [163, 414]], text: "ธาตุเหล็กที่ได้รับลดลง", label: [225, 399] },
             { points: [[150, 412], [120, 386], [101, 334], [98, 263]], text: "ฮีโมโกลบินลดลง", label: [109, 358] },
@@ -254,22 +343,12 @@ const issueCases = {
     risk: {
       condition: "ดื่มน้ำ RO ที่ได้มาตรฐานเป็นประจำได้ ประเด็นเรื่องแร่ธาตุขึ้นอยู่กับปริมาณรวมจากอาหารและเครื่องดื่ม โดยเฉพาะถ้าอาหารให้แคลเซียมหรือแมกนีเซียมน้อยอยู่แล้ว",
       paths: [
-        {
-          title: "เมื่อได้รับแร่ธาตุเพียงพอ",
-          choice: "ได้รับแร่ธาตุเพียงพอ",
-          parts: ["intestine", "bone"],
-          arrows: [
-            { points: [[210, 363], [211, 387], [227, 408], [237, 420]], text: "แคลเซียมจากอาหาร", label: [176, 394] },
-          ],
-          steps: [
-            ["ลำไส้เล็ก", "อาหารเป็นแหล่งหลักของแคลเซียมและแมกนีเซียม ลำไส้ดูดซึมแร่ธาตุเหล่านี้จากสิ่งที่กินและดื่ม"],
-            ["กระดูก", "เมื่อได้แคลเซียมเพียงพอ ร่างกายมีแคลเซียมสำหรับสร้างและรักษามวลกระดูก แม้เลือกดื่มน้ำที่มีแร่ธาตุน้อย"],
-          ],
-        },
+        calciumAdequate,
         {
           title: "เมื่อได้รับแคลเซียมรวมไม่พอเป็นเวลานาน",
           choice: "ได้รับแคลเซียมรวมไม่พอ",
           parts: ["intestine", "bone"],
+          comparison: calciumAdequate,
           arrows: [
             { points: [[210, 363], [211, 387], [227, 408], [237, 420]], text: "แคลเซียมที่ได้รับน้อย", label: [176, 394] },
           ],
@@ -286,6 +365,41 @@ const issueCases = {
       ],
     },
   },
+  "low-water": {
+    color: "#315b94", tint: "#e6eefb",
+    title: "เมื่อดื่มน้ำน้อยกว่าที่ร่างกายต้องการ",
+    summary: "ร่างกายสูญเสียน้ำทางปัสสาวะ เหงื่อ และการหายใจ เมื่อได้น้ำน้อย ไตช่วยเก็บน้ำไว้มากขึ้น ปัสสาวะจึงมักมีปริมาณลดลงและเข้มข้นขึ้น",
+    markers: [
+      { ...riskMarkers.kidneys, detail: "ไตปรับปริมาณน้ำที่เก็บไว้และที่ขับออกทางปัสสาวะ" },
+      { ...riskMarkers.ureters, detail: "ท่อไตพาปัสสาวะจากไตไปยังกระเพาะปัสสาวะ" },
+    ],
+    routes: [{ points: kidneyToUreter }],
+    risk: {
+      condition: "เมื่อดื่มน้ำน้อยจนปัสสาวะเข้มข้นบ่อย ๆ ความเสี่ยงเกิดนิ่วในไตอาจเพิ่มขึ้น",
+      paths: [{
+        title: "จากปัสสาวะเข้มข้นไปถึงนิ่วในไต",
+        parts: ["kidneys", "ureters"],
+        crystals: [[257, 307], [265, 302], [267, 312]],
+        arrows: [{ points: kidneyToUreter, text: "ถ้านิ่วเลื่อนลงมา", label: [183, 341] }],
+        steps: [
+          ["ไต", "เมื่อปัสสาวะเข้มข้น แร่ธาตุบางชนิดตกผลึกได้ง่ายขึ้น ถ้าผลึกจับตัวและโตขึ้น อาจกลายเป็นนิ่ว"],
+          ["ท่อไต", "ถ้านิ่วเลื่อนจากไตลงมาติดในท่อไต อาจขวางทางปัสสาวะและทำให้ปวดมาก"],
+        ],
+        comparison: {
+          title: "เมื่อได้รับน้ำเพียงพอ",
+          arrows: [{ points: kidneyToUreter, text: "ปัสสาวะเจือจาง", label: [183, 341] }],
+          steps: [
+            ["ไต", "เมื่อได้รับน้ำเพียงพอ ปัสสาวะมักเจือจางขึ้น แร่ธาตุที่อาจก่อตัวเป็นนิ่วจึงมีความเข้มข้นลดลง"],
+            ["ท่อไต", "ปัสสาวะไหลจากไตผ่านท่อไตลงสู่กระเพาะปัสสาวะ"],
+          ],
+        },
+      }],
+      sources: [
+        ["NIDDK · น้ำดื่มและการป้องกันนิ่ว", "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/treatment"],
+        ["NIDDK · การทำงานของทางเดินปัสสาวะ", "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-tract-how-it-works"],
+      ],
+    },
+  },
   medicine: {
     color: "#9c305a", tint: "#fce8ef",
     title: "ยาแก้ปวดกลุ่ม NSAIDs เข้าสู่เลือด",
@@ -297,6 +411,11 @@ const issueCases = {
           title: "จากแผลในกระเพาะไปถึงการเสียเลือด",
           choice: "กระเพาะอาหารและเลือด",
           parts: ["stomach", "blood"],
+          comparison: {
+            title: "เยื่อบุกระเพาะป้องกันผนังกระเพาะ",
+            parts: ["stomach"],
+            steps: [["กระเพาะอาหาร", "เยื่อบุสร้างชั้นเมือกที่ช่วยปกป้องผนังกระเพาะจากกรดที่ใช้ย่อยอาหาร"]],
+          },
           arrows: [
             { points: [[250, 266], [220, 226], [155, 228], [104, 249]], text: "เสียเลือด", label: [171, 228] },
           ],
@@ -309,6 +428,13 @@ const issueCases = {
           title: "จากไตไปถึงสมดุลน้ำในร่างกาย",
           choice: "ไตและสมดุลน้ำ",
           parts: ["kidneys", "tissue"],
+          comparison: {
+            title: "เมื่อไตควบคุมสมดุลน้ำได้ตามปกติ",
+            steps: [
+              ["ไต", "กรองเลือดและปรับปริมาณน้ำกับของเสียที่ขับออกทางปัสสาวะ"],
+              ["เนื้อเยื่อ", "การควบคุมปริมาณน้ำช่วยรักษาสมดุลของน้ำในเลือดและเนื้อเยื่อ"],
+            ],
+          },
           arrows: [
             { points: [[264, 325], [265, 351], [287, 374], [313, 361]], text: "น้ำส่วนเกินคั่ง", label: [270, 369] },
           ],
@@ -335,6 +461,87 @@ const issueCases = {
       { points: [[213, 358], [160, 345], [120, 331], [93, 315]], dashed: true },
     ],
   },
+  "low-movement": {
+    color: "#237267", tint: "#e0f3ed",
+    title: "กล้ามเนื้อใช้กลูโคสเพิ่มขึ้นเมื่อขยับตัว",
+    summary: "หลังอาหาร กลูโคสจากอาหารถูกดูดซึมเข้าสู่เลือด เมื่อเดินหรือขยับตัว กล้ามเนื้อที่กำลังหดตัวดึงกลูโคสจากเลือดไปใช้เป็นพลังงานได้มากขึ้น",
+    markers: [
+      { ...riskMarkers.blood, detail: "เลือดลำเลียงกลูโคสจากอาหารไปยังส่วนต่าง ๆ ของร่างกาย" },
+      { ...riskMarkers.legMuscle, detail: "เมื่อขยับตัว กล้ามเนื้อที่ใช้งานสามารถรับกลูโคสจากเลือดเพิ่มขึ้น" },
+    ],
+    routes: [{ points: bloodToLegMuscle }],
+    risk: {
+      condition: "การขยับตัวน้อยเป็นปัจจัยเสี่ยงต่อภาวะก่อนเบาหวาน ลองเทียบการนั่งต่อเนื่องกับการลุกเดินหลังมื้ออาหาร",
+      paths: [{
+        title: "เมื่อนั่งต่อเนื่องหลังอาหาร",
+        parts: ["blood", "legMuscle"],
+        arrows: [{ points: bloodToLegMuscle, text: "ใช้กลูโคสน้อยกว่าตอนเดิน", label: [166, 363] }],
+        steps: [
+          ["กระแสเลือด", "หลังมื้ออาหาร ระดับกลูโคสในเลือดมักเพิ่มขึ้น"],
+          ["กล้ามเนื้อขา", "ขณะนั่ง กล้ามเนื้อขาใช้งานน้อยกว่าตอนเดิน ในงานทดลอง ระดับน้ำตาลหลังอาหารมักสูงกว่าเมื่อเทียบกับการลุกเดินเป็นช่วง ๆ"],
+        ],
+        comparison: {
+          title: "เมื่อลุกเดินเบา ๆ หลังอาหาร",
+          arrows: [{ points: bloodToLegMuscle, text: "ใช้กลูโคสเพิ่มขึ้น", label: [160, 363] }],
+          steps: [
+            ["กระแสเลือด", "กลูโคสจากอาหารเดินทางมากับเลือดไปยังกล้ามเนื้อ"],
+            ["กล้ามเนื้อขา", "เมื่อกล้ามเนื้อหดตัวขณะเดิน จะดึงกลูโคสจากเลือดไปใช้ได้มากขึ้น ช่วยให้ระดับน้ำตาลหลังอาหารขึ้นน้อยลงได้"],
+          ],
+        },
+      }],
+      sources: [
+        ["NIDDK · กล้ามเนื้อใช้กลูโคสเมื่อขยับตัว", "https://www.niddk.nih.gov/health-information/professionals/diabetes-discoveries-practice/prescribing-exercise-for-almost-anyone"],
+        ["Buffey และคณะ · การลุกเดินกับน้ำตาลหลังอาหาร", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325803/"],
+        ["NIDDK · ปัจจัยเสี่ยงต่อภาวะก่อนเบาหวาน", "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance"],
+      ],
+    },
+  },
+  "low-sleep": {
+    color: "#554680", tint: "#eee9fa",
+    title: "การนอนช่วยให้สมองและร่างกายทำงานได้ดี",
+    summary: "ระหว่างนอน สมองช่วยจัดเก็บสิ่งที่เรียนรู้ และความดันเลือดมักลดลงชั่วคราว การนอนน้อยอาจกระทบสมาธิในวันถัดไป และถ้าเกิดซ้ำอาจกระทบสุขภาพหัวใจและหลอดเลือด",
+    markers: [
+      { ...riskMarkers.brain, detail: "การนอนช่วยให้สมองเรียนรู้ จดจำ และพร้อมจดจ่อในวันถัดไป" },
+      { ...riskMarkers.heart, detail: "ระหว่างการนอนตามปกติ ความดันเลือดมักลดลงจากช่วงที่ตื่น" },
+    ],
+    routes: [],
+    risk: {
+      condition: "การนอนไม่พออาจส่งผลตั้งแต่วันถัดไป ส่วนผลต่อความดันเลือดเกี่ยวข้องกับการนอนไม่พอที่เกิดซ้ำ",
+      paths: [
+        {
+          title: "สมาธิและการตอบสนองในวันถัดไป",
+          choice: "สมองและสมาธิ",
+          parts: ["brain"],
+          steps: [["สมอง", "หลังนอนไม่พอ อาจง่วง จดจ่อได้ยาก และตอบสนองช้าลง จึงทำกิจกรรมที่ต้องใช้สมาธิได้ยากขึ้น"]],
+          comparison: {
+            title: "เมื่อนอนหลับเพียงพอ",
+            steps: [["สมอง", "การนอนหลับช่วยให้สมองจัดเก็บสิ่งที่เรียนรู้ และพร้อมจดจ่อกับสิ่งที่ทำในวันถัดไป"]],
+          },
+        },
+        {
+          title: "ผลต่อความดันเลือดในระยะยาว",
+          choice: "หัวใจและหลอดเลือด",
+          parts: ["vessels", "heart"],
+          arrows: [{ points: [[102, 268], [139, 254], [178, 252], [219, 239]], text: "ความดันสูงขึ้นได้", label: [167, 253] }],
+          steps: [
+            ["หลอดเลือด", "การนอนน้อยต่อเนื่องเพิ่มความเสี่ยงความดันเลือดสูง"],
+            ["หัวใจ", "ถ้าความดันเลือดสูงต่อเนื่อง หัวใจต้องสูบเลือดต้านแรงดันมากขึ้น"],
+          ],
+          comparison: {
+            title: "หัวใจและหลอดเลือดระหว่างการนอนตามปกติ",
+            steps: [
+              ["หลอดเลือด", "ความดันเลือดมักลดลงระหว่างนอนเมื่อเทียบกับช่วงที่ตื่น"],
+              ["หัวใจ", "อัตราการเต้นของหัวใจมักช้าลงระหว่างช่วงหลับลึก"],
+            ],
+          },
+        },
+      ],
+      sources: [
+        ["NHLBI · การนอนกับสมาธิและสุขภาพ", "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects"],
+        ["NHLBI · การนอนกับสุขภาพหัวใจ", "https://www.nhlbi.nih.gov/health/heart-healthy-living/sleep"],
+      ],
+    },
+  },
 };
 
 const issueCanvas = document.querySelector("#issue-anatomy");
@@ -346,6 +553,7 @@ const issueSummary = document.querySelector("#issue-factor-summary");
 const issueSteps = document.querySelector("#issue-factor-steps");
 const issueRiskCondition = document.querySelector("#issue-risk-condition");
 const issueRiskChoices = document.querySelector("#issue-risk-choices");
+const issueRiskCompare = document.querySelector("#issue-risk-compare");
 const issueRiskCanvas = document.querySelector("#issue-risk-anatomy");
 const issueRiskContext = anatomyContext(issueRiskCanvas);
 const issueRiskLabels = document.querySelector("#issue-risk-labels");
@@ -357,6 +565,8 @@ const issueProtection = document.querySelector("#issue-protection");
 const issueSunscreen = document.querySelector("#issue-sunscreen");
 const issueButtons = [...document.querySelectorAll("[data-issue-factor]")];
 const sunscreenTone = { color: "#13775b", tint: "#d8f4e9" };
+const crystalTone = { color: "#865116", tint: "#f2bc4e" };
+setIssueTone(issueRiskCompare, sunscreenTone);
 
 function setIssueTone(element, { color, tint }) {
   element.style.setProperty("--issue-accent", color);
@@ -398,12 +608,13 @@ function placeIssueLabel(layer, text, [x, y], tone, className = "") {
   layer.append(label);
 }
 
-function createIssueRiskPath({ title, steps }) {
+function createIssueRiskPath({ title, steps }, connected) {
   const path = document.createElement("div");
   const heading = document.createElement("h3");
   heading.textContent = title;
   const flow = document.createElement("ol");
   flow.className = "issue-risk-flow";
+  flow.classList.toggle("has-connections", connected);
   flow.setAttribute("role", "list");
   for (const [name, detail] of steps) {
     const step = document.createElement("li");
@@ -418,7 +629,7 @@ function createIssueRiskPath({ title, steps }) {
   return path;
 }
 
-function renderIssueRiskPath(path, tone) {
+function renderIssueRiskPath(path, tone, comparing = false) {
   const markers = path?.parts.map(part => riskMarkers[part]) ?? [];
   const title = path?.title ?? issueCases.normal.title;
   issueRiskLabels.replaceChildren();
@@ -434,9 +645,29 @@ function renderIssueRiskPath(path, tone) {
     drawIssueMarker(issueRiskContext, point, label, tone.color);
     placeIssueLabel(issueRiskLabels, name, label, tone);
   }
+  if (path?.crystals) {
+    const label = [324, 327];
+    drawIssueMarker(issueRiskContext, path.crystals[0], label, crystalTone.color);
+    placeIssueLabel(issueRiskLabels, "ผลึกในไต", label, crystalTone);
+    issueRiskContext.save();
+    issueRiskContext.fillStyle = crystalTone.tint;
+    issueRiskContext.strokeStyle = crystalTone.color;
+    issueRiskContext.lineWidth = 1.5;
+    for (const [x, y] of path.crystals) {
+      issueRiskContext.beginPath();
+      issueRiskContext.moveTo(x, y - 4.5);
+      issueRiskContext.lineTo(x + 4, y);
+      issueRiskContext.lineTo(x, y + 4.5);
+      issueRiskContext.lineTo(x - 4, y);
+      issueRiskContext.closePath();
+      issueRiskContext.fill();
+      issueRiskContext.stroke();
+    }
+    issueRiskContext.restore();
+  }
 
   if (path) {
-    issueRiskPath.replaceChildren(createIssueRiskPath(path));
+    issueRiskPath.replaceChildren(createIssueRiskPath(path, !comparing || Boolean(path.arrows?.length)));
   } else {
     const heading = document.createElement("h3");
     heading.textContent = title;
@@ -444,6 +675,19 @@ function renderIssueRiskPath(path, tone) {
     detail.textContent = issueCases.normal.summary;
     issueRiskPath.replaceChildren(heading, detail);
   }
+}
+
+function showIssueRiskPath(path, tone) {
+  const comparison = path?.comparison;
+  issueRiskCompare.hidden = !comparison;
+  issueRiskCompare.setAttribute("aria-pressed", "false");
+  issueRiskCompare.onclick = comparison ? () => {
+    const comparing = issueRiskCompare.getAttribute("aria-pressed") !== "true";
+    issueRiskCompare.setAttribute("aria-pressed", String(comparing));
+    const view = comparing ? { parts: path.parts, ...comparison } : path;
+    renderIssueRiskPath(view, comparing ? sunscreenTone : tone, comparing);
+  } : null;
+  renderIssueRiskPath(path, tone);
 }
 
 function renderIssueRisk(tone, { condition = issueRiskPrompt, paths = [], sources = [] } = {}) {
@@ -459,12 +703,12 @@ function renderIssueRisk(tone, { condition = issueRiskPrompt, paths = [], source
       button.setAttribute("aria-pressed", String(index === 0));
       button.addEventListener("click", () => {
         for (const choice of issueRiskChoices.children) choice.setAttribute("aria-pressed", String(choice === button));
-        renderIssueRiskPath(path, tone);
+        showIssueRiskPath(path, tone);
       });
       issueRiskChoices.append(button);
     }
   }
-  renderIssueRiskPath(paths[0], tone);
+  showIssueRiskPath(paths[0], tone);
   issueRiskSources.replaceChildren(...sources.map(([name, url]) => {
     const item = document.createElement("li");
     const link = document.createElement("a");

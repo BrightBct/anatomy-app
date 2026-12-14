@@ -8,10 +8,10 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=7dd0318956">
-  <script src="./anatomy-art.js?v=35d4a7f2d5" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=a6290bfe69">
+  <script src="./anatomy-art.js?v=414c779bd2" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=c64afa9098" defer></script>
+  <script src="./issues.js?v=dfe09e3292" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -183,7 +183,13 @@
           <button type="button" data-issue-factor="milk-tea" aria-controls="issue-result" aria-pressed="false">ชานมหวาน</button>
           <button type="button" data-issue-factor="low-nutrition" aria-controls="issue-result" aria-pressed="false">ได้รับสารอาหารไม่พอ</button>
           <button type="button" data-issue-factor="ro-water" aria-controls="issue-result" aria-pressed="false">น้ำกรอง RO</button>
+          <button type="button" data-issue-factor="low-water" aria-controls="issue-result" aria-pressed="false">ดื่มน้ำน้อยเป็นประจำ</button>
           <button type="button" data-issue-factor="medicine" aria-controls="issue-result" aria-pressed="false">ยาแก้ปวดกลุ่ม NSAIDs</button>
+        </div>
+        <div role="group" aria-labelledby="daily-habits-title">
+          <h3 id="daily-habits-title">พฤติกรรมประจำวัน</h3>
+          <button type="button" data-issue-factor="low-movement" aria-controls="issue-result" aria-pressed="false">ขยับตัวน้อยเป็นประจำ</button>
+          <button type="button" data-issue-factor="low-sleep" aria-controls="issue-result" aria-pressed="false">นอนน้อยสะสม</button>
         </div>
       </div>
 
@@ -211,13 +217,14 @@
           <h2 id="issue-risk-title" tabindex="-1">ปัญหาที่อาจเกิดขึ้น</h2>
           <p id="issue-risk-condition" aria-live="polite">เลือกปัจจัยด้านบนเพื่อดูผลที่อาจเกิดขึ้นกับอวัยวะต่าง ๆ เมื่อได้รับบ่อยหรือต่อเนื่อง</p>
           <div id="issue-risk-choices" class="issue-risk-choices" role="group" aria-label="เลือกผลกระทบที่จะแสดง" hidden></div>
+          <button id="issue-risk-compare" type="button" class="issue-risk-compare" aria-controls="issue-risk-result" aria-pressed="false" hidden>เทียบกับการทำงานปกติ</button>
           <div id="issue-risk-result" class="issue-result issue-risk-result">
             <figure class="issue-figure">
               <div class="issue-diagram">
                 <canvas id="issue-risk-anatomy" width="400" height="500" role="img" aria-label="แผนภาพผลกระทบต่ออวัยวะ"></canvas>
                 <div id="issue-risk-labels" class="issue-labels" aria-hidden="true"></div>
               </div>
-              <figcaption id="issue-risk-caption" hidden>สีเน้นอวัยวะหรือเนื้อเยื่อที่เกี่ยวข้อง ลูกศรแสดงว่าผลกระทบอาจส่งต่อกันอย่างไร</figcaption>
+              <figcaption id="issue-risk-caption" hidden>สีเน้นอวัยวะหรือเนื้อเยื่อที่เกี่ยวข้อง ลูกศรแสดงความเชื่อมโยงในภาพ</figcaption>
             </figure>
             <div id="issue-risk-path" class="issue-risk-path" aria-live="polite"></div>
           </div>

@@ -99,7 +99,7 @@ a { color: inherit; }
 .issue-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px clamp(14px, 2.5vw, 25px); }
 .issue-controls [role="group"] { display: flex; flex-wrap: wrap; gap: 5px; }
 .issue-controls h3 { flex-basis: 100%; margin-bottom: 0; color: var(--muted); font-size: .83rem; }
-.issue-controls button, .issue-risk-choices button {
+.issue-controls button, .issue-risk-choices button, .issue-risk-compare {
   min-height: 37px;
   padding: 5px 11px;
   border: 1px solid var(--issue-accent, var(--green));
@@ -110,8 +110,8 @@ a { color: inherit; }
   font-size: .83rem;
   font-weight: 700;
 }
-.issue-controls button:hover, .issue-risk-choices button:hover { box-shadow: inset 0 0 0 1px var(--issue-accent, var(--green)); }
-.issue-controls button[aria-pressed="true"], .issue-risk-choices button[aria-pressed="true"] {
+.issue-controls button:hover, .issue-risk-choices button:hover, .issue-risk-compare:hover { box-shadow: inset 0 0 0 1px var(--issue-accent, var(--green)); }
+.issue-controls button[aria-pressed="true"], .issue-risk-choices button[aria-pressed="true"], .issue-risk-compare[aria-pressed="true"] {
   background: var(--issue-accent, var(--green));
   color: var(--white);
 }
@@ -164,6 +164,7 @@ a { color: inherit; }
 .issue-risk p { color: inherit; }
 .issue-risk-choices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .issue-risk-choices button { text-align: start; }
+.issue-risk-compare { margin-top: 12px; }
 .issue-risk-result { align-items: start; margin-top: 14px; }
 .issue-risk-result .issue-arrow-label {
   background: var(--white);
@@ -172,11 +173,12 @@ a { color: inherit; }
 .issue-risk-path h3 { margin: 0 0 8px; }
 .issue-risk-flow {
   display: grid;
-  gap: 22px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.issue-risk-flow.has-connections { gap: 22px; }
 .issue-risk-flow li {
   position: relative;
   padding: 10px 12px;
@@ -185,7 +187,7 @@ a { color: inherit; }
   background: var(--white);
 }
 .issue-risk-flow p { margin: 3px 0 0; color: var(--ink); font-size: .9rem; }
-.issue-risk-flow li:not(:last-child)::after {
+.issue-risk-flow.has-connections li:not(:last-child)::after {
   position: absolute;
   inset-inline-start: calc(50% - 6px);
   top: calc(100% + 3px);
