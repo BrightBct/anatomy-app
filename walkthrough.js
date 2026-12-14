@@ -229,7 +229,7 @@ function chooseLesson(id, selectFilter = true) {
 function showLessonRoute() {
   const id = location.hash.slice(1);
   const issueTopic = id === "issues" || id === "problems";
-  const issueHeading = document.querySelector(id === "problems" ? "#issue-risk-title" : "#issues-title");
+  const issueHeading = document.querySelector(id === "problems" ? "#issue-risk-title" : "#issue-factor-title");
   const overview = id === "food-effects" || id === "food-energy" ? "food-energy"
     : id === "food-nutrition" ? "food-nutrition" : "";
   const scenario = Object.hasOwn(weightLessons, id);

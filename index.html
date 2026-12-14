@@ -8,14 +8,14 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=c8de809031">
+  <link rel="stylesheet" href="./styles.css?v=a1cbc23cde">
   <script src="./anatomy-art.js?v=414c779bd2" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=0d7327f72f" defer></script>
+  <script src="./issues.js?v=3e8e92a173" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
-  <script src="./walkthrough.js?v=d958857833" defer></script>
+  <script src="./walkthrough.js?v=8b97587547" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -163,7 +163,7 @@
       <p class="impact-muted impact-sources"><a href="./summary.html#sources">สมการและค่าอ้างอิงที่ใช้ ↗</a></p>
     </div>
 
-    <section id="issues-overview" class="issues-overview" aria-labelledby="issues-title" hidden>
+    <section id="issues-overview" class="issues-overview" aria-labelledby="issue-factor-title" hidden>
       <div class="impact-card issue-controls">
         <div class="issue-category-picker" role="group" aria-label="เลือกหมวดปัจจัย">
           <button type="button" data-issue-factor="normal" aria-controls="issue-result" aria-pressed="true">การทำงานปกติ</button>
@@ -193,7 +193,6 @@
         <div id="issue-category-medicine" class="issue-category" role="group" aria-labelledby="issue-category-medicine-label" hidden>
           <button type="button" data-issue-factor="medicine" aria-controls="issue-result" aria-pressed="false">ยาแก้ปวดกลุ่ม NSAIDs</button>
         </div>
-        <p id="issue-example-prompt" hidden>เลือกตัวอย่างเพื่อดูปัจจัยเสี่ยงและปัญหาที่อาจเกิดขึ้น</p>
         <nav id="risk-navigation" class="lesson-navigation secondary-navigation issue-view-navigation" aria-label="เลือกมุมมองของตัวอย่าง" hidden>
           <a href="#issues" data-lesson="issues" aria-controls="issue-result">ปัจจัยเสี่ยง</a>
           <a href="#problems" data-lesson="problems" aria-controls="issue-result">ปัญหาที่อาจเกิดขึ้น</a>
@@ -201,10 +200,6 @@
       </div>
 
       <div id="issue-result">
-        <div class="impact-card issues-baseline" data-issue-view="issues">
-          <h2 id="issues-title" tabindex="-1">อะไรทำให้ร่างกายทำงานเปลี่ยนไป?</h2>
-          <p>เลือกปัจจัยด้านบนเพื่อดูว่าร่างกายได้รับอะไร และเกี่ยวข้องกับอวัยวะใดบ้าง</p>
-        </div>
         <div class="issue-result" data-issue-view="issues">
           <figure class="issue-figure">
             <div class="issue-diagram">
@@ -215,7 +210,7 @@
           </figure>
           <div class="impact-card issue-notes">
             <div aria-live="polite">
-              <h3 id="issue-factor-title"></h3>
+              <h2 id="issue-factor-title" tabindex="-1"></h2>
               <p id="issue-factor-summary"></p>
               <dl id="issue-factor-steps" class="factor-examples"></dl>
             </div>
