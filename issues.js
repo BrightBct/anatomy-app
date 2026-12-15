@@ -551,8 +551,6 @@ const issueTitle = document.querySelector("#issue-factor-title");
 const issueExampleButtons = [...document.querySelectorAll("[data-issue-factor]")];
 const issueChangeExample = document.querySelector("#issue-change-example");
 const issueOpenRecipes = document.querySelector("#issue-open-recipe-comparison");
-const recipeComparison = document.querySelector("#recipe-comparison");
-const recipeDiagrams = document.querySelector("#recipe-diagrams");
 const issueAfter = document.querySelector("#issue-after");
 const issueStageTitle = document.querySelector("#issue-stage-title");
 const issueOutcomeSummary = document.querySelector("#issue-outcome-summary");
@@ -782,63 +780,6 @@ function renderIssueSteps(list, markers) {
     description.textContent = detail;
     item.append(term, description);
     list.append(item);
-  }
-}
-
-function renderMilkTeaComparison(factor) {
-  const template = document.querySelector("#recipe-card-template");
-  const recipeButtons = [...recipeComparison.querySelectorAll("[data-recipe]")];
-  const recipeDigestion = document.querySelector("#recipe-digestion");
-  const markers = namedIssueMarkers(factor);
-  const addedSugar = { original: 24, "less-sweet": 12 };
-  // USDA reference values for 200 g of unsweetened black tea and 100 g of whole milk.
-  const baseSugar = 5.05;
-  const baseEnergy = 2 + 61;
-  const sugarEnergy = 4;
-  const sugarReduction = addedSugar.original - addedSugar["less-sweet"];
-  document.querySelector("#recipe-difference").textContent = `หวานน้อยลดน้ำตาล ${sugarReduction} กรัม และลดพลังงาน ${sugarReduction * sugarEnergy} kcal ต่อแก้ว`;
-  renderIssueSteps(recipeDigestion, markers);
-  const cards = recipeButtons.map(button => {
-    const card = template.content.firstElementChild.cloneNode(true);
-    const recipeName = button.textContent;
-    const sugarAdded = addedSugar[button.dataset.recipe];
-    const totalSugar = baseSugar + sugarAdded;
-    const energy = baseEnergy + sugarAdded * sugarEnergy;
-    card.id = button.getAttribute("aria-controls");
-    card.querySelector("h4").textContent = recipeName;
-    card.querySelector(".recipe-added-sugar").textContent = `เติมน้ำตาล ${sugarAdded} กรัม`;
-    card.querySelector(".recipe-sugar strong").textContent = `≈ ${Math.round(totalSugar)}`;
-    card.querySelector(".recipe-energy strong").textContent = `≈ ${energy}`;
-    card.style.setProperty("--recipe-sugar-ratio", `${100 * totalSugar / (baseSugar + addedSugar.original)}%`);
-    card.toggleAttribute("data-selected", button.getAttribute("aria-pressed") === "true");
-    recipeDiagrams.append(card);
-
-    const canvas = card.querySelector(".anatomy-overlay");
-    canvas.setAttribute("aria-label", `เส้นทางของชานม${recipeName} จากปากผ่านลำไส้เล็กและดูดซึมเข้าสู่กระแสเลือด`);
-    drawAnatomy(anatomyContext(card.querySelector(".anatomy-base")));
-    const layer = card.querySelector(".issue-labels");
-    renderIssueDiagram(anatomyContext(canvas), layer, markers, factor.routes, factor.color, recipeDigestion);
-    issueResize.observe(layer);
-    return card;
-  });
-
-  recipeButtons.forEach((button, index) => {
-    button.addEventListener("click", () => {
-      recipeButtons.forEach((other, otherIndex) => {
-        other.setAttribute("aria-pressed", String(index === otherIndex));
-        cards[otherIndex].toggleAttribute("data-selected", index === otherIndex);
-      });
-      if (cards[index].getBoundingClientRect().top >= window.innerHeight) cards[index].scrollIntoView({ block: "start" });
-    });
-  });
-}
-
-function showRecipeComparison(visible) {
-  recipeComparison.hidden = !visible;
-  if (visible && !recipeDiagrams.childElementCount) {
-    const factor = issueCases["milk-tea"];
-    setIssueTone(recipeComparison, factor);
-    renderMilkTeaComparison(factor);
   }
 }
 

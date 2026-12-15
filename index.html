@@ -8,14 +8,15 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=4f07e56856">
+  <link rel="stylesheet" href="./styles.css?v=a744ce98a2">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=363fa62f34" defer></script>
+  <script src="./issues.js?v=bd6f652c8b" defer></script>
+  <script src="./simulation.js?v=919298c7d3" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
-  <script src="./walkthrough.js?v=f55c229864" defer></script>
+  <script src="./walkthrough.js?v=94094d3ffc" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -205,7 +206,7 @@
             <h2 id="issue-factor-title" tabindex="-1"></h2>
             <button id="issue-change-example" type="button" aria-controls="issue-example-picker">เปลี่ยนตัวอย่าง ↑</button>
           </div>
-          <a id="issue-open-recipe-comparison" class="issue-text-link" href="#try-it" hidden>ลองปรับแล้วดูผล →</a>
+          <a id="issue-open-recipe-comparison" class="issue-text-link" href="#try-drinks" hidden>ลองปรับแล้วดูผล →</a>
           <h3 id="issue-stage-title">1. สิ่งที่เกิดขึ้นก่อน</h3>
           <p id="issue-stage-summary" aria-live="polite"></p>
           <div id="issue-stage-content" class="issue-result">
@@ -257,24 +258,80 @@
       <p class="impact-muted impact-sources"><a href="./summary.html#sources">แหล่งอ้างอิง ↗</a></p>
     </section>
 
-    <section id="recipe-comparison" class="impact-card recipe-comparison" aria-labelledby="recipe-comparison-title" hidden>
+    <section id="recipe-comparison" class="recipe-comparison" aria-labelledby="recipe-comparison-title" hidden>
       <h2 id="recipe-comparison-title" tabindex="-1">ลองปรับแล้วดูผล</h2>
-      <h3>ชานมหวาน</h3>
-      <p>ชานมหวานสองสูตรใช้ชาดำไม่หวาน 200 กรัมและนมสดรสจืด 100 กรัมต่อแก้ว ลองเปลี่ยนปริมาณน้ำตาลที่เติม</p>
-      <div class="issue-risk-choices recipe-choices" role="group" aria-label="เลือกสูตรชานมที่ต้องการเน้น">
-        <button type="button" data-recipe="original" aria-controls="milk-tea-original" aria-pressed="true">สูตรเดิม</button>
-        <button type="button" data-recipe="less-sweet" aria-controls="milk-tea-less-sweet" aria-pressed="false">หวานน้อย</button>
+      <nav class="lesson-navigation secondary-navigation" aria-label="เลือกสิ่งที่จะเปรียบเทียบ">
+        <a href="#try-it" data-lesson="try-food">อาหาร</a>
+        <a href="#try-drinks" data-lesson="try-drinks">น้ำและเครื่องดื่ม</a>
+      </nav>
+      <div id="meal-simulation" class="impact-card simulation-panel" hidden>
+        <h3>เปรียบเทียบข้าวมันไก่</h3>
+        <p>เริ่มจากข้าวมันไก่ทอด แล้วลองเปลี่ยนไก่ ข้าว หรือทั้งสองอย่าง</p>
+        <div class="meal-lab">
+          <div class="meal-options">
+            <fieldset class="simulation-options">
+              <legend>ไก่ในจานที่ปรับ</legend>
+              <label><input type="radio" name="meal-chicken" value="fried"><span>ไก่ทอด</span></label>
+              <label><input type="radio" name="meal-chicken" value="boiled" checked><span>ไก่ต้ม</span></label>
+            </fieldset>
+            <fieldset class="simulation-options">
+              <legend>ข้าวในจานที่ปรับ</legend>
+              <label><input type="radio" name="meal-rice" value="oily" checked><span>ข้าวมัน</span></label>
+              <label><input type="radio" name="meal-rice" value="plain"><span>ข้าวสวย</span></label>
+            </fieldset>
+            <fieldset class="simulation-amounts">
+              <legend>น้ำหนักหลังปรุงในทั้งสองจาน</legend>
+              <label>ข้าว (กรัม)<input id="meal-rice-grams" type="number" min="0" step="any" inputmode="decimal" value="150" required></label>
+              <label>ไก่ (กรัม)<input id="meal-chicken-grams" type="number" min="0" step="any" inputmode="decimal" value="100" required></label>
+            </fieldset>
+          </div>
+          <div class="meal-results">
+            <div class="meal-energy-cards">
+              <div class="meal-energy-card">
+                <span>จานเดิม</span>
+                <h4>ข้าวมันไก่ทอด</h4>
+                <p><strong id="meal-original-energy">—</strong> kcal</p>
+              </div>
+              <div class="meal-energy-card">
+                <span>จานที่ปรับ</span>
+                <h4 id="meal-adjusted-name"></h4>
+                <p><strong id="meal-adjusted-energy">—</strong> kcal</p>
+              </div>
+            </div>
+            <p id="meal-difference" class="recipe-difference" role="status"></p>
+            <table class="meal-nutrients">
+              <thead><tr><th scope="col">สารอาหาร</th><th scope="col">จานเดิม</th><th scope="col">จานที่ปรับ</th><th scope="col">ต่างกัน</th></tr></thead>
+              <tbody>
+                <tr data-meal-nutrient="carbs"><th scope="row">คาร์โบไฮเดรต</th><td>—</td><td>—</td><td>—</td></tr>
+                <tr data-meal-nutrient="protein"><th scope="row">โปรตีน</th><td>—</td><td>—</td><td>—</td></tr>
+                <tr data-meal-nutrient="fat"><th scope="row">ไขมัน</th><td>—</td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="impact-muted recipe-sources">ค่าประมาณจากข้าวและสะโพกไก่ติดหนังส่วนที่กินได้ ข้าวมันตัวอย่าง 150 กรัมใช้ข้าวสวย 144 กรัมและน้ำมันไก่ 6 กรัม ปริมาณน้ำมัน แป้งทอด น้ำจิ้ม และน้ำซุปต่างกันตามสูตร <a href="https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg20.pdf#page=325">ข้าวสวยจาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg04.pdf#page=20">น้ำมันไก่จาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg05.pdf#page=352">ไก่ทอดชุบแป้งจาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg05.pdf#page=364">ไก่ต้มจาก USDA</a></p>
       </div>
-      <p id="recipe-difference" class="recipe-difference"></p>
-      <div id="recipe-diagrams" class="recipe-diagrams"></div>
-      <p class="recipe-path-note">น้ำตาลรวมมีทั้งน้ำตาลจากนมและน้ำตาลที่เติม ทั้งสองสูตรผ่านเส้นทางการย่อยและดูดซึมเดียวกัน กดป้ายบนภาพเพื่อดูคำอธิบาย</p>
-      <dl id="recipe-digestion" class="factor-examples"></dl>
-      <p class="impact-muted recipe-sources">ตัวเลขต่อแก้วคำนวณจากค่าประมาณของส่วนผสม น้ำตาลที่เติมให้พลังงานประมาณ 4 kcal ต่อกรัม <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg14.pdf#page=660">ชาดำจาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=632">นมสดจาก USDA</a> · <a href="https://www.accessdata.fda.gov/scripts/InteractiveNutritionFactsLabel/assets/InteractiveNFL_Total%26AddedSugars_October2021.pdf">พลังงานจากน้ำตาล (FDA)</a></p>
+      <div id="drink-simulation" class="impact-card simulation-panel" hidden>
+        <h3>เปรียบเทียบเครื่องดื่ม</h3>
+        <p>ลองเปลี่ยนจากชานมสูตรเดิมเป็นชานมหวานน้อยหรือน้ำเปล่า โดยเทียบในปริมาณเท่ากัน</p>
+        <div class="drink-controls">
+          <fieldset class="simulation-options">
+            <legend>เปลี่ยนเป็น</legend>
+            <label><input type="radio" name="drink-replacement" value="lessSweet" checked><span>ชานมหวานน้อย</span></label>
+            <label><input type="radio" name="drink-replacement" value="water"><span>น้ำเปล่า</span></label>
+          </fieldset>
+          <label class="drink-servings">จำนวนแก้ว<input id="drink-servings" type="number" min="1" step="1" inputmode="numeric" value="1" required></label>
+        </div>
+        <p id="recipe-difference" class="recipe-difference" role="status"></p>
+        <div id="recipe-diagrams" class="recipe-diagrams"></div>
+        <p class="recipe-path-note">น้ำตาลรวมในชานมมีทั้งน้ำตาลจากนมและน้ำตาลที่เติม กดป้ายบนภาพเพื่อดูเส้นทางการดูดซึม</p>
+        <dl id="recipe-digestion" class="factor-examples"></dl>
+        <p class="impact-muted recipe-sources">สูตรตัวอย่างต่อแก้วใช้ชาดำไม่หวาน 200 กรัมกับนมสดรสจืด 100 กรัม สูตรเดิมเติมน้ำตาล 24 กรัม สูตรหวานน้อยเติมน้ำตาล 12 กรัมกับน้ำเปล่า 12 กรัม ให้ทั้งสองแก้วหนัก 324 กรัมเท่ากัน <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg14.pdf#page=660">ชาดำจาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=632">นมสดจาก USDA</a> · <a href="https://www.accessdata.fda.gov/scripts/InteractiveNutritionFactsLabel/assets/InteractiveNFL_Total%26AddedSugars_October2021.pdf">พลังงานจากน้ำตาล (FDA)</a> · <a href="https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/">น้ำเปล่า (CDC)</a></p>
+      </div>
     </section>
     <template id="recipe-card-template">
       <article class="recipe-card">
         <h4></h4>
-        <p class="recipe-added-sugar"></p>
         <dl class="recipe-nutrition">
           <div class="recipe-sugar">
             <dt>น้ำตาลรวม</dt>

@@ -220,7 +220,7 @@ function chooseLesson(id, selectFilter = true) {
 function showLessonRoute() {
   const id = location.hash.slice(1);
   const issueTopic = id === "issues" || id === "problems";
-  const recipeTopic = id === "try-it";
+  const simulationTopic = id === "try-it" ? "try-food" : id === "try-drinks" ? id : "";
   const overview = id === "food-effects" || id === "food-energy" ? "food-energy"
     : id === "food-nutrition" ? "food-nutrition" : "";
   const scenario = Object.hasOwn(weightLessons, id);
@@ -230,11 +230,11 @@ function showLessonRoute() {
   const previousFocus = document.activeElement;
   showFoodOverview(overview);
   issuesOverview.hidden = !issueTopic;
-  showRecipeComparison(recipeTopic);
-  explorer.hidden = Boolean(overview) || issueTopic || recipeTopic;
+  showSimulation(simulationTopic);
+  explorer.hidden = Boolean(overview || issueTopic || simulationTopic);
   impactNavigation.hidden = !impact;
   weightNavigation.hidden = !scenario;
-  const selectedLinks = issueTopic ? ["risks"] : recipeTopic ? [id] : impact ? ["food-effects", impact, id] : [lesson];
+  const selectedLinks = issueTopic ? ["risks"] : simulationTopic ? ["try-it", simulationTopic] : impact ? ["food-effects", impact, id] : [lesson];
   for (const link of lessonLinks) {
     if (selectedLinks.includes(link.dataset.lesson)) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
@@ -244,7 +244,7 @@ function showLessonRoute() {
 
   if (previousFocus?.closest("[hidden]")) {
     const heading = issueTopic ? issueHeading
-      : recipeTopic ? recipeComparisonHeading
+      : simulationTopic ? recipeComparisonHeading
       : overview === "food-energy" ? document.querySelector("#energy-title")
       : overview === "food-nutrition" ? document.querySelector("#nutrition-title") : playerTitle;
     heading.focus();
