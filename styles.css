@@ -143,6 +143,16 @@ a { color: inherit; }
 }
 #issue-outcome-summary { margin: 8px 0 0; }
 .issue-result { display: grid; align-items: start; gap: 14px; margin-top: 14px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.anatomy, .issue-figure {
+  border: 1px solid #d3e4e8;
+  background: #eaf4f6;
+  background-image:
+    linear-gradient(#4e829517 1px, transparent 1px),
+    linear-gradient(90deg, #4e829517 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 45%, #f9fdff 6%, transparent 72%);
+  background-size: 27px 27px, 27px 27px, 100% 100%;
+  background-position: center;
+}
 .issue-figure {
   display: grid;
   justify-items: center;
@@ -150,11 +160,7 @@ a { color: inherit; }
   min-width: 0;
   margin: 0;
   padding: 8px 0;
-  border: 1px solid #d3e4e8;
   border-radius: 16px;
-  background-color: #eaf4f6;
-  background-image: linear-gradient(#4e829517 1px, transparent 1px), linear-gradient(90deg, #4e829517 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 .issue-diagram { position: relative; width: min(100%, 400px); }
 .issue-diagram canvas { display: block; width: 100%; height: auto; }
@@ -402,15 +408,7 @@ a { color: inherit; }
   display: flex;
   flex-direction: column;
   margin: 0;
-  border: 1px solid #d3e4e8;
   border-radius: 20px;
-  background: #eaf4f6;
-  background-image:
-    linear-gradient(#4e829517 1px, transparent 1px),
-    linear-gradient(90deg, #4e829517 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 45%, #f9fdff 6%, transparent 72%);
-  background-size: 27px 27px, 27px 27px, 100% 100%;
-  background-position: center;
   overflow: hidden;
 }
 .figure-header {
@@ -504,7 +502,7 @@ a { color: inherit; }
 .diagram[data-dragging], .diagram[data-dragging] .hotspot { cursor: grabbing; }
 .image-plane { position: relative; width: min(84%, 450px); margin: 3px auto 0; }
 .image-plane canvas { display: block; width: 100%; height: auto; }
-.anatomy[data-walkthrough] #anatomy-art { opacity: .56; }
+.anatomy[data-walkthrough] .anatomy-base, .issue-diagram .anatomy-base { opacity: .56; }
 .anatomy:has(.organ-relay:not([hidden])) .diagram:not([data-zoomed]) .image-plane { max-width: 400px; }
 .diagram[data-zoomed] {
   position: relative;
@@ -520,7 +518,7 @@ a { color: inherit; }
 }
 .diagram[data-part-closeup] { --route-label-size: .91rem; --organ-label-size: .88rem; }
 .diagram[data-focused] .hotspot:not([data-role]):not([data-destination-label]) { visibility: hidden; }
-#lesson-animation, .hotspots, .route-destinations, .route-cargo { position: absolute; inset: 0; pointer-events: none; }
+.anatomy-overlay, .hotspots, .route-destinations, .route-cargo { position: absolute; inset: 0; pointer-events: none; }
 .route-cargo { z-index: 3; }
 .cargo-label { position: absolute; }
 .cargo-label .route-label {

@@ -8,10 +8,10 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=0c56edabd8">
-  <script src="./anatomy-art.js?v=414c779bd2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=1f05dc3a4a">
+  <script src="./anatomy-art.js?v=0dba11f110" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=7e7604d234" defer></script>
+  <script src="./issues.js?v=96abf93f4d" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -209,10 +209,11 @@
           <div id="issue-stage-content" class="issue-result">
             <figure class="issue-figure">
               <div class="issue-diagram">
-                <canvas id="issue-anatomy" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะ"></canvas>
+                <canvas class="anatomy-base" width="400" height="500" aria-hidden="true"></canvas>
+                <canvas id="issue-anatomy" class="anatomy-overlay" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะ"></canvas>
                 <div id="issue-labels" class="issue-labels" aria-hidden="true"></div>
               </div>
-              <figcaption>สีเน้นอวัยวะที่เกี่ยวข้อง ลูกศรแสดงเส้นทางหรือความเชื่อมโยงในภาพ</figcaption>
+              <figcaption>เส้นขอบเน้นอวัยวะที่เกี่ยวข้อง ลูกศรแสดงเส้นทางหรือความเชื่อมโยงในภาพ</figcaption>
             </figure>
             <div class="issue-notes">
               <label id="issue-protection" class="issue-protection" hidden>
@@ -232,10 +233,11 @@
           <div id="issue-effect-content" class="issue-result">
             <figure class="issue-figure">
               <div class="issue-diagram">
-                <canvas id="issue-risk-anatomy" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะที่ได้รับผลกระทบ"></canvas>
+                <canvas class="anatomy-base" width="400" height="500" aria-hidden="true"></canvas>
+                <canvas id="issue-risk-anatomy" class="anatomy-overlay" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะที่ได้รับผลกระทบ"></canvas>
                 <div id="issue-risk-labels" class="issue-labels" aria-hidden="true"></div>
               </div>
-              <figcaption>สีเน้นอวัยวะที่เกี่ยวข้อง ลูกศรแสดงความเชื่อมโยงของผลกระทบ</figcaption>
+              <figcaption>เส้นขอบเน้นอวัยวะที่เกี่ยวข้อง ลูกศรแสดงความเชื่อมโยงของผลกระทบ</figcaption>
             </figure>
             <div class="issue-risk">
               <div id="issue-risk-path" class="issue-risk-path" aria-live="polite"></div>
@@ -317,8 +319,8 @@
         <div id="organ-relay" class="organ-relay" role="group" aria-label="อวัยวะที่ทำงานร่วมกันในขั้นนี้" hidden></div>
         <div class="diagram" id="diagram" role="region" aria-label="แผนภาพร่างกาย" aria-describedby="diagram-help" tabindex="0">
           <div class="image-plane">
-            <canvas id="anatomy-art" width="400" height="500" role="img" aria-label="ภาพร่างกายมนุษย์แบบโปร่งใส เห็นสมอง ต่อมน้ำลาย และอวัยวะภายในจากด้านหน้า"></canvas>
-            <canvas id="lesson-animation" width="400" height="500" aria-hidden="true"></canvas>
+            <canvas id="anatomy-art" class="anatomy-base" width="400" height="500" role="img" aria-label="ภาพร่างกายมนุษย์แบบโปร่งใส เห็นสมอง ต่อมน้ำลาย และอวัยวะภายในจากด้านหน้า"></canvas>
+            <canvas id="lesson-animation" class="anatomy-overlay" width="400" height="500" aria-hidden="true"></canvas>
             <div id="hotspots" class="hotspots"></div>
             <div id="route-cargo" class="route-cargo" role="group" aria-label="สิ่งที่ลูกศรพาไป" hidden></div>
             <div id="route-destinations" class="route-destinations" role="group" aria-label="ปลายทางของลูกศร" hidden></div>

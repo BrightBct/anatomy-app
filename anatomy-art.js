@@ -76,15 +76,15 @@ function organLabelMask(ids) {
   };
 }
 
-function drawOrganHighlights(ctx, roleMap, progress, emphasis) {
+function drawOrganHighlights(ctx, roleMap, progress, outlineColor) {
   ctx.save();
   for (const [id, role] of roleMap) {
     const region = highlightPaths.get(id);
     if (!region) continue;
     const { path, width } = region;
     const strength = role === "response" ? Math.min(1, 0.5 + progress * 1.6) : 1;
-    const color = emphasis?.color ?? anatomyRoleColors[role];
-    const borderWidth = emphasis ? 5.2 : 3.6;
+    const color = outlineColor ?? anatomyRoleColors[role];
+    const borderWidth = outlineColor ? 5.2 : 3.6;
     ctx.strokeStyle = "#faffff";
     ctx.lineWidth = (width ?? 0) + borderWidth + (width ? 3 : 2.8);
     ctx.globalAlpha = 0.9 * strength;
@@ -92,13 +92,25 @@ function drawOrganHighlights(ctx, roleMap, progress, emphasis) {
     ctx.strokeStyle = color;
     ctx.lineWidth = (width ?? 0) + borderWidth;
     ctx.stroke(path);
-    ctx.globalAlpha = 0.95;
-    if (width) {
-      ctx.strokeStyle = emphasis?.tint ?? (role === "source" ? "#ead8f2" : role === "response" ? "#d2f4e8" : "#ffefd1");
+    if (outlineColor) {
+      // Keep the shared anatomy colors visible through the annotation canvas.
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.globalAlpha = 1;
+      if (width) {
+        ctx.lineWidth = width;
+        ctx.stroke(path);
+      } else {
+        ctx.fill(path);
+      }
+      ctx.restore();
+    } else if (width) {
+      ctx.globalAlpha = 0.95;
+      ctx.strokeStyle = role === "source" ? "#ead8f2" : role === "response" ? "#d2f4e8" : "#ffefd1";
       ctx.lineWidth = width - 1.5;
       ctx.stroke(path);
     } else {
-      ctx.globalAlpha = (emphasis ? 0.46 : 0.24) * strength;
+      ctx.globalAlpha = 0.24 * strength;
       ctx.fillStyle = color;
       ctx.fill(path);
     }
@@ -223,7 +235,9 @@ function drawAnatomy(ctx) {
   oval(200, 454, 6.3, 4.5, "#785c82");
 }
 
-drawAnatomy(anatomyContext(document.querySelector("#anatomy-art")));
+for (const canvas of document.querySelectorAll(".anatomy-base")) {
+  drawAnatomy(anatomyContext(canvas));
+}
 
 function drawLessonAnatomy(ctx, illustration) {
   function outline(d, fill, stroke, width) {

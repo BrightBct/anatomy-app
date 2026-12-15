@@ -97,7 +97,7 @@ const issueCases = {
     color: "#9b4609", tint: "#fff0df",
     title: "รังสี UV สัมผัสผิวหนัง",
     summary: "แสงแดดมีรังสี UV ซึ่งอาจทำให้ผิวไหม้ ลองเปิดครีมกันแดดเพื่อเทียบภาพ",
-    protectedSummary: "สีเขียวแสดงผิวบริเวณที่ทาครีมกันแดด ลูกศรสีส้มที่จางลงแสดงว่ารังสี UV ถึงผิวน้อยลง",
+    protectedSummary: "เส้นขอบสีเขียวแสดงผิวบริเวณที่ทาครีมกันแดด ลูกศรสีส้มที่จางลงแสดงว่ารังสี UV ถึงผิวน้อยลง",
     risk: {
       condition: "เมื่อผิวหรือดวงตาได้รับรังสี UV มากซ้ำ ๆ เป็นเวลานาน",
       paths: [
@@ -590,14 +590,10 @@ function drawIssueMarker(context, point, label, color) {
   context.stroke();
 }
 
-function drawIssueBody(context, markers, tone) {
+function drawIssueOverlays(context, markers, color) {
   context.clearRect(0, 0, anatomyWidth, anatomyHeight);
-  context.save();
-  context.globalAlpha = 0.52;
-  drawAnatomy(context);
-  context.restore();
   const highlights = new Map(markers.filter(({ organ }) => organ).map(({ organ }) => [organ, "focus"]));
-  drawOrganHighlights(context, highlights, 1, tone);
+  drawOrganHighlights(context, highlights, 1, color);
 }
 
 function placeIssueLabel(layer, text, [x, y], tone, className = "") {
@@ -635,7 +631,7 @@ function renderIssueRiskPath(path, tone, comparing = false) {
   const markers = path.parts.map(part => riskMarkers[part]);
   issueRiskLabels.replaceChildren();
   issueRiskCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + [path.title, ...markers.map(({ name }) => name)].join(" · "));
-  drawIssueBody(issueRiskContext, markers, tone);
+  drawIssueOverlays(issueRiskContext, markers, tone.color);
 
   for (const { points, text, label } of path.arrows ?? []) {
     drawAnatomyArrow(issueRiskContext, points, tone.color, false, 3.8);
@@ -721,7 +717,7 @@ function renderIssueFactor(id) {
   issueLabels.replaceChildren();
   issueSteps.replaceChildren();
 
-  drawIssueBody(issueContext, factor.markers, protectedSkin ? sunscreenTone : factor);
+  drawIssueOverlays(issueContext, factor.markers, protectedSkin ? sunscreenTone.color : factor.color);
   issueContext.save();
   if (protectedSkin) issueContext.globalAlpha = 0.34;
   for (const { points, dashed } of factor.routes) drawAnatomyArrow(issueContext, points, factor.color, dashed, 4.2);
