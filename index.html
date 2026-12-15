@@ -8,14 +8,14 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=407a17408f">
+  <link rel="stylesheet" href="./styles.css?v=4f07e56856">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=7fe6f1b1f1" defer></script>
+  <script src="./issues.js?v=363fa62f34" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
-  <script src="./walkthrough.js?v=cea1461f37" defer></script>
+  <script src="./walkthrough.js?v=f55c229864" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -41,6 +41,7 @@
       <a href="#journey" data-lesson="journey" aria-current="true">ร่างกายจัดการอาหารยังไง</a>
       <a href="#food-effects" data-lesson="food-effects">อาหารส่งผลต่อร่างกายยังไง</a>
       <a href="#issues" data-lesson="risks">ปัจจัยเสี่ยงและผลกระทบ</a>
+      <a href="#try-it" data-lesson="try-it">ลองปรับแล้วดูผล</a>
     </nav>
     <nav id="impact-navigation" class="lesson-navigation secondary-navigation" aria-label="ผลของอาหารต่อร่างกาย" hidden>
       <a href="#food-energy" data-lesson="food-energy">พลังงาน</a>
@@ -204,7 +205,7 @@
             <h2 id="issue-factor-title" tabindex="-1"></h2>
             <button id="issue-change-example" type="button" aria-controls="issue-example-picker">เปลี่ยนตัวอย่าง ↑</button>
           </div>
-          <button id="issue-open-recipe-comparison" type="button" class="issue-text-button" aria-controls="issue-recipe-comparison" hidden>ลองปรับแล้วดูผล ↓</button>
+          <a id="issue-open-recipe-comparison" class="issue-text-link" href="#try-it" hidden>ลองปรับแล้วดูผล →</a>
           <h3 id="issue-stage-title">1. สิ่งที่เกิดขึ้นก่อน</h3>
           <p id="issue-stage-summary" aria-live="polite"></p>
           <div id="issue-stage-content" class="issue-result">
@@ -252,48 +253,50 @@
             </div>
           </div>
         </section>
-        <section id="issue-recipe-comparison" class="impact-card recipe-comparison" aria-labelledby="recipe-comparison-title" hidden>
-          <h3 id="recipe-comparison-title" tabindex="-1">ลองปรับแล้วดูผล</h3>
-          <p>ชานมหวานสองสูตรใช้ชาดำไม่หวาน 200 กรัมและนมสดรสจืด 100 กรัมต่อแก้ว ลองเปลี่ยนปริมาณน้ำตาลที่เติม</p>
-          <div class="issue-risk-choices recipe-choices" role="group" aria-label="เลือกสูตรชานมที่ต้องการเน้น">
-            <button type="button" data-recipe="original" aria-controls="milk-tea-original" aria-pressed="true">สูตรเดิม</button>
-            <button type="button" data-recipe="less-sweet" aria-controls="milk-tea-less-sweet" aria-pressed="false">หวานน้อย</button>
-          </div>
-          <p id="recipe-difference" class="recipe-difference"></p>
-          <div id="recipe-diagrams" class="recipe-diagrams"></div>
-          <p class="recipe-path-note">น้ำตาลรวมมีทั้งน้ำตาลจากนมและน้ำตาลที่เติม ทั้งสองสูตรผ่านเส้นทางการย่อยและดูดซึมเดียวกัน กดป้ายบนภาพเพื่อดูคำอธิบาย</p>
-          <dl id="recipe-digestion" class="factor-examples"></dl>
-          <p class="impact-muted recipe-sources">ตัวเลขต่อแก้วคำนวณจากค่าประมาณของส่วนผสม น้ำตาลที่เติมให้พลังงานประมาณ 4 kcal ต่อกรัม <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg14.pdf#page=660">ชาดำจาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=632">นมสดจาก USDA</a> · <a href="https://www.accessdata.fda.gov/scripts/InteractiveNutritionFactsLabel/assets/InteractiveNFL_Total%26AddedSugars_October2021.pdf">พลังงานจากน้ำตาล (FDA)</a></p>
-        </section>
-        <template id="recipe-card-template">
-          <article class="recipe-card">
-            <h4></h4>
-            <p class="recipe-added-sugar"></p>
-            <dl class="recipe-nutrition">
-              <div class="recipe-sugar">
-                <dt>น้ำตาลรวม</dt>
-                <dd><strong></strong> กรัม<span class="recipe-meter" aria-hidden="true"></span></dd>
-              </div>
-              <div class="recipe-energy">
-                <dt>พลังงานรวม</dt>
-                <dd><strong></strong> kcal</dd>
-              </div>
-            </dl>
-            <figure class="issue-figure">
-              <div class="issue-diagram">
-                <canvas class="anatomy-base" width="400" height="500" aria-hidden="true"></canvas>
-                <canvas class="anatomy-overlay" width="400" height="500" role="img"></canvas>
-                <div class="issue-labels">
-                  <div class="route-destinations" role="group" aria-label="อวัยวะที่เกี่ยวข้อง"></div>
-                  <div class="route-cargo" role="group" aria-label="เส้นทางของชานมและกลูโคส"></div>
-                </div>
-              </div>
-            </figure>
-          </article>
-        </template>
       </div>
       <p class="impact-muted impact-sources"><a href="./summary.html#sources">แหล่งอ้างอิง ↗</a></p>
     </section>
+
+    <section id="recipe-comparison" class="impact-card recipe-comparison" aria-labelledby="recipe-comparison-title" hidden>
+      <h2 id="recipe-comparison-title" tabindex="-1">ลองปรับแล้วดูผล</h2>
+      <h3>ชานมหวาน</h3>
+      <p>ชานมหวานสองสูตรใช้ชาดำไม่หวาน 200 กรัมและนมสดรสจืด 100 กรัมต่อแก้ว ลองเปลี่ยนปริมาณน้ำตาลที่เติม</p>
+      <div class="issue-risk-choices recipe-choices" role="group" aria-label="เลือกสูตรชานมที่ต้องการเน้น">
+        <button type="button" data-recipe="original" aria-controls="milk-tea-original" aria-pressed="true">สูตรเดิม</button>
+        <button type="button" data-recipe="less-sweet" aria-controls="milk-tea-less-sweet" aria-pressed="false">หวานน้อย</button>
+      </div>
+      <p id="recipe-difference" class="recipe-difference"></p>
+      <div id="recipe-diagrams" class="recipe-diagrams"></div>
+      <p class="recipe-path-note">น้ำตาลรวมมีทั้งน้ำตาลจากนมและน้ำตาลที่เติม ทั้งสองสูตรผ่านเส้นทางการย่อยและดูดซึมเดียวกัน กดป้ายบนภาพเพื่อดูคำอธิบาย</p>
+      <dl id="recipe-digestion" class="factor-examples"></dl>
+      <p class="impact-muted recipe-sources">ตัวเลขต่อแก้วคำนวณจากค่าประมาณของส่วนผสม น้ำตาลที่เติมให้พลังงานประมาณ 4 kcal ต่อกรัม <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg14.pdf#page=660">ชาดำจาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=632">นมสดจาก USDA</a> · <a href="https://www.accessdata.fda.gov/scripts/InteractiveNutritionFactsLabel/assets/InteractiveNFL_Total%26AddedSugars_October2021.pdf">พลังงานจากน้ำตาล (FDA)</a></p>
+    </section>
+    <template id="recipe-card-template">
+      <article class="recipe-card">
+        <h4></h4>
+        <p class="recipe-added-sugar"></p>
+        <dl class="recipe-nutrition">
+          <div class="recipe-sugar">
+            <dt>น้ำตาลรวม</dt>
+            <dd><strong></strong> กรัม<span class="recipe-meter" aria-hidden="true"></span></dd>
+          </div>
+          <div class="recipe-energy">
+            <dt>พลังงานรวม</dt>
+            <dd><strong></strong> kcal</dd>
+          </div>
+        </dl>
+        <figure class="issue-figure">
+          <div class="issue-diagram">
+            <canvas class="anatomy-base" width="400" height="500" aria-hidden="true"></canvas>
+            <canvas class="anatomy-overlay" width="400" height="500" role="img"></canvas>
+            <div class="issue-labels">
+              <div class="route-destinations" role="group" aria-label="อวัยวะที่เกี่ยวข้อง"></div>
+              <div class="route-cargo" role="group" aria-label="เส้นทางของชานมและกลูโคส"></div>
+            </div>
+          </div>
+        </figure>
+      </article>
+    </template>
 
     <div class="explorer">
       <section class="lesson-player" data-topic="journey" aria-labelledby="lesson-title">

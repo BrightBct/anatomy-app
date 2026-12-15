@@ -78,7 +78,7 @@ a { color: inherit; }
 .secondary-navigation a, .weight-navigation a { min-height: 38px; font-size: .82rem; }
 .secondary-navigation a[aria-current="true"], .weight-navigation a[aria-current="true"] { background: #e5efe8; color: var(--green); }
 @media (max-width: 700px) {
-  #lesson-navigation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #lesson-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #lesson-navigation a { padding-inline: 6px; font-size: .85rem; }
 }
 
@@ -127,7 +127,7 @@ a { color: inherit; }
   background: var(--issue-accent, var(--green));
   color: var(--white);
 }
-#issue-change-example, .issue-text-button {
+#issue-change-example, .issue-text-link {
   min-height: 37px;
   padding: 3px 0;
   border: 0;
@@ -138,6 +138,7 @@ a { color: inherit; }
   font-weight: 700;
   cursor: pointer;
 }
+.issue-text-link { display: inline-flex; align-items: center; }
 @media (max-width: 550px) {
   .issue-controls button { min-height: 44px; }
 }
@@ -221,8 +222,8 @@ a { color: inherit; }
   list-style: none;
   font-size: .78rem;
 }
-.recipe-comparison { scroll-margin-block-start: 16px; border-top: 4px solid var(--issue-accent); }
-.recipe-comparison h3 { color: var(--issue-accent); }
+.recipe-comparison { margin-bottom: 36px; border-top: 4px solid var(--issue-accent); }
+.recipe-comparison h2 { color: var(--issue-accent); }
 .recipe-choices { margin-block: 12px; }
 .recipe-choices button { min-height: 44px; min-width: 90px; }
 .recipe-comparison .recipe-difference { padding: 8px 12px; border-radius: 9px; background: var(--issue-tint); color: var(--issue-accent); font-weight: 750; }

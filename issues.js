@@ -551,7 +551,7 @@ const issueTitle = document.querySelector("#issue-factor-title");
 const issueExampleButtons = [...document.querySelectorAll("[data-issue-factor]")];
 const issueChangeExample = document.querySelector("#issue-change-example");
 const issueOpenRecipes = document.querySelector("#issue-open-recipe-comparison");
-const recipeComparison = document.querySelector("#issue-recipe-comparison");
+const recipeComparison = document.querySelector("#recipe-comparison");
 const recipeDiagrams = document.querySelector("#recipe-diagrams");
 const issueAfter = document.querySelector("#issue-after");
 const issueStageTitle = document.querySelector("#issue-stage-title");
@@ -833,6 +833,15 @@ function renderMilkTeaComparison(factor) {
   });
 }
 
+function showRecipeComparison(visible) {
+  recipeComparison.hidden = !visible;
+  if (visible && !recipeDiagrams.childElementCount) {
+    const factor = issueCases["milk-tea"];
+    setIssueTone(recipeComparison, factor);
+    renderMilkTeaComparison(factor);
+  }
+}
+
 function selectIssueFactor(button) {
   activeIssueExample.setAttribute("aria-pressed", "false");
   activeIssueExample = button;
@@ -846,9 +855,7 @@ function selectIssueFactor(button) {
   issueOutcomeSummary.textContent = factor.risk?.condition ?? "";
   renderIssueFactor(id);
   if (factor.risk) renderIssueRisk(factor, factor.risk);
-  const showRecipes = id === "milk-tea";
-  issueOpenRecipes.hidden = recipeComparison.hidden = !showRecipes;
-  if (showRecipes && !recipeDiagrams.childElementCount) renderMilkTeaComparison(factor);
+  issueOpenRecipes.hidden = id !== "milk-tea";
 }
 
 for (const button of issueExampleButtons) {
@@ -863,9 +870,5 @@ for (const button of issueExampleButtons) {
   });
 }
 issueChangeExample.addEventListener("click", () => activeIssueExample.focus());
-issueOpenRecipes.addEventListener("click", () => {
-  recipeComparison.querySelector("h3").focus({ preventScroll: true });
-  recipeComparison.scrollIntoView({ block: "start" });
-});
 issueSunscreen.addEventListener("change", () => renderIssueFactor("sun"));
 selectIssueFactor(activeIssueExample);
