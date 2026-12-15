@@ -27,7 +27,6 @@ const calciumAdequate = {
   title: "เมื่อได้รับแร่ธาตุเพียงพอ",
   choice: "ได้รับแร่ธาตุเพียงพอ",
   parts: ["intestine", "bone"],
-  affected: [],
   arrows: [
     { points: [[210, 363], [211, 387], [227, 408], [237, 420]], text: "แคลเซียมจากอาหาร", label: [176, 394] },
   ],
@@ -42,6 +41,7 @@ const bloodToLegMuscle = [[97, 260], [115, 315], [142, 374], [159, 419]];
 
 const issueCases = {
   normal: {
+    color: "#46586d", tint: "#e8eef4",
     title: "อวัยวะทำงานตามปกติ",
     summary: "ปอด ลำไส้ และไตทำงานพร้อมกัน แม้เราจะไม่ได้สังเกต",
     markers: [
@@ -52,6 +52,7 @@ const issueCases = {
     routes: [],
   },
   dust: {
+    color: "#663c96", tint: "#f1e8fa",
     title: "ฝุ่นจากอากาศเข้าสู่ปอด",
     summary: "ฝุ่นขนาดเล็กอย่าง PM2.5 ลงไปได้ลึกในปอดและส่งผลต่อระบบหายใจ",
     risk: {
@@ -93,9 +94,10 @@ const issueCases = {
     routes: [{ points: [[56, 77], [100, 83], [153, 97], [199, 110], [194, 149], [189, 183], [173, 226]] }],
   },
   sun: {
+    color: "#9b4609", tint: "#fff0df",
     title: "รังสี UV สัมผัสผิวหนัง",
     summary: "แสงแดดมีรังสี UV ซึ่งอาจทำให้ผิวไหม้ ลองเปิดครีมกันแดดเพื่อเทียบภาพ",
-    protectedSummary: "สีเขียวแสดงผิวบริเวณที่ทาครีมกันแดด ลูกศรสีฟ้าที่จางลงแสดงว่ารังสี UV ถึงผิวน้อยลง",
+    protectedSummary: "สีเขียวแสดงผิวบริเวณที่ทาครีมกันแดด ลูกศรสีส้มที่จางลงแสดงว่ารังสี UV ถึงผิวน้อยลง",
     risk: {
       condition: "เมื่อผิวหรือดวงตาได้รับรังสี UV มากซ้ำ ๆ เป็นเวลานาน",
       paths: [
@@ -136,6 +138,7 @@ const issueCases = {
     ],
   },
   food: {
+    color: "#146648", tint: "#e0f2e8",
     title: "อาหารแปรรูปสูงกับพลังงานที่ได้รับ",
     summary: "บะหมี่กึ่งสำเร็จรูปและขนมขบเคี้ยวบางชนิดเป็นตัวอย่างของอาหารแปรรูปสูง ร่างกายย่อยและดูดซึมสารอาหารตามทางเดินอาหารเหมือนอาหารทั่วไป",
     risk: {
@@ -194,6 +197,7 @@ const issueCases = {
     routes: [{ points: swallowedPath }],
   },
   "milk-tea": {
+    color: "#185ba7", tint: "#e2eeff",
     title: "น้ำตาลในชานมหวานไปไหน?",
     summary: "ชานมหวานเป็นตัวอย่างของเครื่องดื่มที่เติมน้ำตาล ปริมาณน้ำตาลขึ้นอยู่กับสูตรและขนาดแก้ว",
     risk: {
@@ -259,6 +263,7 @@ const issueCases = {
     ],
   },
   "low-nutrition": {
+    color: "#90392f", tint: "#fbe9e4",
     title: "เมื่อร่างกายได้รับสารอาหารไม่พอ",
     summary: "การกินน้อยอาจทำให้ได้พลังงานและโปรตีนไม่พอ แม้กินพออิ่ม ก็ยังอาจได้สารอาหารบางชนิดไม่พอ เช่น ธาตุเหล็ก",
     markers: [
@@ -273,7 +278,6 @@ const issueCases = {
           title: "เมื่อได้พลังงานและโปรตีนไม่พอ",
           choice: "พลังงานและโปรตีนไม่พอ",
           parts: ["intestine", "muscle"],
-          affected: ["muscle"],
           comparison: {
             title: "เมื่อได้รับพลังงานและโปรตีนเพียงพอ",
             arrows: [{ points: [[216, 351], [246, 329], [278, 318], [303, 302]], text: "สารอาหารเพียงพอ", label: [223, 310] }],
@@ -294,7 +298,6 @@ const issueCases = {
           title: "เมื่อได้ธาตุเหล็กไม่พอจนเกิดภาวะขาดธาตุเหล็ก",
           choice: "ธาตุเหล็กไม่พอ",
           parts: ["intestine", "marrow", "blood"],
-          affected: ["marrow", "blood"],
           comparison: {
             title: "เมื่อได้รับธาตุเหล็กเพียงพอ",
             arrows: [
@@ -325,6 +328,7 @@ const issueCases = {
     },
   },
   "ro-water": {
+    color: "#116275", tint: "#def2f5",
     title: "น้ำกรอง RO ให้น้ำแก่ร่างกายและมีแร่ธาตุลดลงได้",
     summary: "ระบบ RO ใช้เยื่อกรองเพื่อลดสารที่ละลายในน้ำ รวมถึงแคลเซียมและแมกนีเซียม ปริมาณที่เหลือขึ้นอยู่กับน้ำก่อนกรอง ระบบกรอง และการเติมแร่ธาตุกลับ",
     markers: [
@@ -344,7 +348,6 @@ const issueCases = {
           title: "เมื่อได้รับแคลเซียมรวมไม่พอเป็นเวลานาน",
           choice: "ได้รับแคลเซียมรวมไม่พอ",
           parts: ["intestine", "bone"],
-          affected: ["bone"],
           comparison: calciumAdequate,
           arrows: [
             { points: [[210, 363], [211, 387], [227, 408], [237, 420]], text: "แคลเซียมที่ได้รับน้อย", label: [176, 394] },
@@ -363,6 +366,7 @@ const issueCases = {
     },
   },
   "low-water": {
+    color: "#315b94", tint: "#e6eefb",
     title: "เมื่อดื่มน้ำน้อยกว่าที่ร่างกายต้องการ",
     summary: "ร่างกายสูญเสียน้ำทางปัสสาวะ เหงื่อ และการหายใจ เมื่อได้น้ำน้อย ไตช่วยเก็บน้ำไว้มากขึ้น ปัสสาวะจึงมักมีปริมาณลดลงและเข้มข้นขึ้น",
     markers: [
@@ -397,6 +401,7 @@ const issueCases = {
     },
   },
   medicine: {
+    color: "#9c305a", tint: "#fce8ef",
     title: "ยาแก้ปวดกลุ่ม NSAIDs เข้าสู่เลือด",
     summary: "ไอบูโพรเฟนเป็นตัวอย่างของยาแก้ปวดกลุ่ม NSAIDs เมื่อยาถูกดูดซึม เลือดจะพายาไปยังส่วนต่าง ๆ ของร่างกาย",
     risk: {
@@ -457,6 +462,7 @@ const issueCases = {
     ],
   },
   "low-movement": {
+    color: "#237267", tint: "#e0f3ed",
     title: "กล้ามเนื้อใช้กลูโคสเพิ่มขึ้นเมื่อขยับตัว",
     summary: "หลังอาหาร กลูโคสจากอาหารถูกดูดซึมเข้าสู่เลือด เมื่อเดินหรือขยับตัว กล้ามเนื้อที่กำลังหดตัวดึงกลูโคสจากเลือดไปใช้เป็นพลังงานได้มากขึ้น",
     markers: [
@@ -491,6 +497,7 @@ const issueCases = {
     },
   },
   "low-sleep": {
+    color: "#554680", tint: "#eee9fa",
     title: "การนอนช่วยให้สมองและร่างกายทำงานได้ดี",
     summary: "ระหว่างนอน สมองช่วยจัดเก็บสิ่งที่เรียนรู้ และความดันเลือดมักลดลงชั่วคราว การนอนน้อยอาจกระทบสมาธิในวันถัดไป และถ้าเกิดซ้ำอาจกระทบสุขภาพหัวใจและหลอดเลือด",
     markers: [
@@ -552,20 +559,16 @@ const issueSteps = document.querySelector("#issue-factor-steps");
 const issueRiskCanvas = document.querySelector("#issue-risk-anatomy");
 const issueRiskContext = anatomyContext(issueRiskCanvas);
 const issueRiskLabels = document.querySelector("#issue-risk-labels");
-const issueRiskCaption = document.querySelector("#issue-risk-caption");
 const issueRiskChoices = document.querySelector("#issue-risk-choices");
 const issueRiskCompare = document.querySelector("#issue-risk-compare");
 const issueRiskPath = document.querySelector("#issue-risk-path");
 const issueRiskSources = document.querySelector("#issue-risk-sources");
 const issueProtection = document.querySelector("#issue-protection");
 const issueSunscreen = document.querySelector("#issue-sunscreen");
-const coolOrganTone = { color: "#245e88", tint: "#c1e8f2", fill: "#69abd1" };
-const warmOrganTone = { color: "#9b3c25", tint: "#ffcfab", fill: "#ec8e64" };
 const sunscreenTone = { color: "#13775b", tint: "#d8f4e9" };
 const crystalTone = { color: "#865116", tint: "#f2bc4e" };
 let activeIssueExample = issueExampleButtons.find(button => button.getAttribute("aria-pressed") === "true");
-setIssueTone(issueResult, coolOrganTone);
-setIssueTone(issueRiskCompare, coolOrganTone);
+setIssueTone(issueRiskCompare, sunscreenTone);
 
 function setIssueTone(element, { color, tint }) {
   element.style.setProperty("--issue-accent", color);
@@ -587,15 +590,12 @@ function drawIssueMarker(context, point, label, color) {
   context.stroke();
 }
 
-function drawIssueBody(context) {
+function drawIssueBody(context, markers, tone) {
   context.clearRect(0, 0, anatomyWidth, anatomyHeight);
   context.save();
   context.globalAlpha = 0.52;
-  drawAnatomy(context, coolAnatomyColors);
+  drawAnatomy(context);
   context.restore();
-}
-
-function drawIssueHighlights(context, markers, tone) {
   const highlights = new Map(markers.filter(({ organ }) => organ).map(({ organ }) => [organ, "focus"]));
   drawOrganHighlights(context, highlights, 1, tone);
 }
@@ -631,26 +631,17 @@ function createIssueRiskPath({ title, steps }, connected) {
   return path;
 }
 
-function renderIssueRiskPath(path, comparing = false) {
-  const affected = comparing ? [] : path.affected ?? path.parts;
-  const markers = path.parts.map(part => ({ ...riskMarkers[part], affected: affected.includes(part) }));
-  const arrowTone = affected.length ? warmOrganTone : coolOrganTone;
-  setIssueTone(issueAfter, arrowTone);
-  issueRiskCaption.textContent = affected.length
-    ? "สีส้มเน้นอวัยวะที่อาจได้รับผลกระทบ สีฟ้าแสดงอวัยวะที่เกี่ยวข้อง"
-    : "สีฟ้าเน้นอวัยวะที่เกี่ยวข้องกับการทำงานตามปกติ";
+function renderIssueRiskPath(path, tone, comparing = false) {
+  const markers = path.parts.map(part => riskMarkers[part]);
   issueRiskLabels.replaceChildren();
   issueRiskCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + [path.title, ...markers.map(({ name }) => name)].join(" · "));
-  drawIssueBody(issueRiskContext);
-  drawIssueHighlights(issueRiskContext, markers.filter(marker => !marker.affected), coolOrganTone);
-  drawIssueHighlights(issueRiskContext, markers.filter(marker => marker.affected), warmOrganTone);
+  drawIssueBody(issueRiskContext, markers, tone);
 
   for (const { points, text, label } of path.arrows ?? []) {
-    drawAnatomyArrow(issueRiskContext, points, arrowTone.color, false, 3.8);
-    if (text) placeIssueLabel(issueRiskLabels, text, label, arrowTone, "issue-arrow-label");
+    drawAnatomyArrow(issueRiskContext, points, tone.color, false, 3.8);
+    if (text) placeIssueLabel(issueRiskLabels, text, label, tone, "issue-arrow-label");
   }
-  for (const { point, label, name, affected } of markers) {
-    const tone = affected ? warmOrganTone : coolOrganTone;
+  for (const { point, label, name } of markers) {
     drawIssueMarker(issueRiskContext, point, label, tone.color);
     placeIssueLabel(issueRiskLabels, name, label, tone);
   }
@@ -678,7 +669,7 @@ function renderIssueRiskPath(path, comparing = false) {
   issueRiskPath.replaceChildren(createIssueRiskPath(path, !comparing || Boolean(path.arrows?.length)));
 }
 
-function showIssueRiskPath(path) {
+function showIssueRiskPath(path, tone) {
   const comparison = path.comparison;
   issueRiskCompare.hidden = !comparison;
   issueRiskCompare.setAttribute("aria-pressed", "false");
@@ -686,12 +677,12 @@ function showIssueRiskPath(path) {
     const comparing = issueRiskCompare.getAttribute("aria-pressed") !== "true";
     issueRiskCompare.setAttribute("aria-pressed", String(comparing));
     const view = comparing ? { parts: path.parts, ...comparison } : path;
-    renderIssueRiskPath(view, comparing);
+    renderIssueRiskPath(view, comparing ? sunscreenTone : tone, comparing);
   } : null;
-  renderIssueRiskPath(path);
+  renderIssueRiskPath(path, tone);
 }
 
-function renderIssueRisk({ paths, sources }) {
+function renderIssueRisk(tone, { paths, sources }) {
   issueRiskChoices.replaceChildren();
   issueRiskChoices.hidden = paths.length < 2;
   if (paths.length > 1) {
@@ -703,12 +694,12 @@ function renderIssueRisk({ paths, sources }) {
       button.setAttribute("aria-pressed", String(index === 0));
       button.addEventListener("click", () => {
         for (const choice of issueRiskChoices.children) choice.setAttribute("aria-pressed", String(choice === button));
-        showIssueRiskPath(path);
+        showIssueRiskPath(path, tone);
       });
       issueRiskChoices.append(button);
     }
   }
-  showIssueRiskPath(paths[0]);
+  showIssueRiskPath(paths[0], tone);
   issueRiskSources.replaceChildren(...sources.map(([name, url]) => {
     const item = document.createElement("li");
     const link = document.createElement("a");
@@ -730,15 +721,14 @@ function renderIssueFactor(id) {
   issueLabels.replaceChildren();
   issueSteps.replaceChildren();
 
-  drawIssueBody(issueContext);
-  drawIssueHighlights(issueContext, factor.markers, protectedSkin ? sunscreenTone : coolOrganTone);
+  drawIssueBody(issueContext, factor.markers, protectedSkin ? sunscreenTone : factor);
   issueContext.save();
   if (protectedSkin) issueContext.globalAlpha = 0.34;
-  for (const { points, dashed } of factor.routes) drawAnatomyArrow(issueContext, points, coolOrganTone.color, dashed, 4.2);
+  for (const { points, dashed } of factor.routes) drawAnatomyArrow(issueContext, points, factor.color, dashed, 4.2);
   issueContext.restore();
 
   for (const { organ, name = organsById.get(organ)?.name, point, label, detail } of factor.markers) {
-    const tone = protectedSkin && organ === "skin" ? sunscreenTone : coolOrganTone;
+    const tone = protectedSkin && organ === "skin" ? sunscreenTone : factor;
     drawIssueMarker(issueContext, point, label, tone.color);
     placeIssueLabel(issueLabels, name, label, tone);
     if (!detail) continue;
@@ -757,12 +747,13 @@ function selectIssueFactor(button) {
   activeIssueExample = button;
   button.setAttribute("aria-pressed", "true");
   const factor = issueCases[button.dataset.issueFactor];
+  setIssueTone(issueResult, factor);
   issueTitle.textContent = button.textContent;
   issueStageTitle.hidden = !factor.risk;
   issueAfter.hidden = !factor.risk;
   issueOutcomeSummary.textContent = factor.risk?.condition ?? "";
   renderIssueFactor(button.dataset.issueFactor);
-  if (factor.risk) renderIssueRisk(factor.risk);
+  if (factor.risk) renderIssueRisk(factor, factor.risk);
 }
 
 for (const button of issueExampleButtons) {
