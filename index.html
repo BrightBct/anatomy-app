@@ -8,10 +8,10 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=063d3efb92">
+  <link rel="stylesheet" href="./styles.css?v=973440efd0">
   <script src="./anatomy-art.js?v=414c779bd2" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=6bfb30edf6" defer></script>
+  <script src="./issues.js?v=b4a2840cd7" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -164,35 +164,45 @@
     </div>
 
     <section id="issues-overview" class="issues-overview" aria-labelledby="issue-factor-title" hidden>
-      <div class="impact-card issue-controls">
-        <label for="issue-example">เลือกตัวอย่าง</label>
-        <select id="issue-example" aria-controls="issue-result">
-          <optgroup label="อาหารและสารอาหาร">
-            <option value="food" selected>อาหารแปรรูปสูง</option>
-            <option value="low-nutrition">ได้รับสารอาหารไม่พอ</option>
-          </optgroup>
-          <optgroup label="น้ำและเครื่องดื่ม">
-            <option value="low-water">ดื่มน้ำน้อยเป็นประจำ</option>
-            <option value="ro-water">น้ำกรอง RO</option>
-            <option value="milk-tea">ชานมหวาน</option>
-          </optgroup>
-          <optgroup label="การนอนและกิจกรรม">
-            <option value="low-sleep">นอนน้อยสะสม</option>
-            <option value="low-movement">ขยับตัวน้อยเป็นประจำ</option>
-          </optgroup>
-          <optgroup label="สิ่งแวดล้อม">
-            <option value="dust">ฝุ่น PM2.5</option>
-            <option value="sun">แดดและครีมกันแดด</option>
-          </optgroup>
-          <optgroup label="ยา">
-            <option value="medicine">ยาแก้ปวดกลุ่ม NSAIDs</option>
-          </optgroup>
-          <option value="normal">การทำงานปกติ</option>
-        </select>
+      <div id="issue-example-picker" class="impact-card issue-controls" role="group" aria-labelledby="issue-picker-title">
+        <div class="issue-picker-heading">
+          <h2 id="issue-picker-title">เลือกตัวอย่าง</h2>
+          <button type="button" data-issue-factor="normal" aria-controls="issue-result" aria-pressed="false">การทำงานปกติ</button>
+        </div>
+        <div class="issue-example-groups">
+          <div class="issue-example-group" role="group" aria-labelledby="issue-group-food">
+            <h3 id="issue-group-food">อาหารและสารอาหาร</h3>
+            <button type="button" data-issue-factor="food" aria-controls="issue-result" aria-pressed="true">อาหารแปรรูปสูง</button>
+            <button type="button" data-issue-factor="low-nutrition" aria-controls="issue-result" aria-pressed="false">ได้รับสารอาหารไม่พอ</button>
+          </div>
+          <div class="issue-example-group" role="group" aria-labelledby="issue-group-drinks">
+            <h3 id="issue-group-drinks">น้ำและเครื่องดื่ม</h3>
+            <button type="button" data-issue-factor="low-water" aria-controls="issue-result" aria-pressed="false">ดื่มน้ำน้อยเป็นประจำ</button>
+            <button type="button" data-issue-factor="ro-water" aria-controls="issue-result" aria-pressed="false">น้ำกรอง RO</button>
+            <button type="button" data-issue-factor="milk-tea" aria-controls="issue-result" aria-pressed="false">ชานมหวาน</button>
+          </div>
+          <div class="issue-example-group" role="group" aria-labelledby="issue-group-habits">
+            <h3 id="issue-group-habits">การนอนและกิจกรรม</h3>
+            <button type="button" data-issue-factor="low-sleep" aria-controls="issue-result" aria-pressed="false">นอนน้อยสะสม</button>
+            <button type="button" data-issue-factor="low-movement" aria-controls="issue-result" aria-pressed="false">ขยับตัวน้อยเป็นประจำ</button>
+          </div>
+          <div class="issue-example-group" role="group" aria-labelledby="issue-group-environment">
+            <h3 id="issue-group-environment">สิ่งแวดล้อม</h3>
+            <button type="button" data-issue-factor="dust" aria-controls="issue-result" aria-pressed="false">ฝุ่น PM2.5</button>
+            <button type="button" data-issue-factor="sun" aria-controls="issue-result" aria-pressed="false">แดดและครีมกันแดด</button>
+          </div>
+          <div class="issue-example-group" role="group" aria-labelledby="issue-group-medicine">
+            <h3 id="issue-group-medicine">ยา</h3>
+            <button type="button" data-issue-factor="medicine" aria-controls="issue-result" aria-pressed="false">ยาแก้ปวดกลุ่ม NSAIDs</button>
+          </div>
+        </div>
       </div>
 
       <div id="issue-result" class="impact-card issue-story">
-        <h2 id="issue-factor-title" tabindex="-1"></h2>
+        <div class="issue-story-heading">
+          <h2 id="issue-factor-title" tabindex="-1"></h2>
+          <button id="issue-change-example" type="button" aria-controls="issue-example-picker">เปลี่ยนตัวอย่าง ↑</button>
+        </div>
         <div class="issue-stage-bar">
           <h3 id="issue-stage-title" aria-live="polite"></h3>
           <button id="issue-stage-next" class="issue-stage-next" type="button" aria-controls="issue-stage-content">ดูผลที่อาจตามมา →</button>

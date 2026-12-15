@@ -95,19 +95,23 @@ a { color: inherit; }
 .impact-card h3 { font-size: 1.12rem; }
 .impact-card p { margin: 0 0 9px; color: var(--muted); line-height: 1.65; }
 .impact-card p:last-child { margin-bottom: 0; }
-.issue-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.issue-controls label { font-weight: 750; }
-.issue-controls select {
-  width: min(100%, 340px);
-  min-height: 44px;
-  padding: 7px 11px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--white);
-  color: var(--ink);
-  font: inherit;
+.issue-picker-heading, .issue-story-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
 }
-.issue-risk-choices button, .issue-risk-compare, .issue-stage-next {
+.issue-picker-heading h2 { margin: 0; font-size: 1.15rem; }
+.issue-example-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 8px 16px;
+  margin-top: 10px;
+}
+.issue-example-group { display: flex; align-content: start; flex-wrap: wrap; gap: 5px; }
+.issue-example-group h3 { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .84rem; }
+.issue-controls button, .issue-risk-choices button, .issue-risk-compare, .issue-stage-next {
   min-height: 37px;
   padding: 5px 11px;
   border: 1px solid var(--issue-accent, var(--green));
@@ -118,10 +122,24 @@ a { color: inherit; }
   font-size: .83rem;
   font-weight: 700;
 }
-.issue-risk-choices button:hover, .issue-risk-compare:hover { box-shadow: inset 0 0 0 1px var(--issue-accent, var(--green)); }
-.issue-risk-choices button[aria-pressed="true"], .issue-risk-compare[aria-pressed="true"], .issue-stage-next {
+.issue-controls button:hover, .issue-risk-choices button:hover, .issue-risk-compare:hover { box-shadow: inset 0 0 0 1px var(--issue-accent, var(--green)); }
+.issue-controls button[aria-pressed="true"], .issue-risk-choices button[aria-pressed="true"], .issue-risk-compare[aria-pressed="true"], .issue-stage-next {
   background: var(--issue-accent, var(--green));
   color: var(--white);
+}
+#issue-change-example {
+  min-height: 37px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  text-decoration: underline;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 550px) {
+  .issue-controls button { min-height: 44px; }
 }
 .issue-stage-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .issue-stage-bar h3 { margin: 0; }

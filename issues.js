@@ -549,7 +549,8 @@ const issueContext = anatomyContext(issueCanvas);
 const issueResult = document.querySelector("#issue-result");
 const issueLabels = document.querySelector("#issue-labels");
 const issueTitle = document.querySelector("#issue-factor-title");
-const issueExample = document.querySelector("#issue-example");
+const issueExampleButtons = [...document.querySelectorAll("[data-issue-factor]")];
+const issueChangeExample = document.querySelector("#issue-change-example");
 const issueStageTitle = document.querySelector("#issue-stage-title");
 const issueStageButton = document.querySelector("#issue-stage-next");
 const issueSummary = document.querySelector("#issue-stage-summary");
@@ -565,6 +566,7 @@ const issueProtection = document.querySelector("#issue-protection");
 const issueSunscreen = document.querySelector("#issue-sunscreen");
 const sunscreenTone = { color: "#13775b", tint: "#d8f4e9" };
 const crystalTone = { color: "#865116", tint: "#f2bc4e" };
+let activeIssueExample = issueExampleButtons.find(button => button.getAttribute("aria-pressed") === "true");
 setIssueTone(issueRiskCompare, sunscreenTone);
 
 function setIssueTone(element, { color, tint }) {
@@ -741,7 +743,7 @@ function renderIssueFactor(id) {
 }
 
 function showIssueStage(showingEffects) {
-  const id = issueExample.value;
+  const id = activeIssueExample.dataset.issueFactor;
   const factor = issueCases[id];
   issueStageTitle.textContent = showingEffects ? "2. ผลที่อาจตามมา" : "1. สิ่งที่เกิดขึ้นก่อน";
   issueStageTitle.hidden = !factor.risk;
@@ -754,13 +756,27 @@ function showIssueStage(showingEffects) {
   else renderIssueFactor(id);
 }
 
-function selectIssueFactor() {
-  setIssueTone(issueResult, issueCases[issueExample.value]);
-  issueTitle.textContent = issueExample.selectedOptions[0].textContent;
+function selectIssueFactor(button) {
+  activeIssueExample.setAttribute("aria-pressed", "false");
+  activeIssueExample = button;
+  button.setAttribute("aria-pressed", "true");
+  setIssueTone(issueResult, issueCases[button.dataset.issueFactor]);
+  issueTitle.textContent = button.textContent;
   showIssueStage(false);
 }
 
-issueExample.addEventListener("change", selectIssueFactor);
+for (const button of issueExampleButtons) {
+  setIssueTone(button, issueCases[button.dataset.issueFactor]);
+  button.addEventListener("click", () => {
+    if (button !== activeIssueExample) selectIssueFactor(button);
+    issueTitle.focus({ preventScroll: true });
+    const headingTop = issueTitle.getBoundingClientRect().top;
+    if (headingTop < 0 || headingTop > window.innerHeight * 0.65) {
+      issueResult.scrollIntoView({ block: "start" });
+    }
+  });
+}
+issueChangeExample.addEventListener("click", () => activeIssueExample.focus());
 issueStageButton.addEventListener("click", () => showIssueStage(issueEffects.hidden));
 issueSunscreen.addEventListener("change", () => renderIssueFactor("sun"));
-selectIssueFactor();
+selectIssueFactor(activeIssueExample);
