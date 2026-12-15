@@ -551,20 +551,20 @@ const issueLabels = document.querySelector("#issue-labels");
 const issueTitle = document.querySelector("#issue-factor-title");
 const issueSummary = document.querySelector("#issue-factor-summary");
 const issueSteps = document.querySelector("#issue-factor-steps");
+const issueFactorDetails = document.querySelector("#issue-factor-details");
+const issueFactorDetailsLabel = document.querySelector("#issue-factor-details-label");
+const issueEffects = document.querySelector("#issue-effects");
 const issueRiskCondition = document.querySelector("#issue-risk-condition");
 const issueRiskChoices = document.querySelector("#issue-risk-choices");
 const issueRiskCompare = document.querySelector("#issue-risk-compare");
 const issueRiskCanvas = document.querySelector("#issue-risk-anatomy");
 const issueRiskContext = anatomyContext(issueRiskCanvas);
 const issueRiskLabels = document.querySelector("#issue-risk-labels");
-const issueRiskCaption = document.querySelector("#issue-risk-caption");
 const issueRiskPath = document.querySelector("#issue-risk-path");
 const issueRiskSources = document.querySelector("#issue-risk-sources");
-const issueRiskPrompt = issueRiskCondition.textContent;
 const issueProtection = document.querySelector("#issue-protection");
 const issueSunscreen = document.querySelector("#issue-sunscreen");
 const issueButtons = [...document.querySelectorAll("[data-issue-factor]")];
-const issueViewNavigation = document.querySelector("#risk-navigation");
 const issueCategories = [...document.querySelectorAll("[data-issue-category]")].map(button => {
   const panel = document.getElementById(button.getAttribute("aria-controls"));
   const factors = [...panel.querySelectorAll("[data-issue-factor]")].map(option => option.dataset.issueFactor);
@@ -616,7 +616,7 @@ function placeIssueLabel(layer, text, [x, y], tone, className = "") {
 
 function createIssueRiskPath({ title, steps }, connected) {
   const path = document.createElement("div");
-  const heading = document.createElement("h3");
+  const heading = document.createElement("h4");
   heading.textContent = title;
   const flow = document.createElement("ol");
   flow.className = "issue-risk-flow";
@@ -636,14 +636,12 @@ function createIssueRiskPath({ title, steps }, connected) {
 }
 
 function renderIssueRiskPath(path, tone, comparing = false) {
-  const markers = path?.parts.map(part => riskMarkers[part]) ?? [];
-  const title = path?.title ?? issueCases.normal.title;
+  const markers = path.parts.map(part => riskMarkers[part]);
   issueRiskLabels.replaceChildren();
-  issueRiskCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + [title, ...markers.map(({ name }) => name)].join(" · "));
-  issueRiskCaption.hidden = !path;
+  issueRiskCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + [path.title, ...markers.map(({ name }) => name)].join(" · "));
   drawIssueBody(issueRiskContext, markers, tone);
 
-  for (const { points, text, label } of path?.arrows ?? []) {
+  for (const { points, text, label } of path.arrows ?? []) {
     drawAnatomyArrow(issueRiskContext, points, tone.color, false, 3.8);
     if (text) placeIssueLabel(issueRiskLabels, text, label, tone, "issue-arrow-label");
   }
@@ -651,7 +649,7 @@ function renderIssueRiskPath(path, tone, comparing = false) {
     drawIssueMarker(issueRiskContext, point, label, tone.color);
     placeIssueLabel(issueRiskLabels, name, label, tone);
   }
-  if (path?.crystals) {
+  if (path.crystals) {
     const label = [324, 327];
     drawIssueMarker(issueRiskContext, path.crystals[0], label, crystalTone.color);
     placeIssueLabel(issueRiskLabels, "ผลึกในไต", label, crystalTone);
@@ -672,19 +670,11 @@ function renderIssueRiskPath(path, tone, comparing = false) {
     issueRiskContext.restore();
   }
 
-  if (path) {
-    issueRiskPath.replaceChildren(createIssueRiskPath(path, !comparing || Boolean(path.arrows?.length)));
-  } else {
-    const heading = document.createElement("h3");
-    heading.textContent = title;
-    const detail = document.createElement("p");
-    detail.textContent = issueCases.normal.summary;
-    issueRiskPath.replaceChildren(heading, detail);
-  }
+  issueRiskPath.replaceChildren(createIssueRiskPath(path, !comparing || Boolean(path.arrows?.length)));
 }
 
 function showIssueRiskPath(path, tone) {
-  const comparison = path?.comparison;
+  const comparison = path.comparison;
   issueRiskCompare.hidden = !comparison;
   issueRiskCompare.setAttribute("aria-pressed", "false");
   issueRiskCompare.onclick = comparison ? () => {
@@ -696,7 +686,7 @@ function showIssueRiskPath(path, tone) {
   renderIssueRiskPath(path, tone);
 }
 
-function renderIssueRisk(tone, { condition = issueRiskPrompt, paths = [], sources = [] } = {}) {
+function renderIssueRisk(tone, { condition, paths, sources }) {
   issueRiskCondition.textContent = condition;
   issueRiskChoices.replaceChildren();
   issueRiskChoices.hidden = paths.length < 2;
@@ -775,9 +765,11 @@ function selectIssueFactor(id) {
   const category = issueCategories.find(option => option.factors.includes(id));
   showIssueCategory(category);
   if (category) category.selectedFactor = id;
-  issueViewNavigation.hidden = !category;
+  issueFactorDetails.open = !factor.risk || (id === "sun" && issueSunscreen.checked);
+  issueFactorDetailsLabel.textContent = id === "sun" ? "ดูรังสี UV และลองใช้ครีมกันแดด" : "ดูแผนภาพและรายละเอียด";
+  issueEffects.hidden = !factor.risk;
   renderIssueFactor(id);
-  renderIssueRisk(factor, factor.risk);
+  if (factor.risk) renderIssueRisk(factor, factor.risk);
 }
 
 issueSunscreen.addEventListener("change", () => renderIssueFactor("sun"));

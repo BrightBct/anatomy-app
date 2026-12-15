@@ -8,14 +8,14 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=a1cbc23cde">
+  <link rel="stylesheet" href="./styles.css?v=155b6a4faa">
   <script src="./anatomy-art.js?v=414c779bd2" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=3e8e92a173" defer></script>
+  <script src="./issues.js?v=87e40fb950" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
-  <script src="./walkthrough.js?v=8b97587547" defer></script>
+  <script src="./walkthrough.js?v=17454fa061" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -193,35 +193,34 @@
         <div id="issue-category-medicine" class="issue-category" role="group" aria-labelledby="issue-category-medicine-label" hidden>
           <button type="button" data-issue-factor="medicine" aria-controls="issue-result" aria-pressed="false">ยาแก้ปวดกลุ่ม NSAIDs</button>
         </div>
-        <nav id="risk-navigation" class="lesson-navigation secondary-navigation issue-view-navigation" aria-label="เลือกมุมมองของตัวอย่าง" hidden>
-          <a href="#issues" data-lesson="issues" aria-controls="issue-result">ปัจจัยเสี่ยง</a>
-          <a href="#problems" data-lesson="problems" aria-controls="issue-result">ปัญหาที่อาจเกิดขึ้น</a>
-        </nav>
       </div>
 
-      <div id="issue-result">
-        <div class="issue-result" data-issue-view="issues">
-          <figure class="issue-figure">
-            <div class="issue-diagram">
-              <canvas id="issue-anatomy" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะ"></canvas>
-              <div id="issue-labels" class="issue-labels" aria-hidden="true"></div>
-            </div>
-            <figcaption>ขอบสีเน้นอวัยวะที่เกี่ยวข้อง ลูกศรแสดงทิศทางโดยย่อ</figcaption>
-          </figure>
-          <div class="impact-card issue-notes">
-            <div aria-live="polite">
-              <h2 id="issue-factor-title" tabindex="-1"></h2>
-              <p id="issue-factor-summary"></p>
-              <dl id="issue-factor-steps" class="factor-examples"></dl>
-            </div>
-            <label id="issue-protection" class="issue-protection" hidden>
-              <input id="issue-sunscreen" type="checkbox"> ลองใช้ครีมกันแดด
-            </label>
-          </div>
+      <div id="issue-result" class="impact-card issue-story">
+        <div class="issue-notes" aria-live="polite">
+          <h2 id="issue-factor-title" tabindex="-1"></h2>
+          <p id="issue-factor-summary"></p>
         </div>
-        <div class="impact-card issue-risk" data-issue-view="problems" hidden>
-          <h2 id="issue-risk-title" tabindex="-1">ปัญหาที่อาจเกิดขึ้น</h2>
-          <p id="issue-risk-condition" aria-live="polite">เลือกปัจจัยด้านบนเพื่อดูผลที่อาจเกิดขึ้นกับอวัยวะต่าง ๆ เมื่อได้รับบ่อยหรือต่อเนื่อง</p>
+        <details id="issue-factor-details" class="issue-factor-details impact-note">
+          <summary id="issue-factor-details-label">ดูแผนภาพและรายละเอียด</summary>
+          <div class="issue-result">
+            <figure class="issue-figure">
+              <div class="issue-diagram">
+                <canvas id="issue-anatomy" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะ"></canvas>
+                <div id="issue-labels" class="issue-labels" aria-hidden="true"></div>
+              </div>
+              <figcaption>ขอบสีเน้นอวัยวะที่เกี่ยวข้อง ลูกศรแสดงทิศทางโดยย่อ</figcaption>
+            </figure>
+            <div class="issue-notes">
+              <dl id="issue-factor-steps" class="factor-examples"></dl>
+              <label id="issue-protection" class="issue-protection" hidden>
+                <input id="issue-sunscreen" type="checkbox"> ลองใช้ครีมกันแดด
+              </label>
+            </div>
+          </div>
+        </details>
+        <section id="issue-effects" class="issue-risk" aria-labelledby="issue-risk-title" hidden>
+          <h3 id="issue-risk-title">ผลที่อาจเกิดขึ้น</h3>
+          <p id="issue-risk-condition" aria-live="polite"></p>
           <div id="issue-risk-choices" class="issue-risk-choices" role="group" aria-label="เลือกผลกระทบที่จะแสดง" hidden></div>
           <button id="issue-risk-compare" type="button" class="issue-risk-compare" aria-controls="issue-risk-result" aria-pressed="false" hidden>เทียบกับการทำงานปกติ</button>
           <div id="issue-risk-result" class="issue-result issue-risk-result">
@@ -230,12 +229,12 @@
                 <canvas id="issue-risk-anatomy" width="400" height="500" role="img" aria-label="แผนภาพผลกระทบต่ออวัยวะ"></canvas>
                 <div id="issue-risk-labels" class="issue-labels" aria-hidden="true"></div>
               </div>
-              <figcaption id="issue-risk-caption" hidden>สีเน้นอวัยวะหรือเนื้อเยื่อที่เกี่ยวข้อง ลูกศรแสดงความเชื่อมโยงในภาพ</figcaption>
+              <figcaption>สีเน้นอวัยวะหรือเนื้อเยื่อที่เกี่ยวข้อง ลูกศรแสดงความเชื่อมโยงในภาพ</figcaption>
             </figure>
             <div id="issue-risk-path" class="issue-risk-path" aria-live="polite"></div>
           </div>
           <ul id="issue-risk-sources" class="issue-risk-sources" aria-label="แหล่งอ้างอิงของปัจจัยนี้" hidden></ul>
-        </div>
+        </section>
       </div>
       <p class="impact-muted impact-sources"><a href="./summary.html#sources">แหล่งอ้างอิง ↗</a></p>
     </section>

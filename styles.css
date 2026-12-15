@@ -101,19 +101,6 @@ a { color: inherit; }
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
-.issue-view-navigation {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(100%, 440px);
-  gap: 4px;
-  margin: 12px 0 0;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: #edf3ef;
-}
-.issue-view-navigation a { min-height: 44px; padding-inline: 6px; }
-.issue-view-navigation a[aria-current="true"] { background: var(--green); color: var(--white); }
 .issue-controls button, .issue-risk-choices button, .issue-risk-compare {
   min-height: 37px;
   padding: 5px 11px;
@@ -165,9 +152,10 @@ a { color: inherit; }
   white-space: nowrap;
 }
 .issue-figure figcaption { padding: 0 10px 4px; color: var(--muted); text-align: center; font-size: .76rem; }
-.issue-notes { border-top: 4px solid var(--issue-accent, var(--green)); }
-.issue-notes #issue-factor-title, .issue-notes .factor-examples dt { color: var(--issue-accent, var(--green)); }
-.issue-notes #issue-factor-title { font-size: 1.2rem; }
+.issue-story { border-top: 4px solid var(--issue-accent, var(--green)); }
+.issue-notes #issue-factor-title, .issue-notes .factor-examples dt, .issue-factor-details summary { color: var(--issue-accent, var(--green)); }
+.issue-factor-details { margin-top: 12px; }
+.issue-factor-details[open] .issue-result { margin-top: 10px; align-items: start; }
 .issue-protection { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--green); font-weight: 700; cursor: pointer; }
 .issue-protection input { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--green); }
 .factor-examples { margin: 12px 0 0; }
@@ -177,9 +165,9 @@ a { color: inherit; }
 .factor-examples dd { margin: 3px 0 0; color: var(--muted); line-height: 1.65; }
 .issue-risk {
   --risk-ink: #773615;
-  border-color: #dfbdab;
-  border-top: 4px solid #a54818;
-  background: #fff5eb;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
   color: var(--risk-ink);
 }
 .issue-risk p { color: inherit; }
@@ -191,7 +179,7 @@ a { color: inherit; }
   background: var(--white);
   color: var(--issue-accent, var(--green));
 }
-.issue-risk-path h3 { margin: 0 0 8px; }
+.issue-risk-path h4 { margin: 0 0 8px; font-size: 1rem; }
 .issue-risk-flow {
   display: grid;
   gap: 8px;
@@ -205,7 +193,7 @@ a { color: inherit; }
   padding: 10px 12px;
   border: 1px solid #dfbdab;
   border-radius: 9px;
-  background: var(--white);
+  background: #fff5eb;
 }
 .issue-risk-flow p { margin: 3px 0 0; color: var(--ink); font-size: .9rem; }
 .issue-risk-flow.has-connections li:not(:last-child)::after {

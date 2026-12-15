@@ -67,7 +67,7 @@ const player = document.querySelector(".lesson-player");
 const playerTitle = document.querySelector("#lesson-title");
 const explorer = document.querySelector(".explorer");
 const issuesOverview = document.querySelector("#issues-overview");
-const issueViews = [...issuesOverview.querySelectorAll("[data-issue-view]")];
+const issueHeading = document.querySelector("#issue-factor-title");
 const lessonLinks = [...document.querySelectorAll("[data-lesson]")];
 const impactNavigation = document.querySelector("#impact-navigation");
 const weightNavigation = document.querySelector("#weight-navigation");
@@ -229,7 +229,6 @@ function chooseLesson(id, selectFilter = true) {
 function showLessonRoute() {
   const id = location.hash.slice(1);
   const issueTopic = id === "issues" || id === "problems";
-  const issueHeading = document.querySelector(id === "problems" ? "#issue-risk-title" : "#issue-factor-title");
   const overview = id === "food-effects" || id === "food-energy" ? "food-energy"
     : id === "food-nutrition" ? "food-nutrition" : "";
   const scenario = Object.hasOwn(weightLessons, id);
@@ -238,13 +237,11 @@ function showLessonRoute() {
   const explorerWasHidden = explorer.hidden;
   const previousFocus = document.activeElement;
   showFoodOverview(overview);
-  for (const view of issueViews) view.hidden = view.dataset.issueView !== id;
-  issuesOverview.setAttribute("aria-labelledby", issueHeading.id);
   issuesOverview.hidden = !issueTopic;
   explorer.hidden = Boolean(overview) || issueTopic;
   impactNavigation.hidden = !impact;
   weightNavigation.hidden = !scenario;
-  const selectedLinks = issueTopic ? ["risks", id] : impact ? ["food-effects", impact, id] : [lesson];
+  const selectedLinks = issueTopic ? ["risks"] : impact ? ["food-effects", impact, id] : [lesson];
   for (const link of lessonLinks) {
     if (selectedLinks.includes(link.dataset.lesson)) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
