@@ -550,7 +550,6 @@ const issueLabels = document.querySelector("#issue-labels");
 const issueTitle = document.querySelector("#issue-factor-title");
 const issueExampleButtons = [...document.querySelectorAll("[data-issue-factor]")];
 const issueChangeExample = document.querySelector("#issue-change-example");
-const issueOpenRecipes = document.querySelector("#issue-open-recipe-comparison");
 const issueAfter = document.querySelector("#issue-after");
 const issueStageTitle = document.querySelector("#issue-stage-title");
 const issueOutcomeSummary = document.querySelector("#issue-outcome-summary");
@@ -796,7 +795,6 @@ function selectIssueFactor(button) {
   issueOutcomeSummary.textContent = factor.risk?.condition ?? "";
   renderIssueFactor(id);
   if (factor.risk) renderIssueRisk(factor, factor.risk);
-  issueOpenRecipes.hidden = id !== "milk-tea";
 }
 
 for (const button of issueExampleButtons) {

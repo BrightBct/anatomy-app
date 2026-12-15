@@ -8,15 +8,14 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=a744ce98a2">
+  <link rel="stylesheet" href="./styles.css?v=1d28ff2f88">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=bd6f652c8b" defer></script>
-  <script src="./simulation.js?v=919298c7d3" defer></script>
+  <script src="./issues.js?v=c1be1bb6ca" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
-  <script src="./walkthrough.js?v=94094d3ffc" defer></script>
+  <script src="./walkthrough.js?v=c904f6781b" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -42,7 +41,7 @@
       <a href="#journey" data-lesson="journey" aria-current="true">ร่างกายจัดการอาหารยังไง</a>
       <a href="#food-effects" data-lesson="food-effects">อาหารส่งผลต่อร่างกายยังไง</a>
       <a href="#issues" data-lesson="risks">ปัจจัยเสี่ยงและผลกระทบ</a>
-      <a href="#try-it" data-lesson="try-it">ลองปรับแล้วดูผล</a>
+      <a href="#healthy-habits" data-lesson="healthy-habits">วิธีทำให้ร่างกายแข็งแรง</a>
     </nav>
     <nav id="impact-navigation" class="lesson-navigation secondary-navigation" aria-label="ผลของอาหารต่อร่างกาย" hidden>
       <a href="#food-energy" data-lesson="food-energy">พลังงาน</a>
@@ -206,7 +205,6 @@
             <h2 id="issue-factor-title" tabindex="-1"></h2>
             <button id="issue-change-example" type="button" aria-controls="issue-example-picker">เปลี่ยนตัวอย่าง ↑</button>
           </div>
-          <a id="issue-open-recipe-comparison" class="issue-text-link" href="#try-drinks" hidden>ลองปรับแล้วดูผล →</a>
           <h3 id="issue-stage-title">1. สิ่งที่เกิดขึ้นก่อน</h3>
           <p id="issue-stage-summary" aria-live="polite"></p>
           <div id="issue-stage-content" class="issue-result">
@@ -258,102 +256,35 @@
       <p class="impact-muted impact-sources"><a href="./summary.html#sources">แหล่งอ้างอิง ↗</a></p>
     </section>
 
-    <section id="recipe-comparison" class="recipe-comparison" aria-labelledby="recipe-comparison-title" hidden>
-      <h2 id="recipe-comparison-title" tabindex="-1">ลองปรับแล้วดูผล</h2>
-      <nav class="lesson-navigation secondary-navigation" aria-label="เลือกสิ่งที่จะเปรียบเทียบ">
-        <a href="#try-it" data-lesson="try-food">อาหาร</a>
-        <a href="#try-drinks" data-lesson="try-drinks">น้ำและเครื่องดื่ม</a>
-      </nav>
-      <div id="meal-simulation" class="impact-card simulation-panel" hidden>
-        <h3>เปรียบเทียบข้าวมันไก่</h3>
-        <p>เริ่มจากข้าวมันไก่ทอด แล้วลองเปลี่ยนไก่ ข้าว หรือทั้งสองอย่าง</p>
-        <div class="meal-lab">
-          <div class="meal-options">
-            <fieldset class="simulation-options">
-              <legend>ไก่ในจานที่ปรับ</legend>
-              <label><input type="radio" name="meal-chicken" value="fried"><span>ไก่ทอด</span></label>
-              <label><input type="radio" name="meal-chicken" value="boiled" checked><span>ไก่ต้ม</span></label>
-            </fieldset>
-            <fieldset class="simulation-options">
-              <legend>ข้าวในจานที่ปรับ</legend>
-              <label><input type="radio" name="meal-rice" value="oily" checked><span>ข้าวมัน</span></label>
-              <label><input type="radio" name="meal-rice" value="plain"><span>ข้าวสวย</span></label>
-            </fieldset>
-            <fieldset class="simulation-amounts">
-              <legend>น้ำหนักหลังปรุงในทั้งสองจาน</legend>
-              <label>ข้าว (กรัม)<input id="meal-rice-grams" type="number" min="0" step="any" inputmode="decimal" value="150" required></label>
-              <label>ไก่ (กรัม)<input id="meal-chicken-grams" type="number" min="0" step="any" inputmode="decimal" value="100" required></label>
-            </fieldset>
-          </div>
-          <div class="meal-results">
-            <div class="meal-energy-cards">
-              <div class="meal-energy-card">
-                <span>จานเดิม</span>
-                <h4>ข้าวมันไก่ทอด</h4>
-                <p><strong id="meal-original-energy">—</strong> kcal</p>
-              </div>
-              <div class="meal-energy-card">
-                <span>จานที่ปรับ</span>
-                <h4 id="meal-adjusted-name"></h4>
-                <p><strong id="meal-adjusted-energy">—</strong> kcal</p>
-              </div>
-            </div>
-            <p id="meal-difference" class="recipe-difference" role="status"></p>
-            <table class="meal-nutrients">
-              <thead><tr><th scope="col">สารอาหาร</th><th scope="col">จานเดิม</th><th scope="col">จานที่ปรับ</th><th scope="col">ต่างกัน</th></tr></thead>
-              <tbody>
-                <tr data-meal-nutrient="carbs"><th scope="row">คาร์โบไฮเดรต</th><td>—</td><td>—</td><td>—</td></tr>
-                <tr data-meal-nutrient="protein"><th scope="row">โปรตีน</th><td>—</td><td>—</td><td>—</td></tr>
-                <tr data-meal-nutrient="fat"><th scope="row">ไขมัน</th><td>—</td><td>—</td><td>—</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <p class="impact-muted recipe-sources">ค่าประมาณจากข้าวและสะโพกไก่ติดหนังส่วนที่กินได้ ข้าวมันตัวอย่าง 150 กรัมใช้ข้าวสวย 144 กรัมและน้ำมันไก่ 6 กรัม ปริมาณน้ำมัน แป้งทอด น้ำจิ้ม และน้ำซุปต่างกันตามสูตร <a href="https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg20.pdf#page=325">ข้าวสวยจาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg04.pdf#page=20">น้ำมันไก่จาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg05.pdf#page=352">ไก่ทอดชุบแป้งจาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg05.pdf#page=364">ไก่ต้มจาก USDA</a></p>
-      </div>
-      <div id="drink-simulation" class="impact-card simulation-panel" hidden>
-        <h3>เปรียบเทียบเครื่องดื่ม</h3>
-        <p>ลองเปลี่ยนจากชานมสูตรเดิมเป็นชานมหวานน้อยหรือน้ำเปล่า โดยเทียบในปริมาณเท่ากัน</p>
-        <div class="drink-controls">
-          <fieldset class="simulation-options">
-            <legend>เปลี่ยนเป็น</legend>
-            <label><input type="radio" name="drink-replacement" value="lessSweet" checked><span>ชานมหวานน้อย</span></label>
-            <label><input type="radio" name="drink-replacement" value="water"><span>น้ำเปล่า</span></label>
-          </fieldset>
-          <label class="drink-servings">จำนวนแก้ว<input id="drink-servings" type="number" min="1" step="1" inputmode="numeric" value="1" required></label>
-        </div>
-        <p id="recipe-difference" class="recipe-difference" role="status"></p>
-        <div id="recipe-diagrams" class="recipe-diagrams"></div>
-        <p class="recipe-path-note">น้ำตาลรวมในชานมมีทั้งน้ำตาลจากนมและน้ำตาลที่เติม กดป้ายบนภาพเพื่อดูเส้นทางการดูดซึม</p>
-        <dl id="recipe-digestion" class="factor-examples"></dl>
-        <p class="impact-muted recipe-sources">สูตรตัวอย่างต่อแก้วใช้ชาดำไม่หวาน 200 กรัมกับนมสดรสจืด 100 กรัม สูตรเดิมเติมน้ำตาล 24 กรัม สูตรหวานน้อยเติมน้ำตาล 12 กรัมกับน้ำเปล่า 12 กรัม ให้ทั้งสองแก้วหนัก 324 กรัมเท่ากัน <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg14.pdf#page=660">ชาดำจาก USDA</a> · <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=632">นมสดจาก USDA</a> · <a href="https://www.accessdata.fda.gov/scripts/InteractiveNutritionFactsLabel/assets/InteractiveNFL_Total%26AddedSugars_October2021.pdf">พลังงานจากน้ำตาล (FDA)</a> · <a href="https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/">น้ำเปล่า (CDC)</a></p>
+    <section id="healthy-overview" class="healthy-overview" aria-labelledby="healthy-title" hidden>
+      <h2 id="healthy-title" tabindex="-1">วิธีทำให้ร่างกายแข็งแรง</h2>
+      <div class="healthy-grid">
+        <section class="impact-card habit-card">
+          <h3>กินอาหารให้หลากหลาย</h3>
+          <p>กินผัก ผลไม้ ธัญพืชไม่ขัดสี และสลับแหล่งโปรตีน เช่น ปลา ไข่ เต้าหู้ และถั่ว เลือกอาหารที่หวานน้อย เค็มน้อย และมีไขมันอิ่มตัวน้อยลง</p>
+          <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> เพิ่มผักในมื้อที่กินเป็นประจำ แล้วลองสลับข้าวขาวเป็นข้าวกล้องบางมื้อ</p>
+          <p class="impact-muted habit-source"><a href="https://www.who.int/initiatives/behealthy/healthy-diet">แนวทางอาหารเพื่อสุขภาพจาก WHO ↗</a></p>
+        </section>
+        <section class="impact-card habit-card">
+          <h3>ขยับตัวและฝึกกล้ามเนื้อ</h3>
+          <p>สำหรับผู้ใหญ่ ตั้งเป้าขยับตัวระดับปานกลาง เช่น เดินเร็ว สะสมอย่างน้อย <strong>150 นาทีต่อสัปดาห์</strong> และฝึกกล้ามเนื้อมัดหลักอย่างน้อย <strong>2 วันต่อสัปดาห์</strong></p>
+          <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> ลองเดินเร็ว 10 นาทีแล้วค่อยเพิ่มเวลา ถ้านั่งนานให้ลุกเดินเป็นระยะ</p>
+          <p class="impact-muted habit-source"><a href="https://www.who.int/initiatives/behealthy/physical-activity/">แนวทางการขยับตัวจาก WHO ↗</a></p>
+        </section>
+        <section class="impact-card habit-card">
+          <h3>นอนให้พอและเป็นเวลา</h3>
+          <p>ผู้ใหญ่อายุ 18–60 ปีควรนอนอย่างน้อย <strong>7 ชั่วโมงต่อคืน</strong> พยายามเข้านอนและตื่นเวลาใกล้เคียงกันทุกวัน</p>
+          <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> ตั้งเวลาเตือนให้วางมือถืออย่างน้อย 30 นาทีก่อนเข้านอน</p>
+          <p class="impact-muted habit-source"><a href="https://www.cdc.gov/sleep/about/">แนวทางการนอนตามวัยจาก CDC ↗</a></p>
+        </section>
+        <section class="impact-card habit-card">
+          <h3>ดื่มน้ำเปล่าให้เพียงพอ</h3>
+          <p>เลือกน้ำเปล่าเป็นเครื่องดื่มหลักและดื่มระหว่างวัน ร่างกายมักต้องการน้ำเพิ่มเมื่ออากาศร้อนหรือออกกำลังกาย</p>
+          <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> พกขวดน้ำไว้ใกล้ตัว และลองสลับเครื่องดื่มหวานหนึ่งแก้วเป็นน้ำเปล่า</p>
+          <p class="impact-muted habit-source"><a href="https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/">แนวทางการดื่มน้ำจาก CDC ↗</a></p>
+        </section>
       </div>
     </section>
-    <template id="recipe-card-template">
-      <article class="recipe-card">
-        <h4></h4>
-        <dl class="recipe-nutrition">
-          <div class="recipe-sugar">
-            <dt>น้ำตาลรวม</dt>
-            <dd><strong></strong> กรัม<span class="recipe-meter" aria-hidden="true"></span></dd>
-          </div>
-          <div class="recipe-energy">
-            <dt>พลังงานรวม</dt>
-            <dd><strong></strong> kcal</dd>
-          </div>
-        </dl>
-        <figure class="issue-figure">
-          <div class="issue-diagram">
-            <canvas class="anatomy-base" width="400" height="500" aria-hidden="true"></canvas>
-            <canvas class="anatomy-overlay" width="400" height="500" role="img"></canvas>
-            <div class="issue-labels">
-              <div class="route-destinations" role="group" aria-label="อวัยวะที่เกี่ยวข้อง"></div>
-              <div class="route-cargo" role="group" aria-label="เส้นทางของชานมและกลูโคส"></div>
-            </div>
-          </div>
-        </figure>
-      </article>
-    </template>
 
     <div class="explorer">
       <section class="lesson-player" data-topic="journey" aria-labelledby="lesson-title">
