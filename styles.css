@@ -111,7 +111,7 @@ a { color: inherit; }
 }
 .issue-example-group { display: flex; align-content: start; flex-wrap: wrap; gap: 5px; }
 .issue-example-group h3 { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .84rem; }
-.issue-controls button, .issue-risk-choices button, .issue-risk-compare, .issue-stage-next {
+.issue-controls button, .issue-risk-choices button, .issue-risk-compare {
   min-height: 37px;
   padding: 5px 11px;
   border: 1px solid var(--issue-accent, var(--green));
@@ -123,7 +123,7 @@ a { color: inherit; }
   font-weight: 700;
 }
 .issue-controls button:hover, .issue-risk-choices button:hover, .issue-risk-compare:hover { box-shadow: inset 0 0 0 1px var(--issue-accent, var(--green)); }
-.issue-controls button[aria-pressed="true"], .issue-risk-choices button[aria-pressed="true"], .issue-risk-compare[aria-pressed="true"], .issue-stage-next {
+.issue-controls button[aria-pressed="true"], .issue-risk-choices button[aria-pressed="true"], .issue-risk-compare[aria-pressed="true"] {
   background: var(--issue-accent, var(--green));
   color: var(--white);
 }
@@ -141,10 +141,6 @@ a { color: inherit; }
 @media (max-width: 550px) {
   .issue-controls button { min-height: 44px; }
 }
-.issue-stage-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.issue-stage-bar h3 { margin: 0; }
-.issue-stage-next { min-height: 44px; }
-.issue-stage-next:hover { filter: brightness(.9); }
 #issue-outcome-summary { margin: 8px 0 0; }
 .issue-result { display: grid; align-items: start; gap: 14px; margin-top: 14px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .issue-figure {

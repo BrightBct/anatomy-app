@@ -551,18 +551,14 @@ const issueLabels = document.querySelector("#issue-labels");
 const issueTitle = document.querySelector("#issue-factor-title");
 const issueExampleButtons = [...document.querySelectorAll("[data-issue-factor]")];
 const issueChangeExample = document.querySelector("#issue-change-example");
-const issueBefore = document.querySelector("#issue-before");
 const issueAfter = document.querySelector("#issue-after");
 const issueStageTitle = document.querySelector("#issue-stage-title");
-const issueOutcomeTitle = document.querySelector("#issue-outcome-title");
 const issueOutcomeSummary = document.querySelector("#issue-outcome-summary");
-const issueStageButton = document.querySelector("#issue-stage-next");
 const issueSummary = document.querySelector("#issue-stage-summary");
-const issueFigure = document.querySelector("#issue-figure");
-const issueFirstContent = document.querySelector("#issue-stage-content");
-const issueEffectContent = document.querySelector("#issue-effect-content");
 const issueSteps = document.querySelector("#issue-factor-steps");
-const issueEffects = document.querySelector("#issue-effects");
+const issueRiskCanvas = document.querySelector("#issue-risk-anatomy");
+const issueRiskContext = anatomyContext(issueRiskCanvas);
+const issueRiskLabels = document.querySelector("#issue-risk-labels");
 const issueRiskChoices = document.querySelector("#issue-risk-choices");
 const issueRiskCompare = document.querySelector("#issue-risk-compare");
 const issueRiskPath = document.querySelector("#issue-risk-path");
@@ -637,37 +633,37 @@ function createIssueRiskPath({ title, steps }, connected) {
 
 function renderIssueRiskPath(path, tone, comparing = false) {
   const markers = path.parts.map(part => riskMarkers[part]);
-  issueLabels.replaceChildren();
-  issueCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + [path.title, ...markers.map(({ name }) => name)].join(" · "));
-  drawIssueBody(issueContext, markers, tone);
+  issueRiskLabels.replaceChildren();
+  issueRiskCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + [path.title, ...markers.map(({ name }) => name)].join(" · "));
+  drawIssueBody(issueRiskContext, markers, tone);
 
   for (const { points, text, label } of path.arrows ?? []) {
-    drawAnatomyArrow(issueContext, points, tone.color, false, 3.8);
-    if (text) placeIssueLabel(issueLabels, text, label, tone, "issue-arrow-label");
+    drawAnatomyArrow(issueRiskContext, points, tone.color, false, 3.8);
+    if (text) placeIssueLabel(issueRiskLabels, text, label, tone, "issue-arrow-label");
   }
   for (const { point, label, name } of markers) {
-    drawIssueMarker(issueContext, point, label, tone.color);
-    placeIssueLabel(issueLabels, name, label, tone);
+    drawIssueMarker(issueRiskContext, point, label, tone.color);
+    placeIssueLabel(issueRiskLabels, name, label, tone);
   }
   if (path.crystals) {
     const label = [324, 327];
-    drawIssueMarker(issueContext, path.crystals[0], label, crystalTone.color);
-    placeIssueLabel(issueLabels, "ผลึกในไต", label, crystalTone);
-    issueContext.save();
-    issueContext.fillStyle = crystalTone.tint;
-    issueContext.strokeStyle = crystalTone.color;
-    issueContext.lineWidth = 1.5;
+    drawIssueMarker(issueRiskContext, path.crystals[0], label, crystalTone.color);
+    placeIssueLabel(issueRiskLabels, "ผลึกในไต", label, crystalTone);
+    issueRiskContext.save();
+    issueRiskContext.fillStyle = crystalTone.tint;
+    issueRiskContext.strokeStyle = crystalTone.color;
+    issueRiskContext.lineWidth = 1.5;
     for (const [x, y] of path.crystals) {
-      issueContext.beginPath();
-      issueContext.moveTo(x, y - 4.5);
-      issueContext.lineTo(x + 4, y);
-      issueContext.lineTo(x, y + 4.5);
-      issueContext.lineTo(x - 4, y);
-      issueContext.closePath();
-      issueContext.fill();
-      issueContext.stroke();
+      issueRiskContext.beginPath();
+      issueRiskContext.moveTo(x, y - 4.5);
+      issueRiskContext.lineTo(x + 4, y);
+      issueRiskContext.lineTo(x, y + 4.5);
+      issueRiskContext.lineTo(x - 4, y);
+      issueRiskContext.closePath();
+      issueRiskContext.fill();
+      issueRiskContext.stroke();
     }
-    issueContext.restore();
+    issueRiskContext.restore();
   }
 
   issueRiskPath.replaceChildren(createIssueRiskPath(path, !comparing || Boolean(path.arrows?.length)));
@@ -746,20 +742,6 @@ function renderIssueFactor(id) {
   }
 }
 
-function showIssueStage(showingEffects) {
-  const id = activeIssueExample.dataset.issueFactor;
-  const target = showingEffects ? issueEffectContent : issueFirstContent;
-  if (issueFigure.parentElement !== target) target.prepend(issueFigure);
-  issueStageButton.textContent = showingEffects ? "↑ กลับไปดูสิ่งที่เกิดขึ้นก่อน" : "ดูผลบนแผนภาพ ↓";
-  issueStageButton.setAttribute("aria-expanded", String(showingEffects));
-  issueFirstContent.hidden = showingEffects;
-  issueEffects.hidden = !showingEffects;
-  if (showingEffects) {
-    const factor = issueCases[id];
-    renderIssueRisk(factor, factor.risk);
-  } else renderIssueFactor(id);
-}
-
 function selectIssueFactor(button) {
   activeIssueExample.setAttribute("aria-pressed", "false");
   activeIssueExample = button;
@@ -770,7 +752,8 @@ function selectIssueFactor(button) {
   issueStageTitle.hidden = !factor.risk;
   issueAfter.hidden = !factor.risk;
   issueOutcomeSummary.textContent = factor.risk?.condition ?? "";
-  showIssueStage(false);
+  renderIssueFactor(button.dataset.issueFactor);
+  if (factor.risk) renderIssueRisk(factor, factor.risk);
 }
 
 for (const button of issueExampleButtons) {
@@ -785,13 +768,5 @@ for (const button of issueExampleButtons) {
   });
 }
 issueChangeExample.addEventListener("click", () => activeIssueExample.focus());
-issueStageButton.addEventListener("click", () => {
-  const showingEffects = issueEffects.hidden;
-  showIssueStage(showingEffects);
-  const heading = showingEffects ? issueOutcomeTitle : issueTitle;
-  const card = showingEffects ? issueAfter : issueBefore;
-  heading.focus({ preventScroll: true });
-  card.scrollIntoView({ block: "start" });
-});
 issueSunscreen.addEventListener("change", () => renderIssueFactor("sun"));
 selectIssueFactor(activeIssueExample);
