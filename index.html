@@ -8,10 +8,10 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=155b6a4faa">
+  <link rel="stylesheet" href="./styles.css?v=063d3efb92">
   <script src="./anatomy-art.js?v=414c779bd2" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=87e40fb950" defer></script>
+  <script src="./issues.js?v=6bfb30edf6" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -165,76 +165,62 @@
 
     <section id="issues-overview" class="issues-overview" aria-labelledby="issue-factor-title" hidden>
       <div class="impact-card issue-controls">
-        <div class="issue-category-picker" role="group" aria-label="เลือกหมวดปัจจัย">
-          <button type="button" data-issue-factor="normal" aria-controls="issue-result" aria-pressed="true">การทำงานปกติ</button>
-          <button type="button" id="issue-category-food-label" data-issue-category aria-controls="issue-category-food" aria-pressed="false">อาหารและสารอาหาร</button>
-          <button type="button" id="issue-category-drinks-label" data-issue-category aria-controls="issue-category-drinks" aria-pressed="false">น้ำและเครื่องดื่ม</button>
-          <button type="button" id="issue-category-habits-label" data-issue-category aria-controls="issue-category-habits" aria-pressed="false">การนอนและกิจกรรม</button>
-          <button type="button" id="issue-category-environment-label" data-issue-category aria-controls="issue-category-environment" aria-pressed="false">สิ่งแวดล้อม</button>
-          <button type="button" id="issue-category-medicine-label" data-issue-category aria-controls="issue-category-medicine" aria-pressed="false">ยา</button>
-        </div>
-        <div id="issue-category-food" class="issue-category" role="group" aria-labelledby="issue-category-food-label" hidden>
-          <button type="button" data-issue-factor="food" aria-controls="issue-result" aria-pressed="false">อาหารแปรรูปสูง</button>
-          <button type="button" data-issue-factor="low-nutrition" aria-controls="issue-result" aria-pressed="false">ได้รับสารอาหารไม่พอ</button>
-        </div>
-        <div id="issue-category-drinks" class="issue-category" role="group" aria-labelledby="issue-category-drinks-label" hidden>
-          <button type="button" data-issue-factor="low-water" aria-controls="issue-result" aria-pressed="false">ดื่มน้ำน้อยเป็นประจำ</button>
-          <button type="button" data-issue-factor="ro-water" aria-controls="issue-result" aria-pressed="false">น้ำกรอง RO</button>
-          <button type="button" data-issue-factor="milk-tea" aria-controls="issue-result" aria-pressed="false">ชานมหวาน</button>
-        </div>
-        <div id="issue-category-habits" class="issue-category" role="group" aria-labelledby="issue-category-habits-label" hidden>
-          <button type="button" data-issue-factor="low-sleep" aria-controls="issue-result" aria-pressed="false">นอนน้อยสะสม</button>
-          <button type="button" data-issue-factor="low-movement" aria-controls="issue-result" aria-pressed="false">ขยับตัวน้อยเป็นประจำ</button>
-        </div>
-        <div id="issue-category-environment" class="issue-category" role="group" aria-labelledby="issue-category-environment-label" hidden>
-          <button type="button" data-issue-factor="dust" aria-controls="issue-result" aria-pressed="false">ฝุ่น PM2.5</button>
-          <button type="button" data-issue-factor="sun" aria-controls="issue-result" aria-pressed="false">แดดและครีมกันแดด</button>
-        </div>
-        <div id="issue-category-medicine" class="issue-category" role="group" aria-labelledby="issue-category-medicine-label" hidden>
-          <button type="button" data-issue-factor="medicine" aria-controls="issue-result" aria-pressed="false">ยาแก้ปวดกลุ่ม NSAIDs</button>
-        </div>
+        <label for="issue-example">เลือกตัวอย่าง</label>
+        <select id="issue-example" aria-controls="issue-result">
+          <optgroup label="อาหารและสารอาหาร">
+            <option value="food" selected>อาหารแปรรูปสูง</option>
+            <option value="low-nutrition">ได้รับสารอาหารไม่พอ</option>
+          </optgroup>
+          <optgroup label="น้ำและเครื่องดื่ม">
+            <option value="low-water">ดื่มน้ำน้อยเป็นประจำ</option>
+            <option value="ro-water">น้ำกรอง RO</option>
+            <option value="milk-tea">ชานมหวาน</option>
+          </optgroup>
+          <optgroup label="การนอนและกิจกรรม">
+            <option value="low-sleep">นอนน้อยสะสม</option>
+            <option value="low-movement">ขยับตัวน้อยเป็นประจำ</option>
+          </optgroup>
+          <optgroup label="สิ่งแวดล้อม">
+            <option value="dust">ฝุ่น PM2.5</option>
+            <option value="sun">แดดและครีมกันแดด</option>
+          </optgroup>
+          <optgroup label="ยา">
+            <option value="medicine">ยาแก้ปวดกลุ่ม NSAIDs</option>
+          </optgroup>
+          <option value="normal">การทำงานปกติ</option>
+        </select>
       </div>
 
       <div id="issue-result" class="impact-card issue-story">
-        <div class="issue-notes" aria-live="polite">
-          <h2 id="issue-factor-title" tabindex="-1"></h2>
-          <p id="issue-factor-summary"></p>
+        <h2 id="issue-factor-title" tabindex="-1"></h2>
+        <div class="issue-stage-bar">
+          <h3 id="issue-stage-title" aria-live="polite"></h3>
+          <button id="issue-stage-next" class="issue-stage-next" type="button" aria-controls="issue-stage-content">ดูผลที่อาจตามมา →</button>
         </div>
-        <details id="issue-factor-details" class="issue-factor-details impact-note">
-          <summary id="issue-factor-details-label">ดูแผนภาพและรายละเอียด</summary>
-          <div class="issue-result">
-            <figure class="issue-figure">
-              <div class="issue-diagram">
-                <canvas id="issue-anatomy" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะ"></canvas>
-                <div id="issue-labels" class="issue-labels" aria-hidden="true"></div>
-              </div>
-              <figcaption>ขอบสีเน้นอวัยวะที่เกี่ยวข้อง ลูกศรแสดงทิศทางโดยย่อ</figcaption>
-            </figure>
-            <div class="issue-notes">
-              <dl id="issue-factor-steps" class="factor-examples"></dl>
-              <label id="issue-protection" class="issue-protection" hidden>
-                <input id="issue-sunscreen" type="checkbox"> ลองใช้ครีมกันแดด
-              </label>
-            </div>
-          </div>
-        </details>
-        <section id="issue-effects" class="issue-risk" aria-labelledby="issue-risk-title" hidden>
-          <h3 id="issue-risk-title">ผลที่อาจเกิดขึ้น</h3>
-          <p id="issue-risk-condition" aria-live="polite"></p>
+        <p id="issue-stage-summary" aria-live="polite"></p>
+        <div id="issue-effect-controls" class="issue-effect-controls" hidden>
           <div id="issue-risk-choices" class="issue-risk-choices" role="group" aria-label="เลือกผลกระทบที่จะแสดง" hidden></div>
-          <button id="issue-risk-compare" type="button" class="issue-risk-compare" aria-controls="issue-risk-result" aria-pressed="false" hidden>เทียบกับการทำงานปกติ</button>
-          <div id="issue-risk-result" class="issue-result issue-risk-result">
-            <figure class="issue-figure">
-              <div class="issue-diagram">
-                <canvas id="issue-risk-anatomy" width="400" height="500" role="img" aria-label="แผนภาพผลกระทบต่ออวัยวะ"></canvas>
-                <div id="issue-risk-labels" class="issue-labels" aria-hidden="true"></div>
-              </div>
-              <figcaption>สีเน้นอวัยวะหรือเนื้อเยื่อที่เกี่ยวข้อง ลูกศรแสดงความเชื่อมโยงในภาพ</figcaption>
-            </figure>
-            <div id="issue-risk-path" class="issue-risk-path" aria-live="polite"></div>
+          <button id="issue-risk-compare" type="button" class="issue-risk-compare" aria-controls="issue-stage-content" aria-pressed="false" hidden>เทียบกับการทำงานปกติ</button>
+        </div>
+        <div id="issue-stage-content" class="issue-result">
+          <figure class="issue-figure">
+            <div class="issue-diagram">
+              <canvas id="issue-anatomy" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะ"></canvas>
+              <div id="issue-labels" class="issue-labels" aria-hidden="true"></div>
+            </div>
+            <figcaption>สีเน้นอวัยวะที่เกี่ยวข้อง ลูกศรแสดงเส้นทางหรือความเชื่อมโยงในภาพ</figcaption>
+          </figure>
+          <div id="issue-first-step" class="issue-notes">
+            <label id="issue-protection" class="issue-protection" hidden>
+              <input id="issue-sunscreen" type="checkbox"> ลองใช้ครีมกันแดด
+            </label>
+            <dl id="issue-factor-steps" class="factor-examples"></dl>
           </div>
-          <ul id="issue-risk-sources" class="issue-risk-sources" aria-label="แหล่งอ้างอิงของปัจจัยนี้" hidden></ul>
-        </section>
+          <div id="issue-effects" class="issue-risk" hidden>
+            <div id="issue-risk-path" class="issue-risk-path" aria-live="polite"></div>
+            <ul id="issue-risk-sources" class="issue-risk-sources" aria-label="แหล่งอ้างอิงของปัจจัยนี้"></ul>
+          </div>
+        </div>
       </div>
       <p class="impact-muted impact-sources"><a href="./summary.html#sources">แหล่งอ้างอิง ↗</a></p>
     </section>

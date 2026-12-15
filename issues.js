@@ -549,27 +549,20 @@ const issueContext = anatomyContext(issueCanvas);
 const issueResult = document.querySelector("#issue-result");
 const issueLabels = document.querySelector("#issue-labels");
 const issueTitle = document.querySelector("#issue-factor-title");
-const issueSummary = document.querySelector("#issue-factor-summary");
+const issueExample = document.querySelector("#issue-example");
+const issueStageTitle = document.querySelector("#issue-stage-title");
+const issueStageButton = document.querySelector("#issue-stage-next");
+const issueSummary = document.querySelector("#issue-stage-summary");
+const issueFirstStep = document.querySelector("#issue-first-step");
 const issueSteps = document.querySelector("#issue-factor-steps");
-const issueFactorDetails = document.querySelector("#issue-factor-details");
-const issueFactorDetailsLabel = document.querySelector("#issue-factor-details-label");
 const issueEffects = document.querySelector("#issue-effects");
-const issueRiskCondition = document.querySelector("#issue-risk-condition");
+const issueEffectControls = document.querySelector("#issue-effect-controls");
 const issueRiskChoices = document.querySelector("#issue-risk-choices");
 const issueRiskCompare = document.querySelector("#issue-risk-compare");
-const issueRiskCanvas = document.querySelector("#issue-risk-anatomy");
-const issueRiskContext = anatomyContext(issueRiskCanvas);
-const issueRiskLabels = document.querySelector("#issue-risk-labels");
 const issueRiskPath = document.querySelector("#issue-risk-path");
 const issueRiskSources = document.querySelector("#issue-risk-sources");
 const issueProtection = document.querySelector("#issue-protection");
 const issueSunscreen = document.querySelector("#issue-sunscreen");
-const issueButtons = [...document.querySelectorAll("[data-issue-factor]")];
-const issueCategories = [...document.querySelectorAll("[data-issue-category]")].map(button => {
-  const panel = document.getElementById(button.getAttribute("aria-controls"));
-  const factors = [...panel.querySelectorAll("[data-issue-factor]")].map(option => option.dataset.issueFactor);
-  return { button, panel, factors, selectedFactor: factors[0] };
-});
 const sunscreenTone = { color: "#13775b", tint: "#d8f4e9" };
 const crystalTone = { color: "#865116", tint: "#f2bc4e" };
 setIssueTone(issueRiskCompare, sunscreenTone);
@@ -637,37 +630,37 @@ function createIssueRiskPath({ title, steps }, connected) {
 
 function renderIssueRiskPath(path, tone, comparing = false) {
   const markers = path.parts.map(part => riskMarkers[part]);
-  issueRiskLabels.replaceChildren();
-  issueRiskCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + [path.title, ...markers.map(({ name }) => name)].join(" · "));
-  drawIssueBody(issueRiskContext, markers, tone);
+  issueLabels.replaceChildren();
+  issueCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + [path.title, ...markers.map(({ name }) => name)].join(" · "));
+  drawIssueBody(issueContext, markers, tone);
 
   for (const { points, text, label } of path.arrows ?? []) {
-    drawAnatomyArrow(issueRiskContext, points, tone.color, false, 3.8);
-    if (text) placeIssueLabel(issueRiskLabels, text, label, tone, "issue-arrow-label");
+    drawAnatomyArrow(issueContext, points, tone.color, false, 3.8);
+    if (text) placeIssueLabel(issueLabels, text, label, tone, "issue-arrow-label");
   }
   for (const { point, label, name } of markers) {
-    drawIssueMarker(issueRiskContext, point, label, tone.color);
-    placeIssueLabel(issueRiskLabels, name, label, tone);
+    drawIssueMarker(issueContext, point, label, tone.color);
+    placeIssueLabel(issueLabels, name, label, tone);
   }
   if (path.crystals) {
     const label = [324, 327];
-    drawIssueMarker(issueRiskContext, path.crystals[0], label, crystalTone.color);
-    placeIssueLabel(issueRiskLabels, "ผลึกในไต", label, crystalTone);
-    issueRiskContext.save();
-    issueRiskContext.fillStyle = crystalTone.tint;
-    issueRiskContext.strokeStyle = crystalTone.color;
-    issueRiskContext.lineWidth = 1.5;
+    drawIssueMarker(issueContext, path.crystals[0], label, crystalTone.color);
+    placeIssueLabel(issueLabels, "ผลึกในไต", label, crystalTone);
+    issueContext.save();
+    issueContext.fillStyle = crystalTone.tint;
+    issueContext.strokeStyle = crystalTone.color;
+    issueContext.lineWidth = 1.5;
     for (const [x, y] of path.crystals) {
-      issueRiskContext.beginPath();
-      issueRiskContext.moveTo(x, y - 4.5);
-      issueRiskContext.lineTo(x + 4, y);
-      issueRiskContext.lineTo(x, y + 4.5);
-      issueRiskContext.lineTo(x - 4, y);
-      issueRiskContext.closePath();
-      issueRiskContext.fill();
-      issueRiskContext.stroke();
+      issueContext.beginPath();
+      issueContext.moveTo(x, y - 4.5);
+      issueContext.lineTo(x + 4, y);
+      issueContext.lineTo(x, y + 4.5);
+      issueContext.lineTo(x - 4, y);
+      issueContext.closePath();
+      issueContext.fill();
+      issueContext.stroke();
     }
-    issueRiskContext.restore();
+    issueContext.restore();
   }
 
   issueRiskPath.replaceChildren(createIssueRiskPath(path, !comparing || Boolean(path.arrows?.length)));
@@ -687,7 +680,7 @@ function showIssueRiskPath(path, tone) {
 }
 
 function renderIssueRisk(tone, { condition, paths, sources }) {
-  issueRiskCondition.textContent = condition;
+  issueSummary.textContent = condition;
   issueRiskChoices.replaceChildren();
   issueRiskChoices.hidden = paths.length < 2;
   if (paths.length > 1) {
@@ -695,7 +688,7 @@ function renderIssueRisk(tone, { condition, paths, sources }) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = path.choice ?? path.title;
-      button.setAttribute("aria-controls", "issue-risk-result");
+      button.setAttribute("aria-controls", "issue-stage-content");
       button.setAttribute("aria-pressed", String(index === 0));
       button.addEventListener("click", () => {
         for (const choice of issueRiskChoices.children) choice.setAttribute("aria-pressed", String(choice === button));
@@ -720,11 +713,6 @@ function renderIssueFactor(id) {
   const factor = issueCases[id];
   const showingSun = id === "sun";
   const protectedSkin = showingSun && issueSunscreen.checked;
-  setIssueTone(issueResult, factor);
-  for (const button of issueButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.issueFactor === id));
-  }
-  issueTitle.textContent = factor.title;
   issueSummary.textContent = protectedSkin ? factor.protectedSummary : factor.summary;
   issueProtection.hidden = !showingSun;
   issueCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + factor.title);
@@ -752,36 +740,27 @@ function renderIssueFactor(id) {
   }
 }
 
-function showIssueCategory(selectedCategory) {
-  for (const category of issueCategories) {
-    const active = category === selectedCategory;
-    category.panel.hidden = !active;
-    category.button.setAttribute("aria-pressed", String(active));
-  }
-}
-
-function selectIssueFactor(id) {
+function showIssueStage(showingEffects) {
+  const id = issueExample.value;
   const factor = issueCases[id];
-  const category = issueCategories.find(option => option.factors.includes(id));
-  showIssueCategory(category);
-  if (category) category.selectedFactor = id;
-  issueFactorDetails.open = !factor.risk || (id === "sun" && issueSunscreen.checked);
-  issueFactorDetailsLabel.textContent = id === "sun" ? "ดูรังสี UV และลองใช้ครีมกันแดด" : "ดูแผนภาพและรายละเอียด";
-  issueEffects.hidden = !factor.risk;
-  renderIssueFactor(id);
-  if (factor.risk) renderIssueRisk(factor, factor.risk);
+  issueStageTitle.textContent = showingEffects ? "2. ผลที่อาจตามมา" : "1. สิ่งที่เกิดขึ้นก่อน";
+  issueStageTitle.hidden = !factor.risk;
+  issueStageButton.textContent = showingEffects ? "← กลับไปดูสิ่งที่เกิดขึ้นก่อน" : "ดูผลที่อาจตามมา →";
+  issueStageButton.hidden = !factor.risk;
+  issueFirstStep.hidden = showingEffects;
+  issueEffects.hidden = !showingEffects;
+  issueEffectControls.hidden = !showingEffects;
+  if (showingEffects) renderIssueRisk(factor, factor.risk);
+  else renderIssueFactor(id);
 }
 
+function selectIssueFactor() {
+  setIssueTone(issueResult, issueCases[issueExample.value]);
+  issueTitle.textContent = issueExample.selectedOptions[0].textContent;
+  showIssueStage(false);
+}
+
+issueExample.addEventListener("change", selectIssueFactor);
+issueStageButton.addEventListener("click", () => showIssueStage(issueEffects.hidden));
 issueSunscreen.addEventListener("change", () => renderIssueFactor("sun"));
-for (const button of issueButtons) {
-  setIssueTone(button, issueCases[button.dataset.issueFactor]);
-  button.addEventListener("click", () => {
-    if (button.getAttribute("aria-pressed") !== "true") selectIssueFactor(button.dataset.issueFactor);
-  });
-}
-for (const category of issueCategories) {
-  category.button.addEventListener("click", () => {
-    if (category.panel.hidden) selectIssueFactor(category.selectedFactor);
-  });
-}
-selectIssueFactor("food");
+selectIssueFactor();
