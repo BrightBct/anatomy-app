@@ -8,10 +8,10 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=973440efd0">
+  <link rel="stylesheet" href="./styles.css?v=94cdb6674f">
   <script src="./anatomy-art.js?v=414c779bd2" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=b4a2840cd7" defer></script>
+  <script src="./issues.js?v=d507e5da05" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -198,39 +198,49 @@
         </div>
       </div>
 
-      <div id="issue-result" class="impact-card issue-story">
-        <div class="issue-story-heading">
-          <h2 id="issue-factor-title" tabindex="-1"></h2>
-          <button id="issue-change-example" type="button" aria-controls="issue-example-picker">เปลี่ยนตัวอย่าง ↑</button>
-        </div>
-        <div class="issue-stage-bar">
-          <h3 id="issue-stage-title" aria-live="polite"></h3>
-          <button id="issue-stage-next" class="issue-stage-next" type="button" aria-controls="issue-stage-content">ดูผลที่อาจตามมา →</button>
-        </div>
-        <p id="issue-stage-summary" aria-live="polite"></p>
-        <div id="issue-effect-controls" class="issue-effect-controls" hidden>
-          <div id="issue-risk-choices" class="issue-risk-choices" role="group" aria-label="เลือกผลกระทบที่จะแสดง" hidden></div>
-          <button id="issue-risk-compare" type="button" class="issue-risk-compare" aria-controls="issue-stage-content" aria-pressed="false" hidden>เทียบกับการทำงานปกติ</button>
-        </div>
-        <div id="issue-stage-content" class="issue-result">
-          <figure class="issue-figure">
-            <div class="issue-diagram">
-              <canvas id="issue-anatomy" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะ"></canvas>
-              <div id="issue-labels" class="issue-labels" aria-hidden="true"></div>
+      <div id="issue-result" class="issue-walkthrough">
+        <div id="issue-before" class="impact-card issue-story">
+          <div class="issue-story-heading">
+            <h2 id="issue-factor-title" tabindex="-1"></h2>
+            <button id="issue-change-example" type="button" aria-controls="issue-example-picker">เปลี่ยนตัวอย่าง ↑</button>
+          </div>
+          <h3 id="issue-stage-title">1. สิ่งที่เกิดขึ้นก่อน</h3>
+          <p id="issue-stage-summary" aria-live="polite"></p>
+          <div id="issue-stage-content" class="issue-result">
+            <figure id="issue-figure" class="issue-figure">
+              <div class="issue-diagram">
+                <canvas id="issue-anatomy" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะ"></canvas>
+                <div id="issue-labels" class="issue-labels" aria-hidden="true"></div>
+              </div>
+              <figcaption>สีเน้นอวัยวะที่เกี่ยวข้อง ลูกศรแสดงเส้นทางหรือความเชื่อมโยงในภาพ</figcaption>
+            </figure>
+            <div class="issue-notes">
+              <label id="issue-protection" class="issue-protection" hidden>
+                <input id="issue-sunscreen" type="checkbox"> ลองใช้ครีมกันแดด
+              </label>
+              <dl id="issue-factor-steps" class="factor-examples"></dl>
             </div>
-            <figcaption>สีเน้นอวัยวะที่เกี่ยวข้อง ลูกศรแสดงเส้นทางหรือความเชื่อมโยงในภาพ</figcaption>
-          </figure>
-          <div id="issue-first-step" class="issue-notes">
-            <label id="issue-protection" class="issue-protection" hidden>
-              <input id="issue-sunscreen" type="checkbox"> ลองใช้ครีมกันแดด
-            </label>
-            <dl id="issue-factor-steps" class="factor-examples"></dl>
-          </div>
-          <div id="issue-effects" class="issue-risk" hidden>
-            <div id="issue-risk-path" class="issue-risk-path" aria-live="polite"></div>
-            <ul id="issue-risk-sources" class="issue-risk-sources" aria-label="แหล่งอ้างอิงของปัจจัยนี้"></ul>
           </div>
         </div>
+        <section id="issue-after" class="impact-card issue-outcome" aria-labelledby="issue-outcome-title" hidden>
+          <div class="issue-stage-bar">
+            <h3 id="issue-outcome-title" tabindex="-1">2. ผลที่อาจตามมา</h3>
+            <button id="issue-stage-next" class="issue-stage-next" type="button" aria-controls="issue-effects" aria-expanded="false">ดูผลบนแผนภาพ ↓</button>
+          </div>
+          <p id="issue-outcome-summary"></p>
+          <div id="issue-effects" hidden>
+            <div class="issue-effect-controls">
+              <div id="issue-risk-choices" class="issue-risk-choices" role="group" aria-label="เลือกผลกระทบที่จะแสดง" hidden></div>
+              <button id="issue-risk-compare" type="button" class="issue-risk-compare" aria-controls="issue-effect-content" aria-pressed="false" hidden>เทียบกับการทำงานปกติ</button>
+            </div>
+            <div id="issue-effect-content" class="issue-result">
+              <div class="issue-risk">
+                <div id="issue-risk-path" class="issue-risk-path" aria-live="polite"></div>
+                <ul id="issue-risk-sources" class="issue-risk-sources" aria-label="แหล่งอ้างอิงของปัจจัยนี้"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
       <p class="impact-muted impact-sources"><a href="./summary.html#sources">แหล่งอ้างอิง ↗</a></p>
     </section>

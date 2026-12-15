@@ -551,13 +551,18 @@ const issueLabels = document.querySelector("#issue-labels");
 const issueTitle = document.querySelector("#issue-factor-title");
 const issueExampleButtons = [...document.querySelectorAll("[data-issue-factor]")];
 const issueChangeExample = document.querySelector("#issue-change-example");
+const issueBefore = document.querySelector("#issue-before");
+const issueAfter = document.querySelector("#issue-after");
 const issueStageTitle = document.querySelector("#issue-stage-title");
+const issueOutcomeTitle = document.querySelector("#issue-outcome-title");
+const issueOutcomeSummary = document.querySelector("#issue-outcome-summary");
 const issueStageButton = document.querySelector("#issue-stage-next");
 const issueSummary = document.querySelector("#issue-stage-summary");
-const issueFirstStep = document.querySelector("#issue-first-step");
+const issueFigure = document.querySelector("#issue-figure");
+const issueFirstContent = document.querySelector("#issue-stage-content");
+const issueEffectContent = document.querySelector("#issue-effect-content");
 const issueSteps = document.querySelector("#issue-factor-steps");
 const issueEffects = document.querySelector("#issue-effects");
-const issueEffectControls = document.querySelector("#issue-effect-controls");
 const issueRiskChoices = document.querySelector("#issue-risk-choices");
 const issueRiskCompare = document.querySelector("#issue-risk-compare");
 const issueRiskPath = document.querySelector("#issue-risk-path");
@@ -681,8 +686,7 @@ function showIssueRiskPath(path, tone) {
   renderIssueRiskPath(path, tone);
 }
 
-function renderIssueRisk(tone, { condition, paths, sources }) {
-  issueSummary.textContent = condition;
+function renderIssueRisk(tone, { paths, sources }) {
   issueRiskChoices.replaceChildren();
   issueRiskChoices.hidden = paths.length < 2;
   if (paths.length > 1) {
@@ -690,7 +694,7 @@ function renderIssueRisk(tone, { condition, paths, sources }) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = path.choice ?? path.title;
-      button.setAttribute("aria-controls", "issue-stage-content");
+      button.setAttribute("aria-controls", "issue-effect-content");
       button.setAttribute("aria-pressed", String(index === 0));
       button.addEventListener("click", () => {
         for (const choice of issueRiskChoices.children) choice.setAttribute("aria-pressed", String(choice === button));
@@ -744,24 +748,28 @@ function renderIssueFactor(id) {
 
 function showIssueStage(showingEffects) {
   const id = activeIssueExample.dataset.issueFactor;
-  const factor = issueCases[id];
-  issueStageTitle.textContent = showingEffects ? "2. ผลที่อาจตามมา" : "1. สิ่งที่เกิดขึ้นก่อน";
-  issueStageTitle.hidden = !factor.risk;
-  issueStageButton.textContent = showingEffects ? "← กลับไปดูสิ่งที่เกิดขึ้นก่อน" : "ดูผลที่อาจตามมา →";
-  issueStageButton.hidden = !factor.risk;
-  issueFirstStep.hidden = showingEffects;
+  const target = showingEffects ? issueEffectContent : issueFirstContent;
+  if (issueFigure.parentElement !== target) target.prepend(issueFigure);
+  issueStageButton.textContent = showingEffects ? "↑ กลับไปดูสิ่งที่เกิดขึ้นก่อน" : "ดูผลบนแผนภาพ ↓";
+  issueStageButton.setAttribute("aria-expanded", String(showingEffects));
+  issueFirstContent.hidden = showingEffects;
   issueEffects.hidden = !showingEffects;
-  issueEffectControls.hidden = !showingEffects;
-  if (showingEffects) renderIssueRisk(factor, factor.risk);
-  else renderIssueFactor(id);
+  if (showingEffects) {
+    const factor = issueCases[id];
+    renderIssueRisk(factor, factor.risk);
+  } else renderIssueFactor(id);
 }
 
 function selectIssueFactor(button) {
   activeIssueExample.setAttribute("aria-pressed", "false");
   activeIssueExample = button;
   button.setAttribute("aria-pressed", "true");
-  setIssueTone(issueResult, issueCases[button.dataset.issueFactor]);
+  const factor = issueCases[button.dataset.issueFactor];
+  setIssueTone(issueResult, factor);
   issueTitle.textContent = button.textContent;
+  issueStageTitle.hidden = !factor.risk;
+  issueAfter.hidden = !factor.risk;
+  issueOutcomeSummary.textContent = factor.risk?.condition ?? "";
   showIssueStage(false);
 }
 
@@ -777,6 +785,13 @@ for (const button of issueExampleButtons) {
   });
 }
 issueChangeExample.addEventListener("click", () => activeIssueExample.focus());
-issueStageButton.addEventListener("click", () => showIssueStage(issueEffects.hidden));
+issueStageButton.addEventListener("click", () => {
+  const showingEffects = issueEffects.hidden;
+  showIssueStage(showingEffects);
+  const heading = showingEffects ? issueOutcomeTitle : issueTitle;
+  const card = showingEffects ? issueAfter : issueBefore;
+  heading.focus({ preventScroll: true });
+  card.scrollIntoView({ block: "start" });
+});
 issueSunscreen.addEventListener("change", () => renderIssueFactor("sun"));
 selectIssueFactor(activeIssueExample);
