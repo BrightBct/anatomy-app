@@ -223,13 +223,34 @@ a { color: inherit; }
 }
 .healthy-overview { margin-bottom: 36px; }
 .healthy-overview h2 { margin: 0 0 12px; font-size: clamp(1.45rem, 1.12rem + 1.4vw, 2rem); }
-.healthy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.habit-card { display: flex; flex-direction: column; border-top: 3px solid #619574; }
-.habit-card h3, .habit-card strong { color: var(--green); }
-.habit-card .habit-start { padding: 8px 10px; border-radius: 8px; background: #edf4eb; }
-.habit-card .habit-source { margin-top: auto; padding-top: 4px; font-size: .8rem; }
+.habit-groups { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.habit-groups button { min-height: 44px; }
+.habit-lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas: "diagram controls" "diagram details";
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  align-items: start;
+  border-top: 3px solid var(--issue-accent);
+}
+.habit-controls { grid-area: controls; }
+.habit-controls h3, .habit-copy .factor-examples dt { color: var(--issue-accent); }
+.habit-controls button { min-height: 44px; }
+.habit-figure { grid-area: diagram; }
+.habit-copy { grid-area: details; min-width: 0; }
+.habit-copy #habit-stage-summary { padding: 10px 12px; border-radius: 8px; background: var(--issue-tint); color: var(--ink); }
+.habit-copy .factor-examples [tabindex]:focus { outline: 2px solid var(--issue-accent); outline-offset: 2px; border-radius: 4px; }
+.habit-guidance { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.habit-guidance h3, .habit-guidance strong { color: var(--green); }
+.habit-guidance .habit-start { padding: 8px 10px; border-radius: 8px; background: #edf4eb; }
+.habit-copy .habit-source { margin-top: 8px; font-size: .8rem; }
 @media (max-width: 700px) {
-  .issue-result, .healthy-grid { grid-template-columns: minmax(0, 1fr); }
+  .issue-result, .habit-lesson { grid-template-columns: minmax(0, 1fr); }
+  .habit-lesson { grid-template-areas: "controls" "diagram" "details"; grid-template-rows: auto; }
+}
+@media (max-width: 480px) {
+  .habit-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .energy-sources { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .energy-sources div { flex: 1 1 84px; padding: 9px; border-radius: 8px; background: #fff2de; color: #6b440e; text-align: center; }

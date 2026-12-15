@@ -1,0 +1,161 @@
+const digestionSource = ["การย่อยและดูดซึม · NIDDK", "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"];
+const intestineToBlood = [[213, 358], [160, 345], [120, 331], [93, 315]];
+const habitMouth = { organ: "mouth", name: "ปาก", point: [200, 126], label: [104, 117] };
+const habitBlood = { ...riskMarkers.blood, point: intestineToBlood.at(-1) };
+
+const healthyHabits = {
+  food: {
+    color: "#23664b", tint: "#e5f2e9", title: "เมื่อเรากินอาหาร",
+    stages: [
+      {
+        label: "เคี้ยวและกลืน",
+        summary: "การเคี้ยวทำให้อาหารเป็นชิ้นเล็กลง ก่อนกลืนผ่านหลอดอาหารไปยังกระเพาะ",
+        markers: [
+          { ...habitMouth, detail: "ฟันบดอาหาร น้ำลายทำให้อาหารชุ่มและเริ่มย่อยแป้ง" },
+          { ...riskMarkers.stomach, detail: "กระเพาะคลุกอาหารกับกรดและน้ำย่อย แล้วค่อย ๆ ส่งต่อไปยังลำไส้เล็ก" },
+        ],
+        routes: [{ points: swallowedPath.slice(0, 5), text: "อาหาร" }],
+        source: digestionSource,
+      },
+      {
+        label: "ดูดซึมสารอาหาร",
+        summary: "ลำไส้เล็กดูดซึมสารอาหารที่ย่อยแล้ว เช่น กลูโคสและกรดอะมิโน เข้าสู่เลือด",
+        markers: [
+          { ...riskMarkers.intestine, detail: "สารอาหารที่ย่อยจนเล็กพอผ่านผนังลำไส้เข้าสู่ระบบลำเลียงของร่างกาย" },
+          { ...habitBlood, detail: "เลือดลำเลียงกลูโคสและกรดอะมิโนไปให้เซลล์ใช้เป็นพลังงานและสร้างหรือซ่อมแซมส่วนต่าง ๆ" },
+        ],
+        routes: [{ points: intestineToBlood, text: "กลูโคสและกรดอะมิโน" }],
+        source: digestionSource,
+      },
+    ],
+  },
+  water: {
+    color: "#176581", tint: "#e0f1f6", title: "เมื่อเราดื่มน้ำ",
+    stages: [
+      {
+        label: "น้ำเข้าสู่เลือด",
+        summary: "น้ำที่กลืนผ่านกระเพาะไปยังลำไส้ ลำไส้เล็กดูดซึมน้ำเข้าสู่กระแสเลือด",
+        markers: [
+          { ...habitMouth, detail: "เมื่อกลืน น้ำไหลผ่านหลอดอาหารลงสู่กระเพาะ" },
+          { ...riskMarkers.intestine, detail: "น้ำเคลื่อนผ่านผนังลำไส้เข้าสู่เลือด" },
+          { ...habitBlood, detail: "ระบบไหลเวียนเลือดช่วยกระจายน้ำไปยังส่วนต่าง ๆ ของร่างกาย" },
+        ],
+        routes: [{ points: swallowedPath, text: "น้ำที่ดื่ม" }, { points: intestineToBlood, text: "น้ำที่ดูดซึม" }],
+        source: digestionSource,
+      },
+      {
+        label: "ไตปรับสมดุลน้ำ",
+        summary: "ไตช่วยรักษาสมดุลน้ำโดยปรับปริมาณน้ำที่ร่างกายเก็บไว้และที่ขับออกเป็นปัสสาวะ",
+        markers: [
+          { ...riskMarkers.kidneys, detail: "ไตกรองเลือด ดูดน้ำบางส่วนกลับ และขับน้ำส่วนเกินออกพร้อมของเสีย" },
+          { ...riskMarkers.ureters, detail: "ท่อไตพาปัสสาวะจากไตไปเก็บที่กระเพาะปัสสาวะ" },
+        ],
+        routes: [{ points: kidneyToUreter, text: "ปัสสาวะ" }],
+        source: ["การทำงานของไต · NIDDK", "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"],
+      },
+    ],
+  },
+  movement: {
+    color: "#8b511a", tint: "#fff0dd", title: "เมื่อเราเดินเร็ว",
+    stages: [
+      {
+        label: "กล้ามเนื้อเริ่มทำงาน",
+        summary: "เมื่อก้าวเดิน กล้ามเนื้อขาหดและคลายตัวสลับกัน จึงใช้พลังงานมากกว่าตอนพัก",
+        markers: [{ ...riskMarkers.legMuscle, detail: "กล้ามเนื้อขาช่วยพยุงร่างกายและออกแรงให้ก้าวไปข้างหน้า" }],
+        source: ["กิจกรรมทางกาย · NHLBI", "https://www.nhlbi.nih.gov/health/heart/physical-activity"],
+      },
+      {
+        label: "ส่งออกซิเจนไปที่ขา",
+        summary: "เมื่อเดินเร็วขึ้น เรามักหายใจเร็วขึ้นและหัวใจเต้นถี่ขึ้น เพื่อส่งออกซิเจนไปให้กล้ามเนื้อที่กำลังทำงาน",
+        markers: [
+          { ...riskMarkers.lungs, detail: "ออกซิเจนจากอากาศที่หายใจเข้าสู่เลือดที่ปอด" },
+          { ...riskMarkers.heart, detail: "หัวใจรับเลือดจากปอดและสูบฉีดเลือดที่มีออกซิเจนไปยังส่วนต่าง ๆ ของร่างกาย" },
+          { ...riskMarkers.legMuscle, detail: "กล้ามเนื้อขาใช้ออกซิเจนเพื่อช่วยสร้างพลังงานขณะเดิน" },
+        ],
+        routes: [
+          { points: [[164, 229], [188, 218], [207, 223], [227, 236]], text: "เลือดจากปอด" },
+          { points: [[227, 245], [223, 282], [213, 315], [187, 385], [162, 429]], text: "เลือดที่มีออกซิเจน" },
+        ],
+        source: ["หัวใจ ปอด และการออกกำลังกาย · NHLBI", "https://www.nhlbi.nih.gov/health/heart/physical-activity/types"],
+      },
+    ],
+  },
+  sleep: {
+    color: "#633f8e", tint: "#f0e9f9", title: "เมื่อเรานอนหลับ",
+    stages: [
+      {
+        label: "ช่วงเริ่มหลับ",
+        summary: "เมื่อเข้าสู่ช่วงหลับแบบ NREM หัวใจมักเต้นช้าลงและความดันเลือดลดลง",
+        markers: [
+          { ...riskMarkers.brain, detail: "สมองยังทำงานระหว่างหลับ รูปแบบการทำงานเปลี่ยนไปตามช่วงของการนอน" },
+          { ...riskMarkers.heart, detail: "อัตราการเต้นของหัวใจลดลงในช่วง NREM เมื่อเทียบกับตอนตื่น" },
+        ],
+        source: ["การนอนกับการทำงานของร่างกาย · NHLBI", "https://www.nhlbi.nih.gov/health/sleep/why-sleep-important"],
+      },
+      {
+        label: "ตื่นหลังพักผ่อน",
+        summary: "การนอนเพียงพอช่วยเรื่องสมาธิ ความจำ และการเรียนรู้ในวันถัดมา",
+        markers: [{ ...riskMarkers.brain, detail: "สมองอาศัยการนอนเพื่อสนับสนุนการเรียนรู้และจดจำ เมื่อพักพอจึงจดจ่อกับสิ่งที่ทำได้ดีขึ้น" }],
+        source: ["ประโยชน์ของการนอน · CDC", "https://www.cdc.gov/sleep/about/"],
+      },
+    ],
+  },
+};
+
+const habitLesson = document.querySelector("#habit-lesson");
+const habitAction = document.querySelector("#habit-action");
+const habitButtons = [...document.querySelectorAll("[data-habit]")];
+const habitGuidance = [...document.querySelectorAll("[data-habit-guidance]")];
+const habitSteps = document.querySelector("#habit-steps");
+const habitSummary = document.querySelector("#habit-stage-summary");
+const habitDetails = document.querySelector("#habit-organ-details");
+const habitBodySources = document.querySelector("#habit-body-sources");
+const habitLabels = document.querySelector("#habit-labels");
+const habitDiagramContext = anatomyContext(document.querySelector("#habit-anatomy"));
+issueResize.observe(habitLabels);
+
+function renderHabitStage(habit, stage) {
+  habitSummary.textContent = stage.summary;
+  const names = stage.markers.map(({ name }) => name).join(" และ");
+  habitDiagramContext.canvas.setAttribute("aria-label", habit.title + " · " + stage.label + " · " + names);
+  renderIssueSteps(habitDetails, stage.markers);
+  renderIssueDiagram(habitDiagramContext, habitLabels, stage.markers, stage.routes ?? [], habit.color, habitDetails);
+
+  const link = document.createElement("a");
+  link.textContent = stage.source[0] + " ↗";
+  link.href = stage.source[1];
+  habitBodySources.replaceChildren(link);
+}
+
+function showHealthyHabit(id) {
+  const habit = healthyHabits[id];
+  habitAction.textContent = habit.title;
+  setIssueTone(habitLesson, habit);
+  for (const button of habitButtons) button.setAttribute("aria-pressed", String(button.dataset.habit === id));
+  for (const section of habitGuidance) section.hidden = section.dataset.habitGuidance !== id;
+
+  const stepButtons = habit.stages.map(({ label }, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-controls", "habit-anatomy habit-organ-details");
+    button.setAttribute("aria-pressed", String(index === 0));
+    button.addEventListener("click", () => {
+      for (const step of stepButtons) step.setAttribute("aria-pressed", String(step === button));
+      renderHabitStage(habit, habit.stages[index]);
+    });
+    return button;
+  });
+
+  habitSteps.replaceChildren(...stepButtons);
+  renderHabitStage(habit, habit.stages[0]);
+}
+
+for (const button of habitButtons) {
+  setIssueTone(button, healthyHabits[button.dataset.habit]);
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") !== "true") showHealthyHabit(button.dataset.habit);
+  });
+}
+
+showHealthyHabit("food");

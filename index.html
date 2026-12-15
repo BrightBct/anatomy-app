@@ -8,10 +8,11 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=1d28ff2f88">
+  <link rel="stylesheet" href="./styles.css?v=e0ae0c0304">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
   <script src="./issues.js?v=c1be1bb6ca" defer></script>
+  <script src="./healthy-habits.js?v=a82e9319d5" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -258,32 +259,58 @@
 
     <section id="healthy-overview" class="healthy-overview" aria-labelledby="healthy-title" hidden>
       <h2 id="healthy-title" tabindex="-1">วิธีทำให้ร่างกายแข็งแรง</h2>
-      <div class="healthy-grid">
-        <section class="impact-card habit-card">
-          <h3>กินอาหารให้หลากหลาย</h3>
-          <p>กินผัก ผลไม้ ธัญพืชไม่ขัดสี และสลับแหล่งโปรตีน เช่น ปลา ไข่ เต้าหู้ และถั่ว เลือกอาหารที่หวานน้อย เค็มน้อย และมีไขมันอิ่มตัวน้อยลง</p>
-          <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> เพิ่มผักในมื้อที่กินเป็นประจำ แล้วลองสลับข้าวขาวเป็นข้าวกล้องบางมื้อ</p>
-          <p class="impact-muted habit-source"><a href="https://www.who.int/initiatives/behealthy/healthy-diet">แนวทางอาหารเพื่อสุขภาพจาก WHO ↗</a></p>
-        </section>
-        <section class="impact-card habit-card">
-          <h3>ขยับตัวและฝึกกล้ามเนื้อ</h3>
-          <p>สำหรับผู้ใหญ่ ตั้งเป้าขยับตัวระดับปานกลาง เช่น เดินเร็ว สะสมอย่างน้อย <strong>150 นาทีต่อสัปดาห์</strong> และฝึกกล้ามเนื้อมัดหลักอย่างน้อย <strong>2 วันต่อสัปดาห์</strong></p>
-          <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> ลองเดินเร็ว 10 นาทีแล้วค่อยเพิ่มเวลา ถ้านั่งนานให้ลุกเดินเป็นระยะ</p>
-          <p class="impact-muted habit-source"><a href="https://www.who.int/initiatives/behealthy/physical-activity/">แนวทางการขยับตัวจาก WHO ↗</a></p>
-        </section>
-        <section class="impact-card habit-card">
-          <h3>นอนให้พอและเป็นเวลา</h3>
-          <p>ผู้ใหญ่อายุ 18–60 ปีควรนอนอย่างน้อย <strong>7 ชั่วโมงต่อคืน</strong> พยายามเข้านอนและตื่นเวลาใกล้เคียงกันทุกวัน</p>
-          <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> ตั้งเวลาเตือนให้วางมือถืออย่างน้อย 30 นาทีก่อนเข้านอน</p>
-          <p class="impact-muted habit-source"><a href="https://www.cdc.gov/sleep/about/">แนวทางการนอนตามวัยจาก CDC ↗</a></p>
-        </section>
-        <section class="impact-card habit-card">
-          <h3>ดื่มน้ำเปล่าให้เพียงพอ</h3>
-          <p>เลือกน้ำเปล่าเป็นเครื่องดื่มหลักและดื่มระหว่างวัน ร่างกายมักต้องการน้ำเพิ่มเมื่ออากาศร้อนหรือออกกำลังกาย</p>
-          <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> พกขวดน้ำไว้ใกล้ตัว และลองสลับเครื่องดื่มหวานหนึ่งแก้วเป็นน้ำเปล่า</p>
-          <p class="impact-muted habit-source"><a href="https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/">แนวทางการดื่มน้ำจาก CDC ↗</a></p>
-        </section>
+      <div id="habit-groups" class="issue-controls habit-groups" role="group" aria-label="เลือกกลุ่มพฤติกรรม">
+        <button type="button" data-habit="food" aria-controls="habit-lesson" aria-pressed="true">อาหาร</button>
+        <button type="button" data-habit="water" aria-controls="habit-lesson" aria-pressed="false">น้ำ</button>
+        <button type="button" data-habit="movement" aria-controls="habit-lesson" aria-pressed="false">การออกกำลังกาย</button>
+        <button type="button" data-habit="sleep" aria-controls="habit-lesson" aria-pressed="false">การนอน</button>
       </div>
+      <section id="habit-lesson" class="impact-card habit-lesson" aria-labelledby="habit-action">
+        <div class="habit-controls">
+          <h3 id="habit-action"></h3>
+          <div id="habit-steps" class="issue-risk-choices" role="group" aria-label="เลือกขั้นที่จะแสดงบนร่างกาย"></div>
+        </div>
+        <figure class="issue-figure habit-figure">
+          <div class="issue-diagram">
+            <canvas class="anatomy-base" width="400" height="500" aria-hidden="true"></canvas>
+            <canvas id="habit-anatomy" class="anatomy-overlay" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะ"></canvas>
+            <div id="habit-labels" class="issue-labels">
+              <div class="route-destinations" role="group" aria-label="อวัยวะที่เกี่ยวข้อง"></div>
+              <div class="route-cargo" role="group" aria-label="สิ่งที่ลูกศรพาไป"></div>
+            </div>
+          </div>
+          <figcaption>กดป้ายบนภาพเพื่ออ่านคำอธิบายของอวัยวะ</figcaption>
+        </figure>
+        <div class="habit-copy">
+          <p id="habit-stage-summary" role="status"></p>
+          <dl id="habit-organ-details" class="factor-examples"></dl>
+          <p id="habit-body-sources" class="impact-muted habit-source"></p>
+          <section class="habit-guidance" data-habit-guidance="food">
+            <h3>กินอาหารให้หลากหลาย</h3>
+            <p>กินผัก ผลไม้ ธัญพืชไม่ขัดสี และสลับแหล่งโปรตีน เช่น ปลา ไข่ เต้าหู้ และถั่ว เลือกอาหารที่หวานน้อย เค็มน้อย และมีไขมันอิ่มตัวน้อยลง</p>
+            <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> เพิ่มผักในมื้อที่กินเป็นประจำ แล้วลองสลับข้าวขาวเป็นข้าวกล้องบางมื้อ</p>
+            <p class="impact-muted habit-source"><a href="https://www.who.int/initiatives/behealthy/healthy-diet">แนวทางอาหารเพื่อสุขภาพจาก WHO ↗</a></p>
+          </section>
+          <section class="habit-guidance" data-habit-guidance="movement" hidden>
+            <h3>ขยับตัวและฝึกกล้ามเนื้อ</h3>
+            <p>สำหรับผู้ใหญ่ ตั้งเป้าขยับตัวระดับปานกลาง เช่น เดินเร็ว สะสมอย่างน้อย <strong>150 นาทีต่อสัปดาห์</strong> และฝึกกล้ามเนื้อมัดหลักอย่างน้อย <strong>2 วันต่อสัปดาห์</strong></p>
+            <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> ลองเดินเร็ว 10 นาทีแล้วค่อยเพิ่มเวลา ถ้านั่งนานให้ลุกเดินเป็นระยะ</p>
+            <p class="impact-muted habit-source"><a href="https://www.who.int/initiatives/behealthy/physical-activity/">แนวทางการขยับตัวจาก WHO ↗</a></p>
+          </section>
+          <section class="habit-guidance" data-habit-guidance="sleep" hidden>
+            <h3>นอนให้พอและเป็นเวลา</h3>
+            <p>ผู้ใหญ่อายุ 18–60 ปีควรนอนอย่างน้อย <strong>7 ชั่วโมงต่อคืน</strong> พยายามเข้านอนและตื่นเวลาใกล้เคียงกันทุกวัน</p>
+            <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> ตั้งเวลาเตือนให้วางมือถืออย่างน้อย 30 นาทีก่อนเข้านอน</p>
+            <p class="impact-muted habit-source"><a href="https://www.cdc.gov/sleep/about/">แนวทางการนอนตามวัยจาก CDC ↗</a></p>
+          </section>
+          <section class="habit-guidance" data-habit-guidance="water" hidden>
+            <h3>ดื่มน้ำเปล่าให้เพียงพอ</h3>
+            <p>เลือกน้ำเปล่าเป็นเครื่องดื่มหลักและดื่มระหว่างวัน ร่างกายมักต้องการน้ำเพิ่มเมื่ออากาศร้อนหรือออกกำลังกาย</p>
+            <p class="habit-start"><strong>เริ่มง่าย ๆ</strong> พกขวดน้ำไว้ใกล้ตัว และลองสลับเครื่องดื่มหวานหนึ่งแก้วเป็นน้ำเปล่า</p>
+            <p class="impact-muted habit-source"><a href="https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/">แนวทางการดื่มน้ำจาก CDC ↗</a></p>
+          </section>
+        </div>
+      </section>
     </section>
 
     <div class="explorer">
