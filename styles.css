@@ -174,8 +174,8 @@ a { color: inherit; }
 .issue-figure figcaption { padding: 0 10px 4px; color: var(--muted); text-align: center; font-size: .76rem; }
 .issue-story { border-top: 4px solid var(--issue-accent, var(--green)); }
 .issue-walkthrough { display: grid; gap: 14px; }
-.issue-outcome { border-top: 4px solid #a54818; }
-.issue-outcome h3 { color: #773615; }
+.issue-outcome { border-top: 4px solid var(--issue-accent); }
+.issue-outcome h3 { color: var(--issue-accent); }
 .issue-story h2, .issue-notes .factor-examples dt { color: var(--issue-accent, var(--green)); }
 .issue-protection { display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-weight: 700; cursor: pointer; }
 .issue-protection input { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--green); }

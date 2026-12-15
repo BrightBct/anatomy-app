@@ -98,8 +98,9 @@ function drawOrganHighlights(ctx, roleMap, progress, emphasis) {
       ctx.lineWidth = width - 1.5;
       ctx.stroke(path);
     } else {
-      ctx.globalAlpha = (emphasis ? 0.46 : 0.24) * strength;
-      ctx.fillStyle = color;
+      const opacity = emphasis ? 0.46 : 0.24;
+      ctx.globalAlpha = (emphasis?.fill ? 0.76 : opacity) * strength;
+      ctx.fillStyle = emphasis?.fill ?? color;
       ctx.fill(path);
     }
   }
@@ -143,15 +144,32 @@ function anatomyContext(canvas) {
   return ctx;
 }
 
-function drawAnatomy(ctx) {
+const coolAnatomyColors = {
+  // Brain and mouth.
+  "#d5b7da": "#a8afe0", "#9674a3": "#6c77ab", "#ad8bb866": "#778ec466",
+  "#875568": "#597199", "#654252": "#354b73", "#fff7e6": "#f5fbff", "#e191a5": "#a5c4e4",
+  // Lungs, heart, and kidneys.
+  "#f2a6b3": "#9fc3db", "#ab687b": "#5f88b0", "#f8cfce": "#cce5f2", "#bd7084": "#6f98be",
+  "#e87787": "#8f9cd3", "#a34a67": "#555d9f", "#f8b4b7": "#b5bdec",
+  "#c981a3": "#929dca", "#94587e": "#5e6c9a", "#eab5c7": "#ccd5ed",
+  // Digestive tract and accessory organs.
+  "#9f5b63": "#567fa3", "#ec9e94": "#9bbfdd", "#f4c674": "#86bdd1", "#aa7f50": "#4a8399", "#ffe9aa": "#c8e8ef",
+  "#c67988": "#7b9bbf", "#8d4e67": "#476384", "#e7a7ae": "#b6d0e6",
+  "#a2bb6f": "#81bcb3", "#66804c": "#477e78", "#8ca25a": "#67a59d",
+  "#f5a28b": "#8abed1", "#ac635f": "#4e88a2", "#ffd2ac": "#c4e9ee",
+  "#ae6e60": "#51889e", "#f7ba98": "#a1d1df", "#ad6c64": "#5c94a8", "#ffbf9c": "#a9d9e5", "#ffdbba": "#ceecf1",
+  "#655475": "#526586", "#b49bcb": "#9eafce", "#d9c8e7": "#d0ddf0", "#80688e": "#6f82a5", "#785c82": "#5e6f90",
+};
+
+function drawAnatomy(ctx, colors = {}) {
   function shape(d, fill, stroke, width = 2.4) {
     const path = new Path2D(d);
     if (fill) {
-      ctx.fillStyle = fill;
+      ctx.fillStyle = typeof fill === "string" ? colors[fill] ?? fill : fill;
       ctx.fill(path);
     }
     if (stroke) {
-      ctx.strokeStyle = stroke;
+      ctx.strokeStyle = colors[stroke] ?? stroke;
       ctx.lineWidth = width;
       ctx.stroke(path);
     }
@@ -160,7 +178,7 @@ function drawAnatomy(ctx) {
   function oval(x, y, rx, ry, color) {
     ctx.beginPath();
     ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = color;
+    ctx.fillStyle = colors[color] ?? color;
     ctx.fill();
   }
 
