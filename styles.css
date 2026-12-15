@@ -165,18 +165,6 @@ a { color: inherit; }
 .issue-diagram { position: relative; width: min(100%, 400px); }
 .issue-diagram canvas { display: block; width: 100%; height: auto; }
 .issue-labels { position: absolute; inset: 0; pointer-events: none; }
-.issue-labels span {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  padding: 3px 6px;
-  border: 1px solid var(--issue-accent, var(--green));
-  border-radius: 6px;
-  background: var(--issue-accent, var(--green));
-  color: var(--white);
-  font-size: clamp(.66rem, .57rem + .4vw, .78rem);
-  font-weight: 750;
-  white-space: nowrap;
-}
 .issue-figure figcaption { padding: 0 10px 4px; color: var(--muted); text-align: center; font-size: .76rem; }
 .issue-story { border-top: 4px solid var(--issue-accent, var(--green)); }
 .issue-walkthrough { display: grid; gap: 14px; }
@@ -195,10 +183,7 @@ a { color: inherit; }
 .issue-effect-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; }
 .issue-risk-choices { display: flex; flex-wrap: wrap; gap: 6px; }
 .issue-risk-choices button { text-align: start; }
-.issue-labels .issue-arrow-label {
-  background: var(--white);
-  color: var(--issue-accent, var(--green));
-}
+.issue-notes [tabindex]:focus, .issue-risk [tabindex]:focus { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 5px; }
 .issue-risk-path h4 { margin: 0 0 8px; font-size: 1rem; }
 .issue-risk-flow {
   display: grid;
@@ -555,6 +540,7 @@ a { color: inherit; }
   line-height: 1.4;
   white-space: nowrap;
 }
+.issue-labels .route-label { max-width: min(180px, 48vw); white-space: normal; width: max-content; }
 .diagram[data-zoomed] .cargo-label .route-label,
 .diagram[data-zoomed] .route-destinations .route-label { font-size: calc(var(--route-label-size, .79rem) * var(--label-zoom, 1)); }
 .hotspot {

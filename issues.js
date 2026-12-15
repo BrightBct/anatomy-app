@@ -5,8 +5,8 @@ const riskMarkers = {
   vessels: { organ: "vessels", name: "หลอดเลือด", point: [94, 271], label: [72, 334] },
   heart: { organ: "heart", name: "หัวใจ", point: [227, 236], label: [324, 219] },
   skin: { organ: "skin", name: "ผิวหนัง", point: [317, 336], label: [297, 392] },
-  eyes: { organ: "eyes", name: "ดวงตา", point: [232, 98], label: [316, 74] },
-  teeth: { organ: "teeth", name: "ฟัน", point: [201, 124], label: [296, 146] },
+  eyes: { organ: "eyes", name: "ดวงตา", detailName: "เลนส์ตา", point: [232, 98], label: [316, 74] },
+  teeth: { organ: "teeth", name: "ฟัน", detailName: "เคลือบฟัน", point: [201, 124], label: [296, 146] },
   adipose: { organ: "adipose", name: "เนื้อเยื่อไขมัน", point: [251, 429], label: [302, 463] },
   liver: { organ: "liver", name: "ตับ", point: [167, 270], label: [78, 240] },
   muscle: { organ: "muscle", name: "กล้ามเนื้อ", point: [311, 297], label: [308, 258] },
@@ -91,7 +91,7 @@ const issueCases = {
       { name: "จมูก", point: [199, 110], label: [294, 105], detail: "ฝุ่นปะปนมากับอากาศที่หายใจเข้า" },
       { organ: "lungs", point: [173, 226], label: [90, 233], detail: "ฝุ่นขนาดเล็กเดินทางไปถึงส่วนลึกของปอดได้" },
     ],
-    routes: [{ points: [[56, 77], [100, 83], [153, 97], [199, 110], [194, 149], [189, 183], [173, 226]] }],
+    routes: [{ points: [[56, 77], [100, 83], [153, 97], [199, 110], [194, 149], [189, 183], [173, 226]], text: "ฝุ่น PM2.5" }],
   },
   sun: {
     color: "#9b4609", tint: "#fff0df",
@@ -128,12 +128,11 @@ const issueCases = {
       sources: [["WHO · รังสี UV กับผิวหนังและดวงตา", "https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation"]],
     },
     markers: [
-      { name: "รังสี UV", point: [343, 131], label: [343, 96] },
       { organ: "skin", point: [319, 340], label: [309, 396], detail: "บริเวณแขนเป็นตัวอย่างจุดที่แสงแดดสัมผัสผิว" },
     ],
     routes: [
       { points: [[326, 148], [303, 293]] },
-      { points: [[347, 154], [315, 327]] },
+      { points: [[347, 154], [315, 327]], text: "รังสี UV" },
       { points: [[368, 159], [326, 362]] },
     ],
   },
@@ -194,7 +193,7 @@ const issueCases = {
       { organ: "stomach", point: [247, 277], label: [336, 249], detail: "กระเพาะคลุกอาหารกับกรดและเอนไซม์" },
       { organ: "small-intestine", point: [213, 358], label: [76, 381], detail: "สารอาหารส่วนใหญ่ถูกดูดซึมที่ลำไส้เล็ก" },
     ],
-    routes: [{ points: swallowedPath }],
+    routes: [{ points: swallowedPath, text: "อาหาร" }],
   },
   "milk-tea": {
     color: "#185ba7", tint: "#e2eeff",
@@ -224,8 +223,8 @@ const issueCases = {
             title: "เมื่อตับและกล้ามเนื้อตอบสนองต่ออินซูลินได้ดี",
             parts: ["pancreas", "liver", "muscle"],
             arrows: [
-              { points: [[219, 301], [205, 280], [175, 271]], text: "อินซูลิน", label: [210, 249] },
-              { points: [[232, 307], [266, 313], [304, 301]], text: "อินซูลิน", label: [278, 329] },
+              { points: [[219, 301], [205, 280], [175, 271]], text: "อินซูลิน", label: [210, 249], dashed: true },
+              { points: [[232, 307], [266, 313], [304, 301]], text: "อินซูลิน", label: [278, 329], dashed: true },
             ],
             steps: [
               ["ตับอ่อน", "เมื่อระดับน้ำตาลในเลือดสูงขึ้นหลังอาหาร ตับอ่อนหลั่งอินซูลิน"],
@@ -236,7 +235,7 @@ const issueCases = {
             { points: [[243, 426], [191, 410], [147, 385], [166, 279]], text: "ดื้อต่ออินซูลิน", label: [125, 389] },
             { points: [[258, 424], [286, 390], [306, 353], [311, 305]], text: "ดื้อต่ออินซูลิน", label: [308, 371] },
             { points: [[174, 265], [188, 233], [218, 236], [224, 298]], text: "ต้องใช้อินซูลินเพิ่ม", label: [205, 219] },
-            { points: [[303, 299], [274, 319], [233, 309]] },
+            { points: [[303, 299], [274, 319], [233, 309]], text: "ต้องใช้อินซูลินเพิ่ม" },
           ],
           steps: [
             ["เนื้อเยื่อไขมัน", "พลังงานจากเครื่องดื่มหวานอาจทำให้ได้พลังงานเกินและน้ำหนักเพิ่มขึ้น"],
@@ -258,8 +257,8 @@ const issueCases = {
       { name: "กระแสเลือด", point: [93, 315], label: [75, 273], detail: "ระดับกลูโคสในเลือดอาจสูงขึ้นชั่วคราว แล้วอินซูลินช่วยให้เซลล์รับกลูโคสไปใช้หรือเก็บไว้" },
     ],
     routes: [
-      { points: swallowedPath },
-      { points: [[213, 358], [160, 345], [120, 331], [93, 315]], dashed: true },
+      { points: swallowedPath, text: "ชานมหวาน" },
+      { points: [[213, 358], [160, 345], [120, 331], [93, 315]], text: "กลูโคส", dashed: true },
     ],
   },
   "low-nutrition": {
@@ -270,7 +269,7 @@ const issueCases = {
       { organ: "mouth", point: [200, 127], label: [104, 117], detail: "ปริมาณและชนิดของอาหารมีผลต่อสารอาหารที่ร่างกายจะได้รับ" },
       { organ: "small-intestine", point: [213, 358], label: [76, 381], detail: "ลำไส้เล็กดูดซึมสารอาหารจากสิ่งที่กินเข้าไป ถ้าอาหารมีสารอาหารบางชนิดน้อย ร่างกายก็อาจได้รับสารอาหารชนิดนั้นไม่พอ" },
     ],
-    routes: [{ points: swallowedPath }],
+    routes: [{ points: swallowedPath, text: "อาหาร" }],
     risk: {
       condition: "เมื่อได้รับสารอาหารต่ำกว่าที่ร่างกายต้องการต่อเนื่อง ผลขึ้นอยู่กับชนิดของสารอาหารที่ได้รับไม่พอ",
       paths: [
@@ -337,8 +336,8 @@ const issueCases = {
       { name: "กระแสเลือด", point: [93, 315], label: [75, 273], detail: "เลือดพาน้ำไปทั่วร่างกาย ส่วนแคลเซียมและแมกนีเซียมที่ได้รับขึ้นอยู่กับอาหารและเครื่องดื่มทั้งหมด" },
     ],
     routes: [
-      { points: swallowedPath },
-      { points: [[213, 358], [160, 345], [120, 331], [93, 315]], dashed: true },
+      { points: swallowedPath, text: "น้ำ RO" },
+      { points: [[213, 358], [160, 345], [120, 331], [93, 315]], text: "น้ำ", dashed: true },
     ],
     risk: {
       condition: "ดื่มน้ำ RO ที่ได้มาตรฐานเป็นประจำได้ ประเด็นเรื่องแร่ธาตุขึ้นอยู่กับปริมาณรวมจากอาหารและเครื่องดื่ม โดยเฉพาะถ้าอาหารให้แคลเซียมหรือแมกนีเซียมน้อยอยู่แล้ว",
@@ -373,7 +372,7 @@ const issueCases = {
       { ...riskMarkers.kidneys, detail: "ไตปรับปริมาณน้ำที่เก็บไว้และที่ขับออกทางปัสสาวะ" },
       { ...riskMarkers.ureters, detail: "ท่อไตพาปัสสาวะจากไตไปยังกระเพาะปัสสาวะ" },
     ],
-    routes: [{ points: kidneyToUreter }],
+    routes: [{ points: kidneyToUreter, text: "ปัสสาวะ" }],
     risk: {
       condition: "เมื่อดื่มน้ำน้อยจนปัสสาวะเข้มข้นบ่อย ๆ ความเสี่ยงเกิดนิ่วในไตอาจเพิ่มขึ้น",
       paths: [{
@@ -457,8 +456,8 @@ const issueCases = {
       { name: "กระแสเลือด", point: [93, 315], label: [75, 273], detail: "เลือดลำเลียงยาที่ดูดซึมแล้วไปยังส่วนต่าง ๆ" },
     ],
     routes: [
-      { points: swallowedPath },
-      { points: [[213, 358], [160, 345], [120, 331], [93, 315]], dashed: true },
+      { points: swallowedPath, text: "ยา" },
+      { points: [[213, 358], [160, 345], [120, 331], [93, 315]], text: "ยาที่ดูดซึมแล้ว", dashed: true },
     ],
   },
   "low-movement": {
@@ -469,7 +468,7 @@ const issueCases = {
       { ...riskMarkers.blood, detail: "เลือดลำเลียงกลูโคสจากอาหารไปยังส่วนต่าง ๆ ของร่างกาย" },
       { ...riskMarkers.legMuscle, detail: "เมื่อขยับตัว กล้ามเนื้อที่ใช้งานสามารถรับกลูโคสจากเลือดเพิ่มขึ้น" },
     ],
-    routes: [{ points: bloodToLegMuscle }],
+    routes: [{ points: bloodToLegMuscle, text: "กลูโคส" }],
     risk: {
       condition: "การขยับตัวน้อยเป็นปัจจัยเสี่ยงต่อภาวะก่อนเบาหวาน ลองเทียบการนั่งต่อเนื่องกับการลุกเดินหลังมื้ออาหาร",
       paths: [{
@@ -567,6 +566,11 @@ const issueProtection = document.querySelector("#issue-protection");
 const issueSunscreen = document.querySelector("#issue-sunscreen");
 const sunscreenTone = { color: "#13775b", tint: "#d8f4e9" };
 const crystalTone = { color: "#865116", tint: "#f2bc4e" };
+const issueLabelLayouts = new Map();
+const issueResize = new ResizeObserver(entries => {
+  for (const { target } of entries) issueLabelLayouts.get(target)?.();
+});
+for (const layer of [issueLabels, issueRiskLabels]) issueResize.observe(layer);
 let activeIssueExample = issueExampleButtons.find(button => button.getAttribute("aria-pressed") === "true");
 setIssueTone(issueRiskCompare, sunscreenTone);
 
@@ -575,35 +579,86 @@ function setIssueTone(element, { color, tint }) {
   element.style.setProperty("--issue-tint", tint);
 }
 
-function drawIssueMarker(context, point, label, color) {
+function drawIssueMarker(context, point, color) {
   context.beginPath();
-  context.moveTo(...point);
-  context.lineTo(...label);
-  context.strokeStyle = color;
-  context.lineWidth = 1.8;
-  context.stroke();
-  context.beginPath();
-  context.arc(...point, 4.8, 0, Math.PI * 2);
+  context.arc(...point, 6, 0, Math.PI * 2);
   context.fillStyle = color;
   context.fill();
   context.strokeStyle = "#ffffff";
+  context.lineWidth = 2;
   context.stroke();
 }
 
-function drawIssueOverlays(context, markers, color) {
+function renderIssueDiagram(context, layer, markers, routes, color, details, protectedSkin = false) {
   context.clearRect(0, 0, anatomyWidth, anatomyHeight);
-  const highlights = new Map(markers.filter(({ organ }) => organ).map(({ organ }) => [organ, "focus"]));
-  drawOrganHighlights(context, highlights, 1, color);
-}
+  const organs = markers.filter(({ organ }) => organ).map(({ organ }) => organ);
+  drawOrganHighlights(context, new Map(organs.map(organ => [organ, "focus"])), 1, protectedSkin ? sunscreenTone.color : color);
+  const labelMask = organLabelMask(organs);
+  const destinations = layer.querySelector(".route-destinations");
+  const cargo = layer.querySelector(".route-cargo");
+  destinations.replaceChildren();
+  cargo.replaceChildren();
 
-function placeIssueLabel(layer, text, [x, y], tone, className = "") {
-  const label = document.createElement("span");
-  label.className = className;
-  label.textContent = text;
-  setIssueTone(label, tone);
-  label.style.left = (x / anatomyWidth * 100) + "%";
-  label.style.top = (y / anatomyHeight * 100) + "%";
-  layer.append(label);
+  function explanationLabel(text, name, accessibleName) {
+    const label = createDiagramLabel(text, details.id, accessibleName);
+    label.addEventListener("click", () => {
+      const target = [...details.querySelectorAll("[data-issue-detail]")].find(item => item.dataset.issueDetail.split("และ").includes(name)) ?? details;
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "nearest" });
+    });
+    return label;
+  }
+
+  const arrowLabels = [];
+  context.save();
+  if (protectedSkin) context.globalAlpha = 0.34;
+  for (const { points, text, label: preferredPoint, dashed } of routes) {
+    drawAnatomyArrow(context, points, color, dashed);
+    if (!text) continue;
+    const entry = document.createElement("div");
+    entry.className = "cargo-label";
+    entry.style.setProperty("--cargo-color", color);
+    const [tipX, tipY] = points.at(-1);
+    const distance = ({ point: [x, y] }) => Math.hypot(x - tipX, y - tipY);
+    const destination = markers.reduce((nearest, marker) => distance(marker) < distance(nearest) ? marker : nearest);
+    const label = explanationLabel(text, destination.detailName ?? destination.name, text + " · ปลายทาง " + destination.name);
+    entry.append(label);
+    cargo.append(entry);
+    const route = { points, distances: measurePath(points) };
+    const pointsAlongArrow = Array.from({ length: 13 }, (_, index) => pointOnPath(route, index / 12));
+    arrowLabels.push({ label, entry, pointsAlongArrow, preferredPoint });
+  }
+  context.restore();
+
+  const organLabels = markers.map(({ name, detailName = name, point: [x, y], label: [labelX], markerColor = color }) => {
+    drawIssueMarker(context, [x, y], markerColor);
+    const label = explanationLabel(name, detailName);
+    label.style.setProperty("--route-x", 100 * x / anatomyWidth + "%");
+    label.style.setProperty("--route-y", 100 * y / anatomyHeight + "%");
+    label.style.setProperty("--destination-color", markerColor);
+    label.style.setProperty("--label-line", markerColor);
+    destinations.append(label);
+    return { label, x, y, side: labelX < x ? "left" : "right" };
+  });
+
+  const layout = () => {
+    const { width, height } = layer.getBoundingClientRect();
+    if (!width) return;
+    const scale = width / anatomyWidth;
+    const scalePoint = ({ x, y, bias = 0 }) => ({ x: x * scale, y: y * scale, bias });
+    const arrowPoints = arrowLabels.map(({ pointsAlongArrow }) => pointsAlongArrow.map(scalePoint));
+    const items = organLabels.map(({ label, x, y, side }) => ({ label, side, anchors: [scalePoint({ x, y })], avoid: arrowPoints.flat() }));
+    for (const [index, { label, entry, pointsAlongArrow, preferredPoint }] of arrowLabels.entries()) {
+      const [preferredX, preferredY] = preferredPoint ?? [pointsAlongArrow[6].x, pointsAlongArrow[6].y];
+      const anchors = pointsAlongArrow.slice(2, -2).map(({ x, y }) => scalePoint({ x, y, bias: Math.hypot(x - preferredX, y - preferredY) * 0.4 }));
+      items.push({ label, entry, anchors, avoid: arrowPoints.flatMap((points, other) => other === index ? [] : points) });
+    }
+    const markerBoxes = organLabels.map(scalePoint).map(({ x, y }) => ({ left: x - 9, right: x + 9, top: y - 9, bottom: y + 9 }));
+    layoutAnatomyLabels(items, { bounds: { left: 0, top: 0, right: width, bottom: height }, scale, labelMask, markers: markerBoxes });
+  };
+  issueLabelLayouts.set(layer, layout);
+  layout();
 }
 
 function createIssueRiskPath({ title, steps }, connected) {
@@ -616,6 +671,7 @@ function createIssueRiskPath({ title, steps }, connected) {
   flow.setAttribute("role", "list");
   for (const [name, detail] of steps) {
     const step = document.createElement("li");
+    step.dataset.issueDetail = name;
     const label = document.createElement("strong");
     label.textContent = name;
     const explanation = document.createElement("p");
@@ -629,22 +685,10 @@ function createIssueRiskPath({ title, steps }, connected) {
 
 function renderIssueRiskPath(path, tone, comparing = false) {
   const markers = path.parts.map(part => riskMarkers[part]);
-  issueRiskLabels.replaceChildren();
+  if (path.crystals) markers.push({ point: path.crystals[0], label: [324, 327], name: "ผลึกในไต", detailName: "ไต", markerColor: crystalTone.color });
   issueRiskCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + [path.title, ...markers.map(({ name }) => name)].join(" · "));
-  drawIssueOverlays(issueRiskContext, markers, tone.color);
-
-  for (const { points, text, label } of path.arrows ?? []) {
-    drawAnatomyArrow(issueRiskContext, points, tone.color, false, 3.8);
-    if (text) placeIssueLabel(issueRiskLabels, text, label, tone, "issue-arrow-label");
-  }
-  for (const { point, label, name } of markers) {
-    drawIssueMarker(issueRiskContext, point, label, tone.color);
-    placeIssueLabel(issueRiskLabels, name, label, tone);
-  }
+  renderIssueDiagram(issueRiskContext, issueRiskLabels, markers, path.arrows ?? [], tone.color, issueRiskPath);
   if (path.crystals) {
-    const label = [324, 327];
-    drawIssueMarker(issueRiskContext, path.crystals[0], label, crystalTone.color);
-    placeIssueLabel(issueRiskLabels, "ผลึกในไต", label, crystalTone);
     issueRiskContext.save();
     issueRiskContext.fillStyle = crystalTone.tint;
     issueRiskContext.strokeStyle = crystalTone.color;
@@ -714,21 +758,18 @@ function renderIssueFactor(id) {
   issueSummary.textContent = protectedSkin ? factor.protectedSummary : factor.summary;
   issueProtection.hidden = !showingSun;
   issueCanvas.setAttribute("aria-label", "แผนภาพอวัยวะ " + factor.title);
-  issueLabels.replaceChildren();
   issueSteps.replaceChildren();
 
-  drawIssueOverlays(issueContext, factor.markers, protectedSkin ? sunscreenTone.color : factor.color);
-  issueContext.save();
-  if (protectedSkin) issueContext.globalAlpha = 0.34;
-  for (const { points, dashed } of factor.routes) drawAnatomyArrow(issueContext, points, factor.color, dashed, 4.2);
-  issueContext.restore();
-
-  for (const { organ, name = organsById.get(organ)?.name, point, label, detail } of factor.markers) {
-    const tone = protectedSkin && organ === "skin" ? sunscreenTone : factor;
-    drawIssueMarker(issueContext, point, label, tone.color);
-    placeIssueLabel(issueLabels, name, label, tone);
+  const markers = factor.markers.map(marker => ({
+    ...marker,
+    name: marker.name ?? organsById.get(marker.organ).name,
+    markerColor: protectedSkin ? sunscreenTone.color : factor.color,
+  }));
+  renderIssueDiagram(issueContext, issueLabels, markers, factor.routes, factor.color, issueSteps, protectedSkin);
+  for (const { name, detail } of markers) {
     if (!detail) continue;
     const item = document.createElement("div");
+    item.dataset.issueDetail = name;
     const term = document.createElement("dt");
     const description = document.createElement("dd");
     term.textContent = name;

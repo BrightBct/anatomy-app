@@ -76,6 +76,87 @@ function organLabelMask(ids) {
   };
 }
 
+function measurePath(points) {
+  const distances = [0];
+  for (let index = 1; index < points.length; index += 1) {
+    const [x, y] = points[index];
+    const [previousX, previousY] = points[index - 1];
+    distances.push(distances[index - 1] + Math.hypot(x - previousX, y - previousY));
+  }
+  return distances;
+}
+
+function pointOnPath({ points, distances }, progress) {
+  const distance = distances.at(-1) * progress;
+  let segment = 1;
+  while (segment < points.length - 1 && distances[segment] < distance) segment += 1;
+  const ratio = (distance - distances[segment - 1]) / (distances[segment] - distances[segment - 1]);
+  const [fromX, fromY] = points[segment - 1];
+  const [toX, toY] = points[segment];
+  return { x: fromX + (toX - fromX) * ratio, y: fromY + (toY - fromY) * ratio, segment };
+}
+
+function createDiagramLabel(text, controls, accessibleName) {
+  const label = document.createElement("button");
+  label.type = "button";
+  label.className = "route-label";
+  label.textContent = text;
+  label.setAttribute("aria-controls", controls);
+  if (accessibleName) label.setAttribute("aria-label", accessibleName);
+  return label;
+}
+
+const labelDirections = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
+const labelGaps = [6, 16, 30, 48, 70, 102, 147, 210];
+
+function layoutAnatomyLabels(items, { bounds, scale, labelMask, markers }) {
+  // Measure all labels before writing positions so the layout doesn't need to reflow for each label.
+  const sizes = items.map(({ label }) => [label.offsetWidth / 2, label.offsetHeight / 2]);
+  const reserved = [...markers];
+  const meets = (box, other) => box.left < other.right + 3 && box.right > other.left - 3
+    && box.top < other.bottom + 3 && box.bottom > other.top - 3;
+  const fit = (value, min, max) => min <= max ? Math.max(min, Math.min(max, value)) : (min + max) / 2;
+
+  for (const [index, { label, entry, anchors, side, avoid }] of items.entries()) {
+    const [halfWidth, halfHeight] = sizes[index];
+    if (!halfWidth || !halfHeight) continue;
+    let best;
+    const consider = (anchor, dx, dy, sideBias = 0) => {
+      const x = fit(anchor.x + dx, bounds.left + halfWidth + 7, bounds.right - halfWidth - 7);
+      const y = fit(anchor.y + dy, bounds.top + halfHeight + 7, bounds.bottom - halfHeight - 7);
+      const box = { left: x - halfWidth, right: x + halfWidth, top: y - halfHeight, bottom: y + halfHeight };
+      const covered = labelMask(box, scale);
+      const collision = reserved.some((other) => meets(box, other));
+      const crossed = avoid.some((point) => point.x > box.left && point.x < box.right && point.y > box.top && point.y < box.bottom);
+      const cost = Math.hypot(x - anchor.x, y - anchor.y) + anchor.bias + sideBias
+        + (covered ? 5000 + covered : 0) + (collision ? 2000 : 0) + (crossed ? 30 : 0);
+      if (!best || cost < best.cost) best = { anchor, x, y, box, cost };
+    };
+    for (const anchor of anchors) {
+      if (entry) consider(anchor, 0, 0);
+      for (const gap of labelGaps) {
+        for (const [horizontal, vertical] of labelDirections) {
+          const wrongSide = side && horizontal !== 0 && horizontal !== (side === "left" ? -1 : 1);
+          consider(anchor, horizontal * (halfWidth + gap), vertical * (halfHeight + gap), wrongSide ? 12 : 0);
+        }
+      }
+    }
+    reserved.push(best.box);
+    const dx = best.x - best.anchor.x;
+    const dy = best.y - best.anchor.y;
+    const length = Math.hypot(dx, dy);
+    const distanceToEdge = Math.min(halfWidth / Math.abs(dx), halfHeight / Math.abs(dy), 1) * length;
+    if (entry) {
+      entry.style.left = best.anchor.x + "px";
+      entry.style.top = best.anchor.y + "px";
+    }
+    label.style.setProperty("--label-dx", dx + "px");
+    label.style.setProperty("--label-dy", dy + "px");
+    label.style.setProperty("--label-leader", Math.max(0, length - distanceToEdge) + "px");
+    label.style.setProperty("--label-angle", Math.atan2(dy, dx) + "rad");
+  }
+}
+
 function drawOrganHighlights(ctx, roleMap, progress, outlineColor) {
   ctx.save();
   for (const [id, role] of roleMap) {
