@@ -237,6 +237,8 @@ a { color: inherit; }
 .habit-controls { grid-area: controls; }
 .habit-controls h3, .habit-copy .factor-examples dt { color: var(--issue-accent); }
 .habit-controls button { min-height: 44px; }
+.habit-controls #habit-food-examples { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--issue-tint); color: var(--ink); }
+#habit-food-examples strong { color: var(--issue-accent); }
 .habit-figure { grid-area: diagram; }
 .habit-copy { grid-area: details; min-width: 0; }
 .habit-copy #habit-stage-summary { padding: 10px 12px; border-radius: 8px; background: var(--issue-tint); color: var(--ink); }
@@ -245,6 +247,7 @@ a { color: inherit; }
 .habit-guidance h3, .habit-guidance strong { color: var(--green); }
 .habit-guidance .habit-start { padding: 8px 10px; border-radius: 8px; background: #edf4eb; }
 .habit-copy .habit-source { margin-top: 8px; font-size: .8rem; }
+#habit-body-sources { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 @media (max-width: 700px) {
   .issue-result, .habit-lesson { grid-template-columns: minmax(0, 1fr); }
   .habit-lesson { grid-template-areas: "controls" "diagram" "details"; grid-template-rows: auto; }

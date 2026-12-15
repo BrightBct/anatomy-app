@@ -5,27 +5,56 @@ const habitBlood = { ...riskMarkers.blood, point: intestineToBlood.at(-1) };
 
 const healthyHabits = {
   food: {
-    color: "#23664b", tint: "#e5f2e9", title: "เมื่อเรากินอาหาร",
+    color: "#23664b", tint: "#e5f2e9", title: "ร่างกายใช้สารอาหารอย่างไร",
     stages: [
       {
-        label: "เคี้ยวและกลืน",
-        summary: "การเคี้ยวทำให้อาหารเป็นชิ้นเล็กลง ก่อนกลืนผ่านหลอดอาหารไปยังกระเพาะ",
+        label: "คาร์โบไฮเดรต",
+        foods: "ข้าวกล้อง ข้าวโอ๊ต ข้าวโพด และมันเทศ",
+        summary: "คาร์โบไฮเดรตที่ย่อยได้ให้กลูโคส ซึ่งเป็นแหล่งพลังงานสำคัญของสมองและกล้ามเนื้อ",
         markers: [
-          { ...habitMouth, detail: "ฟันบดอาหาร น้ำลายทำให้อาหารชุ่มและเริ่มย่อยแป้ง" },
-          { ...riskMarkers.stomach, detail: "กระเพาะคลุกอาหารกับกรดและน้ำย่อย แล้วค่อย ๆ ส่งต่อไปยังลำไส้เล็ก" },
+          { ...riskMarkers.blood, detail: "เลือดพากลูโคสจากอาหารไปยังเซลล์ทั่วร่างกาย" },
+          { ...riskMarkers.brain, detail: "สมองใช้กลูโคสเป็นแหล่งพลังงานหลักในภาวะปกติ" },
         ],
-        routes: [{ points: swallowedPath.slice(0, 5), text: "อาหาร" }],
-        source: digestionSource,
+        routes: [{ points: [[97, 252], [110, 209], [155, 152], [180, 109], [200, 64]], text: "กลูโคส" }],
+        source: ["คาร์โบไฮเดรต · MedlinePlus", "https://medlineplus.gov/carbohydrates.html"],
       },
       {
-        label: "ดูดซึมสารอาหาร",
-        summary: "ลำไส้เล็กดูดซึมสารอาหารที่ย่อยแล้ว เช่น กลูโคสและกรดอะมิโน เข้าสู่เลือด",
+        label: "โปรตีน",
+        foods: "ปลา ไข่ เต้าหู้ และถั่วแดง",
+        summary: "ร่างกายใช้กรดอะมิโนจากโปรตีนเพื่อสร้างและซ่อมแซมเนื้อเยื่อ รวมถึงกล้ามเนื้อ",
         markers: [
-          { ...riskMarkers.intestine, detail: "สารอาหารที่ย่อยจนเล็กพอผ่านผนังลำไส้เข้าสู่ระบบลำเลียงของร่างกาย" },
-          { ...habitBlood, detail: "เลือดลำเลียงกลูโคสและกรดอะมิโนไปให้เซลล์ใช้เป็นพลังงานและสร้างหรือซ่อมแซมส่วนต่าง ๆ" },
+          { ...riskMarkers.blood, detail: "กรดอะมิโนที่ได้จากโปรตีนถูกลำเลียงในเลือดไปยังเซลล์" },
+          { ...riskMarkers.legMuscle, detail: "เซลล์กล้ามเนื้อใช้กรดอะมิโนเป็นวัตถุดิบในการสร้างและซ่อมแซมโปรตีน" },
         ],
-        routes: [{ points: intestineToBlood, text: "กลูโคสและกรดอะมิโน" }],
-        source: digestionSource,
+        routes: [{ points: bloodToLegMuscle, text: "กรดอะมิโน" }],
+        source: ["โปรตีนในอาหาร · MedlinePlus", "https://medlineplus.gov/ency/article/002467.htm"],
+      },
+      {
+        label: "ไขมันไม่อิ่มตัว",
+        foods: "ปลาทู อะโวคาโด ถั่วลิสง และน้ำมันถั่วเหลือง",
+        summary: "ไขมันจากอาหารให้พลังงาน และช่วยให้ร่างกายดูดซึมวิตามินที่ละลายในไขมัน",
+        markers: [{ ...riskMarkers.intestine, detail: "เมื่อมีไขมันในมื้ออาหาร ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K ได้ง่ายขึ้น" }],
+        source: ["ไขมันในอาหาร · MedlinePlus", "https://medlineplus.gov/ency/patientinstructions/000104.htm"],
+      },
+      {
+        label: "ใยอาหาร",
+        foods: "แอปเปิลทั้งเปลือก ส้ม บรอกโคลี และถั่วเขียว",
+        summary: "ใยอาหารจากพืชช่วยให้อุจจาระนิ่มและขับถ่ายง่ายขึ้น โดยเฉพาะเมื่อดื่มน้ำเพียงพอ",
+        markers: [{ organ: "colon", name: "ลำไส้ใหญ่", point: [261, 373], label: [326, 370], detail: "ใยอาหารบางชนิดช่วยเพิ่มปริมาตรอุจจาระ ทำให้ลำไส้ใหญ่เคลื่อนอุจจาระได้ง่ายขึ้น" }],
+        source: ["ใยอาหารและการขับถ่าย · NIDDK", "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition"],
+      },
+      {
+        label: "วิตามินและแร่ธาตุ",
+        foods: "แครอตและฟักทองให้สารตั้งต้นของวิตามินเอ ส่วนแคลเซียมพบในนมและนมถั่วเหลืองเสริมแคลเซียม",
+        summary: "วิตามินและแร่ธาตุทำหน้าที่ต่างกัน เช่น วิตามินเอช่วยเรื่องการมองเห็น และแคลเซียมช่วยให้กระดูกแข็งแรง",
+        markers: [
+          { ...riskMarkers.eyes, detailName: "ดวงตา", detail: "วิตามินเอช่วยให้จอประสาทตาทำงานตามปกติ รวมถึงการมองในที่แสงน้อย" },
+          { ...riskMarkers.bone, detail: "แคลเซียมเป็นแร่ธาตุที่ใช้สร้างและรักษาความแข็งแรงของกระดูกและฟัน" },
+        ],
+        sources: [
+          ["วิตามินเอ · NIH", "https://ods.od.nih.gov/factsheets/VitaminA-Consumer/"],
+          ["แคลเซียม · NIH", "https://ods.od.nih.gov/factsheets/Calcium-Consumer/"],
+        ],
       },
     ],
   },
@@ -107,6 +136,7 @@ const habitAction = document.querySelector("#habit-action");
 const habitButtons = [...document.querySelectorAll("[data-habit]")];
 const habitGuidance = [...document.querySelectorAll("[data-habit-guidance]")];
 const habitSteps = document.querySelector("#habit-steps");
+const habitFoodExamples = document.querySelector("#habit-food-examples");
 const habitSummary = document.querySelector("#habit-stage-summary");
 const habitDetails = document.querySelector("#habit-organ-details");
 const habitBodySources = document.querySelector("#habit-body-sources");
@@ -115,16 +145,20 @@ const habitDiagramContext = anatomyContext(document.querySelector("#habit-anatom
 issueResize.observe(habitLabels);
 
 function renderHabitStage(habit, stage) {
+  habitFoodExamples.hidden = !stage.foods;
+  habitFoodExamples.querySelector("span").textContent = stage.foods ?? "";
   habitSummary.textContent = stage.summary;
   const names = stage.markers.map(({ name }) => name).join(" และ");
   habitDiagramContext.canvas.setAttribute("aria-label", habit.title + " · " + stage.label + " · " + names);
   renderIssueSteps(habitDetails, stage.markers);
   renderIssueDiagram(habitDiagramContext, habitLabels, stage.markers, stage.routes ?? [], habit.color, habitDetails);
 
-  const link = document.createElement("a");
-  link.textContent = stage.source[0] + " ↗";
-  link.href = stage.source[1];
-  habitBodySources.replaceChildren(link);
+  habitBodySources.replaceChildren(...(stage.sources ?? [stage.source]).map(([label, url]) => {
+    const link = document.createElement("a");
+    link.textContent = label + " ↗";
+    link.href = url;
+    return link;
+  }));
 }
 
 function showHealthyHabit(id) {
