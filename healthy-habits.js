@@ -9,6 +9,7 @@ const healthyHabits = {
     stages: [
       {
         label: "คาร์โบไฮเดรตที่ย่อยได้", effect: "ให้พลังงานแก่สมอง", unit: "กรัม", kcalPerGram: 4,
+        sampleAmount: 50,
         summary: "คาร์โบไฮเดรตที่ย่อยได้ให้กลูโคส ซึ่งเป็นแหล่งพลังงานสำคัญของสมองและกล้ามเนื้อ",
         markers: [
           { ...riskMarkers.blood, detail: "เลือดพากลูโคสจากอาหารไปยังเซลล์ทั่วร่างกาย" },
@@ -19,6 +20,7 @@ const healthyHabits = {
       },
       {
         label: "โปรตีน", effect: "สร้างและซ่อมแซมกล้ามเนื้อ", unit: "กรัม", kcalPerGram: 4,
+        sampleAmount: 20,
         summary: "ร่างกายใช้กรดอะมิโนจากโปรตีนเพื่อสร้างและซ่อมแซมเนื้อเยื่อ รวมถึงกล้ามเนื้อ",
         markers: [
           { ...riskMarkers.blood, detail: "กรดอะมิโนที่ได้จากโปรตีนถูกลำเลียงในเลือดไปยังเซลล์" },
@@ -29,24 +31,28 @@ const healthyHabits = {
       },
       {
         label: "ไขมัน", effect: "ช่วยลำไส้ดูดซึมวิตามิน", unit: "กรัม", kcalPerGram: 9,
+        sampleAmount: 10,
         summary: "ร่างกายใช้ไขมันเป็นแหล่งพลังงาน ไขมันในมื้ออาหารยังช่วยให้ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K",
         markers: [{ ...riskMarkers.intestine, detail: "เมื่อมีไขมันในมื้ออาหาร ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K ได้ง่ายขึ้น" }],
         source: ["ไขมันในอาหาร · MedlinePlus", "https://medlineplus.gov/ency/patientinstructions/000104.htm"],
       },
       {
         label: "ใยอาหาร", effect: "ช่วยให้ขับถ่ายง่ายขึ้น", unit: "กรัม", dailyValue: 28,
+        sampleAmount: 7,
         summary: "ใยอาหารจากพืชช่วยให้อุจจาระนิ่มและขับถ่ายง่ายขึ้น โดยเฉพาะเมื่อดื่มน้ำเพียงพอ",
         markers: [{ organ: "colon", name: "ลำไส้ใหญ่", point: [261, 373], label: [326, 370], detail: "ใยอาหารบางชนิดช่วยเพิ่มปริมาตรอุจจาระ ทำให้ลำไส้ใหญ่เคลื่อนอุจจาระได้ง่ายขึ้น" }],
         source: ["ใยอาหารและการขับถ่าย · NIDDK", "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition"],
       },
       {
         label: "วิตามินเอ", effect: "ช่วยให้มองเห็นในที่แสงน้อย", unit: "ไมโครกรัม RAE", dailyValue: 900,
+        sampleAmount: 225,
         summary: "วิตามินเอช่วยให้จอประสาทตาทำงานและมองเห็นในที่แสงน้อย",
         markers: [{ ...riskMarkers.eyes, detailName: "ดวงตา", detail: "จอประสาทตาใช้สารที่สร้างจากวิตามินเอในการรับแสง" }],
         source: ["วิตามินเอ · NIH", "https://ods.od.nih.gov/factsheets/VitaminA-Consumer/"],
       },
       {
         label: "แคลเซียม", effect: "เป็นส่วนประกอบของกระดูกและฟัน", unit: "มก.", dailyValue: 1300,
+        sampleAmount: 325,
         summary: "ร่างกายใช้แคลเซียมเป็นส่วนประกอบของกระดูกและฟัน",
         markers: [{ ...riskMarkers.bone, detail: "กระดูกสะสมแคลเซียมไว้ในโครงสร้าง ทำให้กระดูกแข็งแรง" }],
         source: ["แคลเซียม · NIH", "https://ods.od.nih.gov/factsheets/Calcium-Consumer/"],
@@ -152,7 +158,7 @@ const mealInputs = healthyHabits.food.stages.map(stage => {
   input.min = "0";
   input.step = "0.01";
   input.inputMode = "decimal";
-  input.placeholder = "0";
+  input.defaultValue = String(stage.sampleAmount);
   label.append(input);
   document.querySelector("#meal-fields").append(label);
   return input;
