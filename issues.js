@@ -631,9 +631,10 @@ function renderIssueDiagram(context, layer, markers, routes, color, details, pro
   }
   context.restore();
 
-  const organLabels = markers.map(({ name, detailName = name, point: [x, y], label: [labelX], markerColor = color }) => {
+  const organLabels = markers.map(({ name, detailName = name, point: [x, y], label: [labelX], markerColor = color, onSelect }) => {
     drawIssueMarker(context, [x, y], markerColor);
-    const label = explanationLabel(name, detailName);
+    const label = onSelect ? createDiagramLabel(name, details.id) : explanationLabel(name, detailName);
+    if (onSelect) label.addEventListener("click", onSelect);
     label.style.setProperty("--route-x", 100 * x / anatomyWidth + "%");
     label.style.setProperty("--route-y", 100 * y / anatomyHeight + "%");
     label.style.setProperty("--destination-color", markerColor);

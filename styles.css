@@ -263,7 +263,10 @@ a { color: inherit; }
 .daily-finding[data-attention="true"] span { color: #87450d; }
 .daily-finding[aria-pressed="true"] { background: #eef6ef; box-shadow: inset 0 0 0 2px var(--green); }
 #daily-method { margin-top: 14px; }
-#daily-method summary { color: var(--green); font-weight: 650; cursor: pointer; }
+#meal-choices[open] summary { margin-bottom: 8px; }
+#habit-labels .route-label[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+#daily-calculations dd { overflow-wrap: anywhere; }
+#meal-choices summary, #daily-method summary { color: var(--green); font-weight: 650; cursor: pointer; }
 .habit-lesson[data-habit-view="food"] { grid-template-areas: "controls controls" "findings findings" "diagram details"; grid-template-rows: auto; }
 @media (max-width: 960px) {
   #meal-form .daily-intake-fields .daily-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }

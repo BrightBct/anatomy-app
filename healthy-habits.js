@@ -184,7 +184,9 @@ const dailyReferences = new Map(dailyNutrientGroups.flatMap(group => group.nutri
 const dailyFigure = habitLesson.querySelector(".habit-figure");
 const dailyCopy = habitLesson.querySelector(".habit-copy");
 let patternResults = [];
-let activePattern = 0;
+let activePattern = null;
+let overviewMarkers = [];
+const diagramHitContext = document.createElement("canvas").getContext("2d");
 
 function assessPattern(stage, amount, profile, macroEnergy) {
   const quantity = mealFormat.format(amount) + " " + stage.unit + "/วัน";
@@ -226,6 +228,49 @@ function assessPattern(stage, amount, profile, macroEnergy) {
   return result("ถึงค่าอ้างอิง", reference, stage.summary);
 }
 
+function renderDailyCalculations(stages, amounts, profile, energy) {
+  const fmt = value => mealFormat.format(value);
+  const sex = profile.sex === "male" ? "ชาย" : "หญิง";
+  const band = profile.age < 51 ? "19–50 ปี" : profile.age < 71 ? "51–70 ปี" : "71 ปีขึ้นไป";
+  const macros = stages.filter(stage => stage.kcalPerGram);
+  const energyTerms = macros.map(stage => fmt(amounts[stages.indexOf(stage)]) + " × " + stage.kcalPerGram);
+  const rows = stages.map((stage, index) => {
+    const amount = amounts[index];
+    const entered = Number.isFinite(amount);
+    const unit = stage.unit + "/วัน";
+    const intake = entered ? "ที่กรอก " + fmt(amount) + " " + unit : "ยังไม่ได้กรอกปริมาณที่กิน";
+    if (stage.key === "fat") {
+      let detail = "ช่วงอ้างอิงของผู้ใหญ่คือ 20–35% ของพลังงาน ";
+      if (energy > 0) {
+        detail += "พลังงานจากคาร์โบไฮเดรต โปรตีน และไขมันที่กรอก = " + energyTerms.join(" + ") +
+          " = " + fmt(energy) + " kcal/วัน เมื่อเทียบกับพลังงานนี้ ช่วงไขมัน = " + fmt(energy) +
+          " × (20–35%) ÷ 9 ≈ " + fmt(energy * .2 / 9) + "–" + fmt(energy * .35 / 9) +
+          " กรัม/วัน · " + intake + " คิดเป็น " + fmt(amount * 9 / energy * 100) + "%";
+      } else {
+        detail += intake + " · การแปลงเป็นกรัมต้องกรอกสารอาหารหลักทั้งสามชนิดและมีพลังงานรวมมากกว่าศูนย์";
+      }
+      return { name: stage.label, detail };
+    }
+    const ref = dailyReferences.get(stage.label);
+    const target = dailyNutrientAmount(ref, profile);
+    let rule = "จากตารางผู้ใหญ่";
+    if (stage.key === "protein") rule = "น้ำหนัก " + fmt(profile.weight) + " กก. × 0.8 กรัม/กก./วัน";
+    if (stage.key === "fiber" || stage.key === "calcium") rule = "จากตารางสำหรับ" + sex + "อายุ " + band;
+    if (stage.key === "vitaminA") rule = "จากตารางสำหรับ" + sex + "วัยผู้ใหญ่";
+    let detail = rule + " = " + fmt(target) + " " + unit + " (" + ref.type + ") · " + intake;
+    if (stage.key === "sodium") detail += " · WHO แนะนำให้กินต่ำกว่า 2,000 มก./วัน";
+    if (stage.key === "calcium") detail += " · ขีดจำกัดสูงสุดตามวัย " + fmt(profile.age < 51 ? 2500 : 2000) + " มก./วัน";
+    if (stage.key === "vitaminA") detail += " · ขีดจำกัด 3,000 ไมโครกรัม RAE/วัน ใช้เฉพาะวิตามินเอสำเร็จรูป";
+    if (entered && energy > 0 && stage.kcalPerGram) {
+      const range = stage.key === "carbs" ? "45–65%" : "10–35%";
+      detail += " · สัดส่วนพลังงาน = " + fmt(amount) + " × " + stage.kcalPerGram + " ÷ " +
+        fmt(energy) + " × 100 ≈ " + fmt(amount * stage.kcalPerGram / energy * 100) + "% (ช่วงอ้างอิง " + range + ")";
+    }
+    return { name: stage.label, detail };
+  });
+  renderIssueSteps(document.querySelector("#daily-calculations"), rows);
+}
+
 function readPattern() {
   const fields = mealForm.elements;
   const profile = { age: fields.age.valueAsNumber, sex: fields.sex.value, weight: fields.weight.valueAsNumber };
@@ -236,16 +281,72 @@ function readPattern() {
   patternResults = stages.flatMap((stage, i) => Number.isFinite(amounts[i])
     ? [assessPattern(stage, amounts[i], profile, energy)] : []);
   patternResults.sort((a, b) => Number(b.attention) - Number(a.attention));
-  activePattern = 0;
+  activePattern = null;
+  renderDailyCalculations(stages, amounts, profile, energy);
   document.querySelector("#daily-profile").textContent = (profile.sex === "male" ? "ชาย" : "หญิง") +
-    " อายุ " + profile.age + " ปี น้ำหนัก " + profile.weight + " กก. · เลือกผลเพื่อดูอวัยวะที่เกี่ยวข้อง";
+    " อายุ " + profile.age + " ปี น้ำหนัก " + profile.weight + " กก.";
 }
+
+function renderPatternOverview() {
+  const groups = new Map();
+  const findings = patternResults.filter(row => row.attention);
+  for (const row of findings) {
+    // Blood transports nutrients to these destinations. Sodium directly involves both vessels and heart.
+    const markers = row.organ ? [row.organ] : row.stage.markers.filter(marker => marker.name !== riskMarkers.blood.name);
+    for (const marker of markers) {
+      if (!groups.has(marker.organ)) groups.set(marker.organ, { marker, rows: [] });
+      groups.get(marker.organ).rows.push(row);
+    }
+  }
+  habitDetails.replaceChildren();
+  habitBodySources.replaceChildren();
+  document.querySelector("#daily-reference").textContent = "";
+  const missing = healthyHabits.food.stages.length - patternResults.length;
+  habitSummary.textContent = (findings.length
+    ? "มีสารอาหารที่ควรดูเพิ่มเติม " + findings.length + " รายการ ได้แก่ " + findings.map(row => row.stage.label).join(" • ") +
+      " แตะอวัยวะหรือป้ายชื่อบนภาพเพื่อดูผลที่อาจเกิดขึ้นหากกินแบบนี้เป็นประจำ"
+    : "จากรายการที่ประเมินได้ ยังไม่พบประเด็นที่ต้องเน้นบนภาพ") +
+    (missing ? " · ยังไม่ได้กรอก " + missing + " รายการ" : "") +
+    (patternResults.some(row => row.status === "ยังเทียบสัดส่วนไม่ได้") ? " · ยังเทียบสัดส่วนไขมันไม่ได้" : "");
+  function explain({ marker, rows }) {
+    const labels = habitLabels.querySelectorAll(".route-destinations button");
+    for (const label of labels) label.setAttribute("aria-pressed", String(label.textContent === marker.name));
+    renderIssueSteps(habitDetails, rows.map(row => ({
+      name: marker.name + " · " + row.stage.label,
+      detail: row.status + " · " + row.reference + " — " + row.effect +
+        (row.stage.key === "sodium" ? " " + marker.detail : ""),
+    })));
+    renderHabitSources(rows.map(row => row.stage.source));
+    habitDetails.tabIndex = -1;
+    habitDetails.focus({ preventScroll: true });
+    habitDetails.scrollIntoView({ block: "nearest" });
+  }
+  overviewMarkers = [...groups.values()].map(group => ({ ...group.marker, onSelect: () => explain(group) }));
+  habitDiagramContext.canvas.setAttribute("aria-label", "ภาพรวมอวัยวะที่เกี่ยวข้อง " + overviewMarkers.map(marker => marker.name).join(" "));
+  renderIssueDiagram(habitDiagramContext, habitLabels, overviewMarkers, [], healthyHabits.food.color, habitDetails);
+  for (const label of habitLabels.querySelectorAll(".route-destinations button")) label.setAttribute("aria-pressed", "false");
+}
+
+dailyFigure.querySelector(".issue-diagram").addEventListener("click", event => {
+  if (!overviewMarkers.length || event.target.closest("button")) return;
+  const rect = habitDiagramContext.canvas.getBoundingClientRect();
+  const x = (event.clientX - rect.left) * anatomyWidth / rect.width;
+  const y = (event.clientY - rect.top) * anatomyHeight / rect.height;
+  const marker = overviewMarkers.find(({ organ, point }) => {
+    const { path, width } = highlightPaths.get(organ);
+    diagramHitContext.lineWidth = (width ?? 0) + 5;
+    return Math.hypot(x - point[0], y - point[1]) <= 8 ||
+      (!width && diagramHitContext.isPointInPath(path, x, y)) || diagramHitContext.isPointInStroke(path, x, y);
+  });
+  marker?.onSelect();
+});
 
 function renderPattern() {
   const ready = patternResults.length > 0;
   mealResults.hidden = dailyFigure.hidden = dailyCopy.hidden = !ready;
   const group = document.querySelector("#meal-breakdown");
   group.replaceChildren();
+  overviewMarkers = [];
   if (!ready) return;
   const buttons = patternResults.map((row, index) => {
     const button = document.createElement("button");
@@ -261,9 +362,19 @@ function renderPattern() {
     button.addEventListener("click", () => select(index));
     return button;
   });
+  const overview = document.createElement("button");
+  overview.type = "button";
+  overview.className = "daily-finding";
+  overview.textContent = "ภาพรวมทุกอวัยวะ";
+  overview.addEventListener("click", () => select(null));
   function select(index) {
     activePattern = index;
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    overview.setAttribute("aria-pressed", String(index === null));
+    if (index === null) {
+      renderPatternOverview();
+      return;
+    }
     const { stage, effect, status, organ, reference } = patternResults[index];
     document.querySelector("#daily-reference").textContent = reference;
     const selectedStage = { ...stage, summary: stage.label + " · " + status + " — " + effect };
@@ -273,7 +384,7 @@ function renderPattern() {
     }
     renderHabitStage(healthyHabits.food, selectedStage);
   }
-  group.append(...buttons);
+  group.append(overview, ...buttons);
   select(activePattern);
 }
 
@@ -285,6 +396,7 @@ mealForm.addEventListener("input", () => {
 mealForm.addEventListener("submit", event => {
   event.preventDefault();
   readPattern();
+  document.querySelector("#meal-choices").open = false;
   renderPattern();
   mealMessage.textContent = patternResults.length ? "" : "กรอกปริมาณสารอาหารอย่างน้อยหนึ่งช่อง";
   if (patternResults.length) document.querySelector("#meal-result-title").focus();
@@ -292,13 +404,18 @@ mealForm.addEventListener("submit", event => {
 });
 
 function renderHabitStage(habit, stage) {
+  overviewMarkers = [];
   habitSummary.textContent = stage.summary;
   const names = stage.markers.map(({ name }) => name).join(" และ");
   habitDiagramContext.canvas.setAttribute("aria-label", habit.title + " · " + stage.label + " · " + names);
   renderIssueSteps(habitDetails, stage.markers);
   renderIssueDiagram(habitDiagramContext, habitLabels, stage.markers, stage.routes ?? [], habit.color, habitDetails);
 
-  habitBodySources.replaceChildren(...(stage.sources ?? [stage.source]).map(([label, url]) => {
+  renderHabitSources(stage.sources ?? [stage.source]);
+}
+
+function renderHabitSources(sources) {
+  habitBodySources.replaceChildren(...sources.map(([label, url]) => {
     const link = document.createElement("a");
     link.textContent = label + " ↗";
     link.href = url;

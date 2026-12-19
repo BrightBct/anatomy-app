@@ -8,11 +8,11 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=35525641de">
+  <link rel="stylesheet" href="./styles.css?v=1589f926b9">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
-  <script src="./issues.js?v=c1be1bb6ca" defer></script>
-  <script src="./healthy-habits.js?v=796d378c3c" defer></script>
+  <script src="./issues.js?v=d1c9e3d3ef" defer></script>
+  <script src="./healthy-habits.js?v=3d68a84b5c" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -295,7 +295,9 @@
         <section id="meal-results" hidden>
           <h3 id="meal-result-title" tabindex="-1">ถ้ากินแบบนี้เป็นประจำ</h3>
           <p id="daily-profile"></p>
-          <div id="meal-breakdown" role="group" aria-label="เลือกผลที่ต้องการดูบนร่างกาย"></div>
+          <details id="meal-choices"><summary>ดูผลแยกตามสารอาหาร</summary>
+            <div id="meal-breakdown" role="group" aria-label="เลือกผลที่ต้องการดูบนร่างกาย"></div>
+          </details>
         </section>
         <figure class="issue-figure habit-figure">
           <div class="issue-diagram">
@@ -313,8 +315,9 @@
           <p id="daily-reference" class="impact-muted" hidden></p>
           <dl id="habit-organ-details" class="factor-examples"></dl>
           <p id="habit-body-sources" class="impact-muted habit-source"></p>
-          <details id="daily-method" hidden><summary>เกณฑ์ที่ใช้เปรียบเทียบ</summary>
-            <p>เทียบปริมาณเฉลี่ยกับเกณฑ์ผู้ใหญ่ตามอายุและเพศ โปรตีนใช้ค่าน้ำหนักตัวด้วย ค่าอ้างอิงเป็นแนวทางสำหรับคนสุขภาพดี ผลจริงขึ้นกับอาหารทั้งวัน การดูดซึม และสุขภาพของแต่ละคน</p>
+          <details id="daily-method" hidden><summary>ปริมาณที่ควรได้รับต่อวันและวิธีคำนวณ</summary>
+            <dl id="daily-calculations" class="factor-examples"></dl>
+            <p>RDA คือปริมาณที่แนะนำสำหรับคนสุขภาพดีส่วนใหญ่ ส่วน AI คือปริมาณที่คาดว่าเพียงพอ การกินต่ำกว่าค่าอ้างอิงเพียงอย่างเดียวยังบอกไม่ได้ว่าขาดสารอาหาร</p>
             <p>ไขมันคิดเป็นสัดส่วนพลังงานโดยประมาณจากคาร์โบไฮเดรต โปรตีน และไขมันที่กรอกครบทั้งสามช่อง โซเดียมเทียบกับคำแนะนำของ WHO <a href="./summary.html#sources">ตารางอ้างอิงสารอาหาร ↗</a></p>
           </details>
           <section class="habit-guidance" data-habit-guidance="movement" hidden>
