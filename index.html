@@ -8,7 +8,7 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=1e2c1d3de8">
+  <link rel="stylesheet" href="./styles.css?v=09685a5f5a">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
   <script src="./issues.js?v=d1c9e3d3ef" defer></script>
@@ -16,7 +16,7 @@
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
-  <script src="./walkthrough.js?v=c904f6781b" defer></script>
+  <script src="./walkthrough.js?v=c528c5497c" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -39,10 +39,11 @@
     </section>
 
     <nav id="lesson-navigation" class="lesson-navigation" aria-label="เลือกหัวข้อบทเรียน">
-      <a href="#journey" data-lesson="journey" aria-current="true">ร่างกายจัดการอาหารยังไง</a>
-      <a href="#food-effects" data-lesson="food-effects">อาหารส่งผลต่อร่างกายยังไง</a>
-      <a href="#issues" data-lesson="risks">ปัจจัยเสี่ยงและผลกระทบ</a>
-      <a href="#healthy-habits" data-lesson="healthy-habits">วิธีทำให้ร่างกายแข็งแรง</a>
+      <a href="#journey" data-lesson="journey" aria-current="true"><span class="lesson-full">ร่างกายจัดการอาหารยังไง</span><span class="lesson-short">ย่อยอาหาร</span></a>
+      <a href="#food-effects" data-lesson="food-effects"><span class="lesson-full">อาหารส่งผลต่อร่างกายยังไง</span><span class="lesson-short">โภชนาการ</span></a>
+      <a href="#issues" data-lesson="risks"><span class="lesson-full">ปัจจัยเสี่ยงและผลกระทบ</span><span class="lesson-short">ปัจจัยเสี่ยง</span></a>
+      <a href="#healthy-habits" data-lesson="healthy-habits"><span class="lesson-full">วิธีทำให้ร่างกายแข็งแรง</span><span class="lesson-short">ดูแลร่างกาย</span></a>
+      <a class="mobile-only" href="./summary.html">สรุป</a>
     </nav>
     <nav id="impact-navigation" class="lesson-navigation secondary-navigation" aria-label="ผลของอาหารต่อร่างกาย" hidden>
       <a href="#food-energy" data-lesson="food-energy">พลังงาน</a>
@@ -76,6 +77,15 @@
         <p>กรอกอายุ เพศ และน้ำหนักเพื่อดูค่าอ้างอิงสารอาหารต่อวันตามข้อมูลที่กรอก</p>
       </section>
 
+      <div class="phone-actions mobile-only">
+
+        <button type="button" class="phone-jump mobile-only" data-jump="profile-title" aria-controls="profile-title">ปรับข้อมูล</button>
+
+        <button type="button" class="phone-jump mobile-only" data-jump="daily-energy-title" aria-controls="daily-energy-title">ดูผลพลังงาน</button>
+
+        <button type="button" class="phone-jump mobile-only" data-jump="nutrition-targets-title" aria-controls="nutrition-targets-title">ดูปริมาณที่แนะนำ</button>
+
+      </div>
       <section class="impact-card impact-lab" aria-labelledby="profile-title">
         <form id="impact-profile" class="impact-profile">
           <h3 id="profile-title">ลองปรับข้อมูลตัวอย่าง</h3>
@@ -114,11 +124,16 @@
               <p id="impact-composition-help" class="impact-muted">มวลไร้ไขมัน (FFM) รวมกล้ามเนื้อ กระดูก อวัยวะ และน้ำ ถ้าใบวัดแสดงมวลกล้ามเนื้อ (SMM) ให้ดูค่าไขมันหรือ FFM ในใบเดียวกัน</p>
             </details>
           </div>
+          <div class="phone-actions mobile-only">
+            <button type="button" class="phone-jump mobile-only" data-jump="daily-energy-title" aria-controls="daily-energy-title">ดูผลพลังงาน ↓</button>
+            <button type="button" class="phone-jump mobile-only" data-jump="nutrition-targets-title" aria-controls="nutrition-targets-title">ดูปริมาณที่แนะนำ ↓</button>
+          </div>
         </form>
 
         <div id="energy-calculator" class="energy-panels">
           <section class="impact-result daily-energy" aria-labelledby="daily-energy-title">
             <h3 id="daily-energy-title">พลังงานที่ร่างกายใช้โดยประมาณ</h3>
+            <button type="button" class="phone-jump mobile-only" data-jump="profile-title" aria-controls="profile-title">กลับไปปรับข้อมูล</button>
             <p id="expenditure-value" class="daily-energy-value" aria-live="polite">—</p>
             <p id="energy-breakdown" class="impact-muted" hidden></p>
             <p id="energy-method" class="impact-muted"></p>
@@ -149,6 +164,7 @@
 
       <section id="nutrition-targets" class="impact-card" aria-labelledby="nutrition-targets-title" hidden>
         <h2 id="nutrition-targets-title">ค่าอ้างอิงสารอาหารต่อวัน</h2>
+            <button type="button" class="phone-jump mobile-only" data-jump="profile-title" aria-controls="profile-title">กลับไปปรับข้อมูล</button>
         <p id="nutrition-targets-profile" class="impact-muted" role="status"></p>
         <div id="nutrient-reference-tables" class="nutrient-tables"></div>
         <p class="impact-muted">RDA คือปริมาณแนะนำ · AI คือค่าประมาณที่น่าจะเพียงพอ · AMDR คือช่วงสัดส่วนของพลังงาน</p>
@@ -207,6 +223,7 @@
             <button id="issue-change-example" type="button" aria-controls="issue-example-picker">เปลี่ยนตัวอย่าง ↑</button>
           </div>
           <h3 id="issue-stage-title">1. สิ่งที่เกิดขึ้นก่อน</h3>
+          <button type="button" class="phone-jump mobile-only" data-jump="issue-outcome-title" aria-controls="issue-outcome-title">ดูผลที่อาจตามมา ↓</button>
           <p id="issue-stage-summary" aria-live="polite"></p>
           <div id="issue-stage-content" class="issue-result">
             <figure class="issue-figure">
@@ -230,6 +247,7 @@
         </div>
         <section id="issue-after" class="impact-card issue-outcome" aria-labelledby="issue-outcome-title" hidden>
           <h3 id="issue-outcome-title">2. ผลที่อาจตามมา</h3>
+          <button type="button" class="phone-jump mobile-only" data-jump="issue-factor-title" aria-controls="issue-factor-title">กลับไปดูสิ่งที่เกิดขึ้นก่อน</button>
           <p id="issue-outcome-summary"></p>
           <div class="issue-effect-controls">
             <div id="issue-risk-choices" class="issue-risk-choices" role="group" aria-label="เลือกผลกระทบที่จะแสดง" hidden></div>
@@ -333,6 +351,7 @@
             <p>RDA คือปริมาณที่แนะนำสำหรับคนสุขภาพดีส่วนใหญ่ ส่วน AI คือปริมาณที่คาดว่าเพียงพอ การกินต่ำกว่าค่าอ้างอิงเพียงอย่างเดียวยังบอกไม่ได้ว่าขาดสารอาหาร</p>
             <p>ไขมันคิดเป็นสัดส่วนพลังงานโดยประมาณจากคาร์โบไฮเดรต โปรตีน และไขมันที่กรอกครบทั้งสามช่อง โซเดียมเทียบกับคำแนะนำของ WHO <a href="./summary.html#sources">ตารางอ้างอิงสารอาหาร ↗</a></p>
           </details>
+          <button class="phone-jump mobile-only" id="habit-change-group" type="button" data-jump="healthy-title" aria-controls="habit-groups">เลือกกิจกรรมอื่น ↑</button>
           <section class="habit-guidance" data-habit-guidance="movement" hidden>
             <h3>ขยับตัวและฝึกกล้ามเนื้อ</h3>
             <p>สำหรับผู้ใหญ่ ตั้งเป้าขยับตัวระดับปานกลาง เช่น เดินเร็ว สะสมอย่างน้อย <strong>150 นาทีต่อสัปดาห์</strong> และฝึกกล้ามเนื้อมัดหลักอย่างน้อย <strong>2 วันต่อสัปดาห์</strong></p>
@@ -430,6 +449,14 @@
             <div id="hotspots" class="hotspots"></div>
             <div id="route-cargo" class="route-cargo" role="group" aria-label="สิ่งที่ลูกศรพาไป" hidden></div>
             <div id="route-destinations" class="route-destinations" role="group" aria-label="ปลายทางของลูกศร" hidden></div>
+          </div>
+        </div>
+        <div id="phone-guide" class="mobile-only" hidden>
+          <strong id="phone-guide-position"></strong>
+          <div class="guide-buttons">
+            <button type="button" id="map-previous" class="reset-button">← ก่อนหน้า</button>
+            <button type="button" id="map-next" class="play-button">ถัดไป →</button>
+            <button type="button" class="phone-jump mobile-only" data-jump="stage-title" aria-controls="stage-title">อ่านขั้นนี้</button>
           </div>
         </div>
         <figcaption><span id="diagram-help">กดป้ายเพื่ออ่านคำอธิบายด้านล่าง · ลากภาพหรือใช้ปุ่มลูกศรเพื่อเลื่อน · หุบหรือกางสองนิ้วบนหน้าจอหรือแทร็กแพด หมุนล้อเมาส์ หรือใช้ + และ − เพื่อซูม</span>ลูกศรแสดงทิศทางแบบย่อ อวัยวะหลายส่วนทำงานพร้อมกันในร่างกายจริง</figcaption>

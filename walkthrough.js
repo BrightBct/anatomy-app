@@ -79,6 +79,11 @@ const reset = document.querySelector("#lesson-reset");
 const automaticControls = document.querySelector("#automatic-controls");
 const guideNavigation = document.querySelector("#guide-navigation");
 const guidePosition = document.querySelector("#guide-position");
+const phoneGuide = document.querySelector("#phone-guide");
+const mapPrevious = document.querySelector("#map-previous");
+const mapNext = document.querySelector("#map-next");
+const mapPosition = document.querySelector("#phone-guide-position");
+const phoneLayout = window.matchMedia("(max-width: 700px)");
 const guidePrevious = document.querySelector("#guide-previous");
 const guideNext = document.querySelector("#guide-next");
 const guideReplay = document.querySelector("#guide-replay");
@@ -200,7 +205,7 @@ function chooseLesson(id, selectFilter = true) {
   }
   stageList.hidden = story.chapters?.length === 0;
   automaticControls.hidden = Boolean(story.chapters);
-  guideNavigation.hidden = !story.chapters;
+  guideNavigation.hidden = phoneGuide.hidden = !story.chapters;
   guideReplay.hidden = !story.chapters;
   guideMap.hidden = !story.chapters;
   guideProcess.hidden = !story.chapters;
@@ -235,7 +240,7 @@ function showLessonRoute() {
   explorer.hidden = Boolean(overview || issueTopic || healthyTopic);
   impactNavigation.hidden = !impact;
   weightNavigation.hidden = !scenario;
-  const selectedLinks = issueTopic ? ["risks"] : healthyTopic ? ["healthy-habits"] : impact ? ["food-effects", impact, id] : [lesson];
+  const selectedLinks = issueTopic ? ["risks"] : healthyTopic ? ["healthy-habits"] : impact ? ["food-effects", impact, id] : ["journey", lesson];
   for (const link of lessonLinks) {
     if (selectedLinks.includes(link.dataset.lesson)) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
@@ -796,9 +801,10 @@ function renderGuideProcess(stage, index) {
   const position = "ขั้นที่ " + (stage.stepIndex + 1) + " จาก " + lessons[activeLesson].stages.length;
   const part = stage.parts ? "ช่วง " + (stage.partIndex + 1) + " จาก " + stage.parts.length : "";
   guidePosition.textContent = lessons[activeLesson].balance ? part : [position, part].filter(Boolean).join(" · ");
-  guidePrevious.disabled = index === 0;
-  guideNext.disabled = index === stages.length - 1;
-  guideNext.textContent = guideNext.disabled ? "จบเส้นทาง ✓" : "ถัดไป →";
+  mapPosition.textContent = [guidePosition.textContent, stageTitle.textContent].filter(Boolean).join(" · ");
+  mapPrevious.disabled = guidePrevious.disabled = index === 0;
+  mapNext.disabled = guideNext.disabled = index === stages.length - 1;
+  mapNext.textContent = guideNext.textContent = guideNext.disabled ? "จบเส้นทาง ✓" : "ถัดไป →";
   if (stage.parts) {
     renderGuideParts(stage, index);
     return;
@@ -857,6 +863,8 @@ function goToGuideStep(index) {
   if (state === "playing") nextFrame = requestAnimationFrame(tick);
 }
 
+mapPrevious.addEventListener("click", () => goToGuideStep(guideIndex - 1));
+mapNext.addEventListener("click", () => goToGuideStep(guideIndex + 1));
 guidePrevious.addEventListener("click", () => goToGuideStep(guideIndex - 1));
 guideNext.addEventListener("click", () => goToGuideStep(guideIndex + 1));
 guideReplay.addEventListener("click", () => goToGuideStep(guideIndex));
@@ -1003,7 +1011,33 @@ reset.addEventListener("click", () => {
   play.focus();
 });
 
-window.addEventListener("hashchange", showLessonRoute);
+function jumpToSection(target) {
+  if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start" });
+}
+
+document.querySelectorAll("[data-jump]").forEach(button => {
+  button.addEventListener("click", () => jumpToSection(document.getElementById(button.dataset.jump)));
+});
+
+const phoneLessonStarts = {
+  journey: playerTitle, "food-effects": impactNavigation,
+  issues: document.querySelector("#issue-picker-title"), "healthy-habits": healthyHeading,
+};
+function openPhoneLesson() {
+  const route = location.hash.slice(1) || "journey";
+  if (phoneLayout.matches && Object.hasOwn(phoneLessonStarts, route)) jumpToSection(phoneLessonStarts[route]);
+}
+
+document.querySelector("#lesson-navigation").addEventListener("click", event => {
+  const link = event.target.closest("a[data-lesson]");
+  if (link && link.hash === location.hash) openPhoneLesson();
+});
+window.addEventListener("hashchange", () => {
+  showLessonRoute();
+  openPhoneLesson();
+});
 
 document.addEventListener("anatomy-explore", (event) => {
   const { system, organ } = event.detail;

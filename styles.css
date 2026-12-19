@@ -1108,3 +1108,45 @@ a { color: inherit; }
   #habit-labels .route-destinations .route-label { padding: 5px 7px; min-height: 30px; font-size: .8rem; }
   #habit-lesson :is(input, select, #habit-organ-details, [data-issue-detail]) { scroll-margin-block: 65px 85px; }
 }
+
+@media (min-width: 701px) {
+  .mobile-only, #lesson-navigation.mobile-only, #lesson-navigation .mobile-only, .lesson-short { display: none; }
+}
+@media (max-width: 700px) {
+  :root { --lesson-bar: calc(58px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom: calc(var(--lesson-bar) + 10px); }
+  body { padding-bottom: var(--lesson-bar); }
+  #lesson-navigation {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    height: var(--lesson-bar);
+    margin: 0;
+    padding: 5px max(4px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -2px 10px #234b3712;
+  }
+  #lesson-navigation a { min-width: 0; min-height: 44px; border: 0; padding: 2px; font-size: .84rem; line-height: 1.25; }
+  #lesson-navigation .lesson-full { display: none; }
+  #lesson-navigation a[aria-current] { background: var(--green); color: white; }
+  #meal-form .daily-actions { bottom: var(--lesson-bar); padding-bottom: 6px; }
+  .phone-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .phone-jump { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--green); font-weight: 650; font-size: .9rem; padding: 6px 12px; cursor: pointer; }
+  #impact-profile .phone-actions, #issue-after .phone-jump, #issue-before .phone-jump { margin-block: 8px; }
+  #food-overview[data-topic="food-energy"] [data-jump="nutrition-targets-title"],
+  #food-overview[data-topic="food-nutrition"] [data-jump="daily-energy-title"],
+  #issue-result:has(#issue-after[hidden]) [data-jump="issue-outcome-title"] { display: none; }
+  #habit-lesson[data-habit-view="food"] #habit-change-group { display: none; }
+  #phone-guide { padding: 10px; background: #f6fbfb; }
+  #phone-guide strong { display: block; padding-bottom: 6px; font-size: .92rem; }
+  .guide-buttons button, .guide-actions button, .diagram-views button, .filters button,
+  .secondary-navigation a, .weight-navigation a, .stage-list button, .organ-list button,
+  .issue-controls button, .issue-effect-controls button, #issue-change-example, .summary-links a { min-height: 44px; }
+  .impact-card input, .impact-card select { font-size: 16px; }
+  #issue-labels .route-label, #issue-risk-labels .route-label { font-size: .78rem; min-height: 28px; }
+  .summary-links { display: grid; gap: 3px; }
+  .summary-links a { padding: 8px; border-bottom: 1px solid var(--line); }
+}
