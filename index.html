@@ -8,11 +8,11 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=b7890c1837">
+  <link rel="stylesheet" href="./styles.css?v=7de97da8b6">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
   <script src="./issues.js?v=c1be1bb6ca" defer></script>
-  <script src="./healthy-habits.js?v=c974cb3392" defer></script>
+  <script src="./healthy-habits.js?v=5620ad11a9" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -267,49 +267,27 @@
       </div>
       <section id="habit-lesson" class="impact-card habit-lesson" aria-labelledby="habit-action">
         <div class="habit-controls">
-          <section class="habit-guidance" data-habit-guidance="food">
-            <h3>กินอาหารให้หลากหลาย</h3>
-            <p>สลับชนิดของธัญพืช ผัก ผลไม้ และแหล่งโปรตีนในแต่ละมื้อหรือแต่ละวัน เพื่อให้ได้สารอาหารหลายชนิด ลองสลับมื้อแบบนี้ได้</p>
-            <p id="plate-instruction">แตะปลานิลย่างบนจานเพื่อตามดูว่าโปรตีนไปไหน</p>
-            <div class="meal-setting">
-              <div class="meal-plate" role="group" aria-label="จานข้าวกล้อง ผักลวก และแหล่งโปรตีน">
-                <span class="plate-vegetables"><span aria-hidden="true">🥦</span>ผักลวก</span>
-                <span class="plate-rice"><span aria-hidden="true">🍚</span>ข้าวกล้อง</span>
-                <button type="button" id="plate-protein" data-food="fish" aria-describedby="plate-instruction" aria-controls="plate-result habit-anatomy habit-organ-details">
-                  <span class="plate-protein-art" aria-hidden="true"></span><span id="plate-food-name">ปลานิลย่าง</span>
-                </button>
-              </div>
-              <span class="plate-fruit"><span aria-hidden="true">🍊</span>ส้ม</span>
-            </div>
-            <p class="habit-start"><strong>อีกมื้อที่ลองได้</strong> มันเทศกับไข่ต้ม ผักผัด และฝรั่ง</p>
-            <p class="impact-muted habit-source"><a href="https://www.who.int/initiatives/behealthy/healthy-diet">แนวทางอาหารเพื่อสุขภาพจาก WHO ↗</a></p>
-          </section>
           <h3 id="habit-action"></h3>
+          <div id="meal-calculator" hidden>
+            <form id="meal-form">
+              <p>ใส่ปริมาณสารอาหารที่กินในหนึ่งมื้อ เฉพาะช่องที่ทราบ แล้วกดคำนวณ</p>
+              <div id="meal-fields" class="impact-fields"></div>
+              <button class="play-button" type="submit">คำนวณ</button>
+              <span id="meal-message" role="status"></span>
+            </form>
+            <section id="meal-results" hidden>
+              <h3 id="meal-result-title" tabindex="-1">ผลของมื้อนี้</h3>
+              <p id="meal-energy"></p>
+              <details><summary>ที่มาของตัวเลข</summary>
+                <p>พลังงานที่แสดงคำนวณจากคาร์โบไฮเดรตที่ย่อยได้และโปรตีน 4 kcal/กรัม และไขมัน 9 kcal/กรัม โดยแยกใยอาหารออกจากยอดพลังงานนี้ <a href="https://www.nal.usda.gov/programs/fnic">วิธีคิดพลังงานของ USDA ↗</a></p>
+                <p>ใยอาหาร วิตามินเอ และแคลเซียมเทียบกับค่าอ้างอิงต่อวันบนฉลากโภชนาการสหรัฐฯ ความต้องการส่วนบุคคลขึ้นอยู่กับวัยและปัจจัยอื่น ๆ <a href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels">ค่าอ้างอิงของ FDA ↗</a></p>
+              </details>
+              <p>เลือกสารอาหารที่กรอกเพื่อดูว่าอวัยวะใดนำไปใช้</p>
+            </section>
+          </div>
           <div id="habit-steps" class="issue-risk-choices" role="group" aria-label="เลือกเรื่องที่จะแสดงบนร่างกาย"></div>
-          <p id="habit-food-examples" hidden><strong>ตัวอย่างอาหาร</strong> <span></span></p>
         </div>
         <figure class="issue-figure habit-figure">
-          <div id="plate-result" class="plate-result" hidden>
-            <h3>ถ้ากินน้ำหนักเท่ากัน จะได้โปรตีนเท่าไร?</h3>
-            <div class="plate-portion">
-              <label for="plate-grams">น้ำหนักอาหารแต่ละชนิด <strong id="plate-weight"></strong></label>
-              <input id="plate-grams" type="range" min="25" max="250" step="5" value="100" aria-controls="plate-values plate-explanation">
-            </div>
-            <div class="plate-options" id="plate-values" role="group" aria-label="เลือกอาหารเพื่อดูบนแผนภาพ">
-              <button type="button" data-plate-choice="fish" data-food="fish" aria-pressed="true" aria-controls="habit-anatomy habit-organ-details">
-                <span class="plate-protein-art" aria-hidden="true"></span>
-                <strong>ปลานิลย่าง</strong><span>โปรตีนจากสัตว์</span><b data-protein-grams></b>
-              </button>
-              <button type="button" data-plate-choice="tofu" data-food="tofu" aria-pressed="false" aria-controls="habit-anatomy habit-organ-details">
-                <span class="plate-protein-art" aria-hidden="true"></span>
-                <strong>เต้าหู้แข็ง</strong><span>โปรตีนจากถั่วเหลือง</span><b data-protein-grams></b>
-              </button>
-            </div>
-            <p id="plate-explanation" role="status"></p>
-            <small>ค่าประมาณจาก USDA สำหรับ <a href="https://fdc.nal.usda.gov/food-details/175177/nutrients">เนื้อปลานิลสุกด้วยความร้อนแห้ง</a> และ <a href="https://fdc.nal.usda.gov/food-details/172475/nutrients">เต้าหู้แข็งชนิดใช้แคลเซียมซัลเฟต ก่อนปรุง</a></small>
-            <strong id="plate-route-title" tabindex="-1"></strong>
-            <span>ทั้งสองอย่างถูกย่อยเป็นกรดอะมิโน แล้วลำเลียงไปยังกล้ามเนื้อผ่านเส้นทางเดียวกัน</span>
-          </div>
           <div class="issue-diagram">
             <canvas class="anatomy-base" width="400" height="500" aria-hidden="true"></canvas>
             <canvas id="habit-anatomy" class="anatomy-overlay" width="400" height="500" role="img" aria-label="แผนภาพอวัยวะ"></canvas>

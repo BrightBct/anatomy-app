@@ -5,11 +5,10 @@ const habitBlood = { ...riskMarkers.blood, point: intestineToBlood.at(-1) };
 
 const healthyHabits = {
   food: {
-    color: "#23664b", tint: "#e5f2e9", title: "ร่างกายใช้สารอาหารอย่างไร",
+    color: "#23664b", tint: "#e5f2e9", title: "ปรับสารอาหารในหนึ่งมื้อ",
     stages: [
       {
-        label: "คาร์โบไฮเดรต",
-        foods: "ข้าวกล้อง ข้าวโอ๊ต ข้าวโพด และมันเทศ",
+        label: "คาร์โบไฮเดรตที่ย่อยได้", unit: "กรัม", kcalPerGram: 4,
         summary: "คาร์โบไฮเดรตที่ย่อยได้ให้กลูโคส ซึ่งเป็นแหล่งพลังงานสำคัญของสมองและกล้ามเนื้อ",
         markers: [
           { ...riskMarkers.blood, detail: "เลือดพากลูโคสจากอาหารไปยังเซลล์ทั่วร่างกาย" },
@@ -19,8 +18,7 @@ const healthyHabits = {
         source: ["คาร์โบไฮเดรต · MedlinePlus", "https://medlineplus.gov/carbohydrates.html"],
       },
       {
-        label: "โปรตีน",
-        foods: "ปลา ไข่ เต้าหู้ และถั่วแดง",
+        label: "โปรตีน", unit: "กรัม", kcalPerGram: 4,
         summary: "ร่างกายใช้กรดอะมิโนจากโปรตีนเพื่อสร้างและซ่อมแซมเนื้อเยื่อ รวมถึงกล้ามเนื้อ",
         markers: [
           { ...riskMarkers.blood, detail: "กรดอะมิโนที่ได้จากโปรตีนถูกลำเลียงในเลือดไปยังเซลล์" },
@@ -30,31 +28,28 @@ const healthyHabits = {
         source: ["โปรตีนในอาหาร · MedlinePlus", "https://medlineplus.gov/ency/article/002467.htm"],
       },
       {
-        label: "ไขมันไม่อิ่มตัว",
-        foods: "ปลาทู อะโวคาโด ถั่วลิสง และน้ำมันถั่วเหลือง",
-        summary: "เวลาผัดผัก ลองใช้น้ำมันถั่วเหลืองแทนเนย การเลือกไขมันไม่อิ่มตัวแทนไขมันอิ่มตัวช่วยลดระดับคอเลสเตอรอล LDL ในเลือดได้ ไขมันในมื้ออาหารยังช่วยให้ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K",
+        label: "ไขมัน", unit: "กรัม", kcalPerGram: 9,
+        summary: "ร่างกายใช้ไขมันเป็นแหล่งพลังงาน ไขมันในมื้ออาหารยังช่วยให้ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K",
         markers: [{ ...riskMarkers.intestine, detail: "เมื่อมีไขมันในมื้ออาหาร ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K ได้ง่ายขึ้น" }],
         source: ["ไขมันในอาหาร · MedlinePlus", "https://medlineplus.gov/ency/patientinstructions/000104.htm"],
       },
       {
-        label: "ใยอาหาร",
-        foods: "แอปเปิลทั้งเปลือก ส้ม บรอกโคลี และถั่วเขียว",
+        label: "ใยอาหาร", unit: "กรัม", dailyValue: 28,
         summary: "ใยอาหารจากพืชช่วยให้อุจจาระนิ่มและขับถ่ายง่ายขึ้น โดยเฉพาะเมื่อดื่มน้ำเพียงพอ",
         markers: [{ organ: "colon", name: "ลำไส้ใหญ่", point: [261, 373], label: [326, 370], detail: "ใยอาหารบางชนิดช่วยเพิ่มปริมาตรอุจจาระ ทำให้ลำไส้ใหญ่เคลื่อนอุจจาระได้ง่ายขึ้น" }],
         source: ["ใยอาหารและการขับถ่าย · NIDDK", "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition"],
       },
       {
-        label: "วิตามินและแร่ธาตุ",
-        foods: "แครอตและฟักทองให้สารตั้งต้นของวิตามินเอ ส่วนแคลเซียมพบในนมและนมถั่วเหลืองเสริมแคลเซียม",
-        summary: "วิตามินและแร่ธาตุทำหน้าที่ต่างกัน เช่น วิตามินเอช่วยเรื่องการมองเห็น และแคลเซียมช่วยให้กระดูกแข็งแรง",
-        markers: [
-          { ...riskMarkers.eyes, detailName: "ดวงตา", detail: "วิตามินเอช่วยให้จอประสาทตาทำงานตามปกติ รวมถึงการมองในที่แสงน้อย" },
-          { ...riskMarkers.bone, detail: "แคลเซียมเป็นแร่ธาตุที่ใช้สร้างและรักษาความแข็งแรงของกระดูกและฟัน" },
-        ],
-        sources: [
-          ["วิตามินเอ · NIH", "https://ods.od.nih.gov/factsheets/VitaminA-Consumer/"],
-          ["แคลเซียม · NIH", "https://ods.od.nih.gov/factsheets/Calcium-Consumer/"],
-        ],
+        label: "วิตามินเอ", unit: "ไมโครกรัม RAE", dailyValue: 900,
+        summary: "วิตามินเอช่วยให้จอประสาทตาทำงานและมองเห็นในที่แสงน้อย",
+        markers: [{ ...riskMarkers.eyes, detailName: "ดวงตา", detail: "จอประสาทตาใช้สารที่สร้างจากวิตามินเอในการรับแสง" }],
+        source: ["วิตามินเอ · NIH", "https://ods.od.nih.gov/factsheets/VitaminA-Consumer/"],
+      },
+      {
+        label: "แคลเซียม", unit: "มก.", dailyValue: 1300,
+        summary: "ร่างกายใช้แคลเซียมเป็นส่วนประกอบของกระดูกและฟัน",
+        markers: [{ ...riskMarkers.bone, detail: "กระดูกสะสมแคลเซียมไว้ในโครงสร้าง ทำให้กระดูกแข็งแรง" }],
+        source: ["แคลเซียม · NIH", "https://ods.od.nih.gov/factsheets/Calcium-Consumer/"],
       },
     ],
   },
@@ -136,7 +131,6 @@ const habitAction = document.querySelector("#habit-action");
 const habitButtons = [...document.querySelectorAll("[data-habit]")];
 const habitGuidance = [...document.querySelectorAll("[data-habit-guidance]")];
 const habitSteps = document.querySelector("#habit-steps");
-const habitFoodExamples = document.querySelector("#habit-food-examples");
 const habitSummary = document.querySelector("#habit-stage-summary");
 const habitDetails = document.querySelector("#habit-organ-details");
 const habitBodySources = document.querySelector("#habit-body-sources");
@@ -144,82 +138,83 @@ const habitLabels = document.querySelector("#habit-labels");
 const habitDiagramContext = anatomyContext(document.querySelector("#habit-anatomy"));
 issueResize.observe(habitLabels);
 
-const plateProtein = document.querySelector("#plate-protein");
-const plateResult = document.querySelector("#plate-result");
-const plateChoices = [...document.querySelectorAll("[data-plate-choice]")];
-const plateRouteTitle = document.querySelector("#plate-route-title");
-const plateFoods = { fish: "ปลานิลย่าง", tofu: "เต้าหู้แข็ง" };
-const proteinPer100g = { fish: 26.15, tofu: 17.27 };
-const plateGrams = document.querySelector("#plate-grams");
-const gramFormat = new Intl.NumberFormat("th-TH", { maximumFractionDigits: 1 });
+const mealForm = document.querySelector("#meal-form");
+const mealResults = document.querySelector("#meal-results");
+const mealMessage = document.querySelector("#meal-message");
+const mealCalculator = document.querySelector("#meal-calculator");
+const habitFigure = habitLesson.querySelector(".habit-figure");
+const habitCopy = habitLesson.querySelector(".habit-copy");
+const mealFormat = new Intl.NumberFormat("th-TH", { maximumFractionDigits: 2 });
+let calculatedMeal = [];
+let activeMealIndex = 0;
 
-function updatePlateAmounts() {
-  const weight = plateGrams.valueAsNumber;
-  const selected = plateProtein.dataset.food;
-  const alternative = selected === "fish" ? "tofu" : "fish";
-  const amounts = {};
-  for (const choice of plateChoices) {
-    const food = choice.dataset.plateChoice;
-    amounts[food] = proteinPer100g[food] * weight / 100;
-    choice.querySelector("[data-protein-grams]").textContent = "โปรตีน " + gramFormat.format(amounts[food]) + " กรัม";
-  }
-  document.querySelector("#plate-weight").textContent = weight + " กรัม";
-  plateGrams.setAttribute("aria-valuetext", weight + " กรัมต่อชนิด");
-  const difference = gramFormat.format(Math.abs(amounts[selected] - amounts[alternative]));
-  const direction = amounts[selected] > amounts[alternative] ? "มากกว่า" : "น้อยกว่า";
-  const equivalentWeight = Math.round(amounts[selected] * 100 / proteinPer100g[alternative]);
-  document.querySelector("#plate-explanation").textContent =
-    "ที่น้ำหนัก " + weight + " กรัม " + plateFoods[selected] + " ให้โปรตีน" + direction + plateFoods[alternative] +
-    " ประมาณ " + difference + " กรัม ถ้าต้องการโปรตีนใกล้เคียงกัน ให้เทียบกับ" +
-    plateFoods[alternative] + " ประมาณ " + equivalentWeight + " กรัม";
-}
-plateGrams.addEventListener("input", updatePlateAmounts);
-
-function showPlateProtein(food) {
-  const habit = healthyHabits.food;
-  const protein = habit.stages.find(stage => stage.label === "โปรตีน");
-  const name = plateFoods[food];
-  for (const choice of plateChoices) choice.setAttribute("aria-pressed", String(choice.dataset.plateChoice === food));
-  for (const button of habitSteps.children) {
-    button.setAttribute("aria-pressed", String(button.textContent === protein.label));
-  }
-  renderHabitStage(habit, {
-    label: "โปรตีนจาก" + name,
-    foods: protein.foods,
-    summary: "โปรตีนจาก" + name + "เริ่มย่อยในกระเพาะอาหาร เมื่อย่อยต่อในลำไส้เล็ก กรดอะมิโนจะถูกดูดซึมเข้าสู่เลือด ผ่านตับ แล้วส่งไปให้เซลล์ต่าง ๆ รวมถึงกล้ามเนื้อ",
-    markers: [
-      { ...riskMarkers.stomach, detail: "กรดและเอนไซม์ในกระเพาะช่วยให้โปรตีนจาก" + name + "แตกเป็นสายสั้น ๆ" },
-      { ...riskMarkers.intestine, detail: "เอนไซม์ย่อยโปรตีนต่อจนได้กรดอะมิโน ซึ่งผ่านผนังลำไส้เล็กเข้าสู่เลือด" },
-      { ...riskMarkers.liver, detail: "เลือดจากลำไส้พากรดอะมิโนมาที่ตับ ตับใช้บางส่วน ส่วนที่เหลือไหลเวียนไปยังเนื้อเยื่อต่าง ๆ" },
-      protein.markers.find(marker => marker.organ === "leg-muscle"),
-    ],
-    routes: [
-      { points: [riskMarkers.stomach.point, ...swallowedPath.slice(5)], text: "โปรตีนจาก" + name },
-      { points: [riskMarkers.intestine.point, [186, 335], [173, 303], riskMarkers.liver.point], text: "กรดอะมิโนไปตับ" },
-      { points: [riskMarkers.liver.point, [128, 282], [112, 320], [137, 385], riskMarkers.legMuscle.point], text: "กรดอะมิโนไปกล้ามเนื้อ" },
-    ],
-    sources: [digestionSource, protein.source],
-  });
-  plateProtein.dataset.food = food;
-  updatePlateAmounts();
-  document.querySelector("#plate-food-name").textContent = name;
-  document.querySelector("#plate-instruction").textContent = "แตะ" + name + "บนจานเพื่อตามดูว่าโปรตีนไปไหน";
-  plateRouteTitle.textContent = "เส้นทางโปรตีนจาก" + name;
-  plateResult.hidden = false;
-}
-
-plateProtein.addEventListener("click", () => {
-  showPlateProtein(plateProtein.dataset.food);
-  plateRouteTitle.focus({ preventScroll: true });
-  plateResult.closest("figure").scrollIntoView({ block: "nearest" });
+const mealInputs = healthyHabits.food.stages.map(stage => {
+  const label = document.createElement("label");
+  label.textContent = stage.label + " (" + stage.unit + ")";
+  const input = document.createElement("input");
+  input.type = "number";
+  input.min = "0";
+  input.step = "0.01";
+  input.inputMode = "decimal";
+  input.placeholder = "0";
+  label.append(input);
+  document.querySelector("#meal-fields").append(label);
+  return input;
 });
-for (const choice of plateChoices) {
-  choice.addEventListener("click", () => showPlateProtein(choice.dataset.plateChoice));
+
+function renderMeal() {
+  const ready = calculatedMeal.length > 0;
+  mealResults.hidden = !ready;
+  habitFigure.hidden = !ready;
+  habitCopy.hidden = !ready;
+  habitSteps.replaceChildren();
+  if (!ready) return;
+
+  const energy = calculatedMeal.reduce((sum, item) => sum + item.kcal, 0);
+  document.querySelector("#meal-energy").textContent =
+    energy > 0 ? "พลังงานจากคาร์โบไฮเดรตที่ย่อยได้ โปรตีน และไขมันที่กรอก ≈ " + mealFormat.format(energy) + " kcal"
+      : "ดูหน้าที่ของสารอาหารที่กรอกบนแผนภาพ";
+  for (const [index, { stage, amount, kcal }] of calculatedMeal.entries()) {
+    const button = document.createElement("button");
+    button.type = "button";
+    const portion = stage.label + " " + mealFormat.format(amount) + " " + stage.unit;
+    button.textContent = stage.kcalPerGram ? portion + " · " + mealFormat.format(kcal) + " kcal" : portion;
+    button.setAttribute("aria-controls", "habit-anatomy habit-organ-details");
+    button.setAttribute("aria-pressed", String(index === activeMealIndex));
+    function select() {
+      activeMealIndex = index;
+      for (const item of habitSteps.children) item.setAttribute("aria-pressed", String(item === button));
+      const explanation = stage.kcalPerGram
+        ? portion + " × " + stage.kcalPerGram + " kcal/กรัม ≈ " + mealFormat.format(kcal) + " kcal"
+        : portion + " คิดเป็นประมาณ " + mealFormat.format(amount * 100 / stage.dailyValue) +
+          "% ของค่าอ้างอิงต่อวันบนฉลากสหรัฐฯ (" + mealFormat.format(stage.dailyValue) + " " + stage.unit + ")";
+      renderHabitStage(healthyHabits.food, { ...stage, summary: explanation + " · " + stage.summary });
+    }
+    button.addEventListener("click", select);
+    habitSteps.append(button);
+    if (index === activeMealIndex) select();
+  }
 }
+
+mealForm.addEventListener("input", () => {
+  if (calculatedMeal.length) mealMessage.textContent = "กดคำนวณอีกครั้งเพื่อดูผลจากปริมาณใหม่";
+  calculatedMeal = [];
+  renderMeal();
+});
+mealForm.addEventListener("submit", event => {
+  event.preventDefault();
+  calculatedMeal = healthyHabits.food.stages.map((stage, index) => {
+    const amount = mealInputs[index].valueAsNumber;
+    return { stage, amount, kcal: amount * (stage.kcalPerGram ?? 0) };
+  }).filter(item => item.amount > 0);
+  activeMealIndex = 0;
+  renderMeal();
+  mealMessage.textContent = calculatedMeal.length ? "" : "ใส่ปริมาณมากกว่า 0 อย่างน้อยหนึ่งช่อง";
+  if (calculatedMeal.length) document.querySelector("#meal-result-title").focus();
+  else mealInputs[0].focus();
+});
 
 function renderHabitStage(habit, stage) {
-  habitFoodExamples.hidden = !stage.foods;
-  habitFoodExamples.querySelector("span").textContent = stage.foods ?? "";
   habitSummary.textContent = stage.summary;
   const names = stage.markers.map(({ name }) => name).join(" และ");
   habitDiagramContext.canvas.setAttribute("aria-label", habit.title + " · " + stage.label + " · " + names);
@@ -236,13 +231,19 @@ function renderHabitStage(habit, stage) {
 
 function showHealthyHabit(id) {
   const habit = healthyHabits[id];
-  plateProtein.dataset.food = "fish";
-  document.querySelector("#plate-food-name").textContent = plateFoods.fish;
-  document.querySelector("#plate-instruction").textContent = "แตะปลานิลย่างบนจานเพื่อตามดูว่าโปรตีนไปไหน";
+  habitLesson.dataset.habitView = id;
+  mealCalculator.hidden = id !== "food";
   habitAction.textContent = habit.title;
   setIssueTone(habitLesson, habit);
   for (const button of habitButtons) button.setAttribute("aria-pressed", String(button.dataset.habit === id));
   for (const section of habitGuidance) section.hidden = section.dataset.habitGuidance !== id;
+
+  if (id === "food") {
+    renderMeal();
+    return;
+  }
+  habitFigure.hidden = false;
+  habitCopy.hidden = false;
 
   const stepButtons = habit.stages.map(({ label }, index) => {
     const button = document.createElement("button");
@@ -251,11 +252,6 @@ function showHealthyHabit(id) {
     button.setAttribute("aria-controls", "habit-anatomy habit-organ-details");
     button.setAttribute("aria-pressed", String(index === 0));
     button.addEventListener("click", () => {
-      if (id === "food" && label === "โปรตีน") {
-        showPlateProtein(plateProtein.dataset.food);
-        return;
-      }
-      plateResult.hidden = true;
       for (const step of stepButtons) step.setAttribute("aria-pressed", String(step === button));
       renderHabitStage(habit, habit.stages[index]);
     });
@@ -263,11 +259,7 @@ function showHealthyHabit(id) {
   });
 
   habitSteps.replaceChildren(...stepButtons);
-  if (id === "food") showPlateProtein("fish");
-  else {
-    plateResult.hidden = true;
-    renderHabitStage(habit, habit.stages[0]);
-  }
+  renderHabitStage(habit, habit.stages[0]);
 }
 
 for (const button of habitButtons) {
