@@ -8,11 +8,11 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=7de97da8b6">
+  <link rel="stylesheet" href="./styles.css?v=618bf3a573">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
   <script src="./issues.js?v=c1be1bb6ca" defer></script>
-  <script src="./healthy-habits.js?v=5620ad11a9" defer></script>
+  <script src="./healthy-habits.js?v=90da4698af" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -268,23 +268,6 @@
       <section id="habit-lesson" class="impact-card habit-lesson" aria-labelledby="habit-action">
         <div class="habit-controls">
           <h3 id="habit-action"></h3>
-          <div id="meal-calculator" hidden>
-            <form id="meal-form">
-              <p>ใส่ปริมาณสารอาหารที่กินในหนึ่งมื้อ เฉพาะช่องที่ทราบ แล้วกดคำนวณ</p>
-              <div id="meal-fields" class="impact-fields"></div>
-              <button class="play-button" type="submit">คำนวณ</button>
-              <span id="meal-message" role="status"></span>
-            </form>
-            <section id="meal-results" hidden>
-              <h3 id="meal-result-title" tabindex="-1">ผลของมื้อนี้</h3>
-              <p id="meal-energy"></p>
-              <details><summary>ที่มาของตัวเลข</summary>
-                <p>พลังงานที่แสดงคำนวณจากคาร์โบไฮเดรตที่ย่อยได้และโปรตีน 4 kcal/กรัม และไขมัน 9 kcal/กรัม โดยแยกใยอาหารออกจากยอดพลังงานนี้ <a href="https://www.nal.usda.gov/programs/fnic">วิธีคิดพลังงานของ USDA ↗</a></p>
-                <p>ใยอาหาร วิตามินเอ และแคลเซียมเทียบกับค่าอ้างอิงต่อวันบนฉลากโภชนาการสหรัฐฯ ความต้องการส่วนบุคคลขึ้นอยู่กับวัยและปัจจัยอื่น ๆ <a href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels">ค่าอ้างอิงของ FDA ↗</a></p>
-              </details>
-              <p>เลือกสารอาหารที่กรอกเพื่อดูว่าอวัยวะใดนำไปใช้</p>
-            </section>
-          </div>
           <div id="habit-steps" class="issue-risk-choices" role="group" aria-label="เลือกเรื่องที่จะแสดงบนร่างกาย"></div>
         </div>
         <figure class="issue-figure habit-figure">
@@ -302,6 +285,24 @@
           <p id="habit-stage-summary" role="status"></p>
           <dl id="habit-organ-details" class="factor-examples"></dl>
           <p id="habit-body-sources" class="impact-muted habit-source"></p>
+          <details id="meal-calculator" hidden>
+            <summary>ลองคำนวณสารอาหารในมื้อของฉัน</summary>
+            <form id="meal-form">
+              <p>ใส่ปริมาณสารอาหารที่กินในหนึ่งมื้อ เฉพาะช่องที่ทราบ แล้วกดคำนวณ</p>
+              <div id="meal-fields" class="impact-fields"></div>
+              <button class="play-button" type="submit">คำนวณ</button>
+              <span id="meal-message" role="status"></span>
+            </form>
+            <section id="meal-results" hidden>
+              <h3 id="meal-result-title" tabindex="-1">ผลของมื้อนี้</h3>
+              <p id="meal-energy"></p>
+              <details><summary>ที่มาของตัวเลข</summary>
+                <p>พลังงานที่แสดงคำนวณจากคาร์โบไฮเดรตที่ย่อยได้และโปรตีน 4 kcal/กรัม และไขมัน 9 kcal/กรัม โดยแยกใยอาหารออกจากยอดพลังงานนี้ <a href="https://www.nal.usda.gov/programs/fnic">วิธีคิดพลังงานของ USDA ↗</a></p>
+                <p>ใยอาหาร วิตามินเอ และแคลเซียมเทียบกับค่าอ้างอิงต่อวันบนฉลากโภชนาการสหรัฐฯ ความต้องการส่วนบุคคลขึ้นอยู่กับวัยและปัจจัยอื่น ๆ <a href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels">ค่าอ้างอิงของ FDA ↗</a></p>
+              </details>
+              <div id="meal-breakdown" class="issue-risk-choices" role="group" aria-label="ผลคำนวณรายสารอาหาร"></div>
+            </section>
+          </details>
           <section class="habit-guidance" data-habit-guidance="movement" hidden>
             <h3>ขยับตัวและฝึกกล้ามเนื้อ</h3>
             <p>สำหรับผู้ใหญ่ ตั้งเป้าขยับตัวระดับปานกลาง เช่น เดินเร็ว สะสมอย่างน้อย <strong>150 นาทีต่อสัปดาห์</strong> และฝึกกล้ามเนื้อมัดหลักอย่างน้อย <strong>2 วันต่อสัปดาห์</strong></p>
