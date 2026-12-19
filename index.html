@@ -8,11 +8,11 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=cc4d59fe27">
+  <link rel="stylesheet" href="./styles.css?v=35525641de">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
   <script src="./issues.js?v=c1be1bb6ca" defer></script>
-  <script src="./healthy-habits.js?v=0eb2e4358a" defer></script>
+  <script src="./healthy-habits.js?v=796d378c3c" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -270,17 +270,24 @@
           <h3 id="habit-action"></h3>
           <div id="meal-calculator" hidden>
             <form id="meal-form">
-              <p>ปรับข้อมูลตัวอย่างสำหรับผู้ใหญ่อายุ 19 ปีขึ้นไปที่ไม่ได้ตั้งครรภ์หรือให้นมบุตร</p>
-              <div class="impact-fields daily-fields">
-                <label>อายุ (ปี)<input name="age" type="number" min="19" max="120" value="25" required></label>
-                <label>เพศที่ใช้เทียบค่าอ้างอิง<select name="sex"><option value="female">หญิง</option><option value="male">ชาย</option></select></label>
-                <label>น้ำหนักตัว (กก.) สำหรับเทียบโปรตีน<input name="weight" type="number" min="20" max="500" step="any" value="63" required></label>
+              <fieldset class="daily-profile-fields">
+                <legend>ข้อมูลร่างกาย</legend>
+                <p>สำหรับผู้ใหญ่อายุ 19 ปีขึ้นไปที่ไม่ได้ตั้งครรภ์หรือให้นมบุตร</p>
+                <div class="impact-fields daily-fields">
+                  <label>อายุ (ปี)<input name="age" type="number" min="19" max="120" value="25" required></label>
+                  <label>เพศที่ใช้เทียบเกณฑ์<select name="sex"><option value="female">หญิง</option><option value="male">ชาย</option></select></label>
+                  <label>น้ำหนักตัว (กก.)<input name="weight" type="number" min="20" max="500" step="any" value="63" required></label>
+                </div>
+              </fieldset>
+              <fieldset class="daily-intake-fields">
+                <legend>สารอาหารเฉลี่ยต่อวัน</legend>
+                <p>รวมทุกมื้อและเครื่องดื่ม เว้นว่างช่องที่ไม่ทราบ</p>
+                <div id="meal-fields" class="impact-fields daily-fields"></div>
+              </fieldset>
+              <div class="daily-actions">
+                <span id="meal-message" role="status"></span>
+                <button class="play-button" type="submit">คำนวณผลต่อร่างกาย</button>
               </div>
-              <h4>สารอาหารที่กินเฉลี่ยต่อวัน</h4>
-              <p>รวมทุกมื้อและเครื่องดื่มในหนึ่งวัน เว้นว่างช่องที่ไม่ทราบ</p>
-              <div id="meal-fields" class="impact-fields daily-fields"></div>
-              <button class="play-button" type="submit">คำนวณผลต่อร่างกาย</button>
-              <span id="meal-message" role="status"></span>
             </form>
           </div>
           <div id="habit-steps" class="issue-risk-choices" role="group" aria-label="เลือกเรื่องที่จะแสดงบนร่างกาย"></div>
@@ -289,10 +296,6 @@
           <h3 id="meal-result-title" tabindex="-1">ถ้ากินแบบนี้เป็นประจำ</h3>
           <p id="daily-profile"></p>
           <div id="meal-breakdown" role="group" aria-label="เลือกผลที่ต้องการดูบนร่างกาย"></div>
-          <details><summary>เกณฑ์ที่ใช้เปรียบเทียบ</summary>
-            <p>เทียบปริมาณเฉลี่ยกับเกณฑ์ผู้ใหญ่ตามอายุและเพศ โปรตีนใช้ค่าน้ำหนักตัวด้วย ค่าอ้างอิงเป็นแนวทางสำหรับคนสุขภาพดี ผลจริงขึ้นกับอาหารทั้งวัน การดูดซึม และสุขภาพของแต่ละคน</p>
-            <p>ไขมันคิดเป็นสัดส่วนพลังงานโดยประมาณจากคาร์โบไฮเดรต โปรตีน และไขมันที่กรอกครบทั้งสามช่อง โซเดียมเทียบกับคำแนะนำของ WHO <a href="./summary.html#sources">ตารางอ้างอิงสารอาหาร ↗</a></p>
-          </details>
         </section>
         <figure class="issue-figure habit-figure">
           <div class="issue-diagram">
@@ -307,8 +310,13 @@
         </figure>
         <div class="habit-copy">
           <p id="habit-stage-summary" role="status"></p>
+          <p id="daily-reference" class="impact-muted" hidden></p>
           <dl id="habit-organ-details" class="factor-examples"></dl>
           <p id="habit-body-sources" class="impact-muted habit-source"></p>
+          <details id="daily-method" hidden><summary>เกณฑ์ที่ใช้เปรียบเทียบ</summary>
+            <p>เทียบปริมาณเฉลี่ยกับเกณฑ์ผู้ใหญ่ตามอายุและเพศ โปรตีนใช้ค่าน้ำหนักตัวด้วย ค่าอ้างอิงเป็นแนวทางสำหรับคนสุขภาพดี ผลจริงขึ้นกับอาหารทั้งวัน การดูดซึม และสุขภาพของแต่ละคน</p>
+            <p>ไขมันคิดเป็นสัดส่วนพลังงานโดยประมาณจากคาร์โบไฮเดรต โปรตีน และไขมันที่กรอกครบทั้งสามช่อง โซเดียมเทียบกับคำแนะนำของ WHO <a href="./summary.html#sources">ตารางอ้างอิงสารอาหาร ↗</a></p>
+          </details>
           <section class="habit-guidance" data-habit-guidance="movement" hidden>
             <h3>ขยับตัวและฝึกกล้ามเนื้อ</h3>
             <p>สำหรับผู้ใหญ่ ตั้งเป้าขยับตัวระดับปานกลาง เช่น เดินเร็ว สะสมอย่างน้อย <strong>150 นาทีต่อสัปดาห์</strong> และฝึกกล้ามเนื้อมัดหลักอย่างน้อย <strong>2 วันต่อสัปดาห์</strong></p>

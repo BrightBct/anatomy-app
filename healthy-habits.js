@@ -254,22 +254,18 @@ function renderPattern() {
     button.dataset.attention = String(row.attention);
     button.setAttribute("aria-controls", "habit-anatomy habit-stage-summary");
     const title = document.createElement("strong");
-    title.textContent = row.stage.label + " · " + row.status;
-    const body = document.createElement("span");
-    body.textContent = row.effect;
-    const numbers = document.createElement("small");
-    numbers.textContent = row.reference;
-    button.append(title, body, numbers);
-    button.addEventListener("click", () => {
-      select(index);
-      dailyFigure.scrollIntoView({ block: "nearest" });
-    });
+    title.textContent = row.stage.label;
+    const status = document.createElement("span");
+    status.textContent = row.status;
+    button.append(title, status);
+    button.addEventListener("click", () => select(index));
     return button;
   });
   function select(index) {
     activePattern = index;
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-    const { stage, effect, status, organ } = patternResults[index];
+    const { stage, effect, status, organ, reference } = patternResults[index];
+    document.querySelector("#daily-reference").textContent = reference;
     const selectedStage = { ...stage, summary: stage.label + " · " + status + " — " + effect };
     if (organ) {
       selectedStage.markers = [{ ...organ, detail: effect }];
@@ -314,6 +310,8 @@ function showHealthyHabit(id) {
   const habit = healthyHabits[id];
   habitLesson.dataset.habitView = id;
   mealCalculator.hidden = id !== "food";
+  document.querySelector("#daily-reference").hidden = id !== "food";
+  document.querySelector("#daily-method").hidden = id !== "food";
   habitAction.textContent = habit.title;
   setIssueTone(habitLesson, habit);
   for (const button of habitButtons) button.setAttribute("aria-pressed", String(button.dataset.habit === id));
