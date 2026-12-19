@@ -246,7 +246,9 @@ a { color: inherit; }
 .habit-guidance { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
 .habit-guidance h3, .habit-guidance strong { color: var(--green); }
 .habit-guidance .habit-start { padding: 8px 10px; border-radius: 8px; background: #edf4eb; }
-.habit-copy .habit-source { margin-top: 8px; font-size: .8rem; }
+.habit-controls .habit-guidance { margin: 0 0 14px; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--line); }
+.habit-meals { margin: 0; padding: 8px 12px 8px 30px; background: #edf4eb; border-radius: 8px; }
+.habit-lesson .habit-source { margin-top: 8px; font-size: .8rem; }
 #habit-body-sources { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 @media (max-width: 700px) {
   .issue-result, .habit-lesson { grid-template-columns: minmax(0, 1fr); }
