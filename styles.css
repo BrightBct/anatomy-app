@@ -246,18 +246,23 @@ a { color: inherit; }
 .habit-guidance .habit-start { padding: 8px 10px; border-radius: 8px; background: #edf4eb; }
 .habit-lesson[data-habit-view="food"] #habit-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .nutrient-role { display: block; margin-top: 2px; font-size: .84em; font-weight: 400; }
-#meal-calculator { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); }
-#meal-calculator > summary { cursor: pointer; color: var(--green); font-weight: 650; padding: 6px 0; }
-#meal-breakdown { margin-top: 10px; }
-#meal-fields { margin: 12px 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+#meal-calculator h4 { margin: 16px 0 4px; }
+#meal-calculator .daily-fields { margin: 8px 0 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
 #meal-message { display: inline-block; margin-inline-start: 6px; }
-#meal-results { margin: 16px 0 10px; padding: 12px; background: var(--issue-tint); border-radius: 8px; }
-#meal-energy { font-size: 1.08rem; font-weight: 700; color: var(--green); }
+#meal-results { grid-area: findings; min-width: 0; }
+#meal-breakdown { display: grid; gap: 6px; margin: 8px 0 12px; }
+.daily-finding { display: grid; gap: 3px; width: 100%; padding: 9px 12px; text-align: start; background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; font: inherit; cursor: pointer; }
+.daily-finding strong { color: var(--green); }
+.daily-finding[data-attention="true"] strong { color: #87450d; }
+.daily-finding[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--green); }
+.daily-finding small { color: var(--muted); }
+.habit-lesson[data-habit-view="food"] { grid-template-areas: "controls controls" "diagram findings" "details findings"; grid-template-rows: auto auto 1fr; }
 .habit-lesson .habit-source { margin-top: 8px; font-size: .8rem; }
 #habit-body-sources { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 @media (max-width: 700px) {
   .issue-result, .habit-lesson { grid-template-columns: minmax(0, 1fr); }
   .habit-lesson { grid-template-areas: "controls" "diagram" "details"; grid-template-rows: auto; }
+  .habit-lesson[data-habit-view="food"] { grid-template-areas: "controls" "findings" "diagram" "details"; }
 }
 @media (max-width: 480px) {
   .habit-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -5,11 +5,12 @@ const habitBlood = { ...riskMarkers.blood, point: intestineToBlood.at(-1) };
 
 const healthyHabits = {
   food: {
-    color: "#23664b", tint: "#e5f2e9", title: "สารอาหารช่วยร่างกายอย่างไร?",
+    color: "#23664b", tint: "#e5f2e9", title: "ถ้ากินแบบนี้ทุกวัน ร่างกายจะได้รับผลอย่างไร?",
     stages: [
       {
         label: "คาร์โบไฮเดรตที่ย่อยได้", effect: "ให้พลังงานแก่สมอง", unit: "กรัม", kcalPerGram: 4,
-        sampleAmount: 50,
+        key: "carbs", sampleAmount: 240,
+        low: "ถ้าได้รับคาร์โบไฮเดรตน้อยมากเป็นประจำ ร่างกายจะพึ่งไขมันเป็นแหล่งพลังงานมากขึ้น",
         summary: "คาร์โบไฮเดรตที่ย่อยได้ให้กลูโคส ซึ่งเป็นแหล่งพลังงานสำคัญของสมองและกล้ามเนื้อ",
         markers: [
           { ...riskMarkers.blood, detail: "เลือดพากลูโคสจากอาหารไปยังเซลล์ทั่วร่างกาย" },
@@ -20,7 +21,8 @@ const healthyHabits = {
       },
       {
         label: "โปรตีน", effect: "สร้างและซ่อมแซมกล้ามเนื้อ", unit: "กรัม", kcalPerGram: 4,
-        sampleAmount: 20,
+        key: "protein", sampleAmount: 65,
+        low: "ถ้าโปรตีนไม่พอต่อความต้องการจริงเป็นเวลานาน กล้ามเนื้ออาจซ่อมแซมได้ไม่เต็มที่ โดยเฉพาะเมื่อได้รับพลังงานไม่พอด้วย",
         summary: "ร่างกายใช้กรดอะมิโนจากโปรตีนเพื่อสร้างและซ่อมแซมเนื้อเยื่อ รวมถึงกล้ามเนื้อ",
         markers: [
           { ...riskMarkers.blood, detail: "กรดอะมิโนที่ได้จากโปรตีนถูกลำเลียงในเลือดไปยังเซลล์" },
@@ -31,31 +33,45 @@ const healthyHabits = {
       },
       {
         label: "ไขมัน", effect: "ช่วยลำไส้ดูดซึมวิตามิน", unit: "กรัม", kcalPerGram: 9,
-        sampleAmount: 10,
+        key: "fat", sampleAmount: 65,
+        low: "ถ้ากินไขมันน้อยมากต่อเนื่อง อาจได้รับกรดไขมันจำเป็นไม่พอ และดูดซึมวิตามินที่ละลายในไขมันได้ยากขึ้น",
         summary: "ร่างกายใช้ไขมันเป็นแหล่งพลังงาน ไขมันในมื้ออาหารยังช่วยให้ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K",
         markers: [{ ...riskMarkers.intestine, detail: "เมื่อมีไขมันในมื้ออาหาร ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K ได้ง่ายขึ้น" }],
         source: ["ไขมันในอาหาร · MedlinePlus", "https://medlineplus.gov/ency/patientinstructions/000104.htm"],
       },
       {
-        label: "ใยอาหาร", effect: "ช่วยให้ขับถ่ายง่ายขึ้น", unit: "กรัม", dailyValue: 28,
-        sampleAmount: 7,
+        label: "ใยอาหาร", effect: "ช่วยให้ขับถ่ายง่ายขึ้น", unit: "กรัม",
+        key: "fiber", sampleAmount: 16,
+        low: "ถ้ากินใยอาหารน้อยเป็นประจำ อุจจาระอาจแข็งและขับถ่ายยากขึ้น ปริมาณน้ำที่ดื่มก็มีส่วน",
         summary: "ใยอาหารจากพืชช่วยให้อุจจาระนิ่มและขับถ่ายง่ายขึ้น โดยเฉพาะเมื่อดื่มน้ำเพียงพอ",
         markers: [{ organ: "colon", name: "ลำไส้ใหญ่", point: [261, 373], label: [326, 370], detail: "ใยอาหารบางชนิดช่วยเพิ่มปริมาตรอุจจาระ ทำให้ลำไส้ใหญ่เคลื่อนอุจจาระได้ง่ายขึ้น" }],
         source: ["ใยอาหารและการขับถ่าย · NIDDK", "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition"],
       },
       {
-        label: "วิตามินเอ", effect: "ช่วยให้มองเห็นในที่แสงน้อย", unit: "ไมโครกรัม RAE", dailyValue: 900,
-        sampleAmount: 225,
+        label: "วิตามินเอ", effect: "ช่วยให้มองเห็นในที่แสงน้อย", unit: "ไมโครกรัม RAE",
+        key: "vitaminA", sampleAmount: 750,
+        low: "ถ้าได้รับวิตามินเอไม่พอต่อเนื่องจนเกิดภาวะขาด การมองเห็นในที่แสงน้อยอาจแย่ลง",
         summary: "วิตามินเอช่วยให้จอประสาทตาทำงานและมองเห็นในที่แสงน้อย",
         markers: [{ ...riskMarkers.eyes, detailName: "ดวงตา", detail: "จอประสาทตาใช้สารที่สร้างจากวิตามินเอในการรับแสง" }],
         source: ["วิตามินเอ · NIH", "https://ods.od.nih.gov/factsheets/VitaminA-Consumer/"],
       },
       {
-        label: "แคลเซียม", effect: "เป็นส่วนประกอบของกระดูกและฟัน", unit: "มก.", dailyValue: 1300,
-        sampleAmount: 325,
+        label: "แคลเซียม", effect: "เป็นส่วนประกอบของกระดูกและฟัน", unit: "มก.",
+        key: "calcium", sampleAmount: 900,
+        low: "ถ้าได้รับแคลเซียมไม่พอต่อเนื่อง ร่างกายอาจดึงแคลเซียมจากกระดูกมาใช้ ส่งผลให้กระดูกบางลงในระยะยาว",
         summary: "ร่างกายใช้แคลเซียมเป็นส่วนประกอบของกระดูกและฟัน",
         markers: [{ ...riskMarkers.bone, detail: "กระดูกสะสมแคลเซียมไว้ในโครงสร้าง ทำให้กระดูกแข็งแรง" }],
         source: ["แคลเซียม · NIH", "https://ods.od.nih.gov/factsheets/Calcium-Consumer/"],
+      },
+      {
+        key: "sodium", label: "โซเดียม", unit: "มก.", sampleAmount: 2600,
+        effect: "เกี่ยวข้องกับความดันเลือด",
+        summary: "โซเดียมมีส่วนช่วยรักษาสมดุลของเหลวและการส่งสัญญาณประสาท",
+        markers: [
+          { ...riskMarkers.vessels, detail: "เมื่อความดันเลือดสูง ผนังหลอดเลือดต้องรับแรงดันมากขึ้น" },
+          { ...riskMarkers.heart, detail: "ถ้าความดันเลือดสูงต่อเนื่อง หัวใจต้องออกแรงสูบฉีดมากขึ้น" },
+        ],
+        source: ["โซเดียมและความดันเลือด · WHO", "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction"],
       },
     ],
   },
@@ -164,41 +180,118 @@ const mealInputs = healthyHabits.food.stages.map(stage => {
   return input;
 });
 
+const dailyReferences = new Map(dailyNutrientGroups.flatMap(group => group.nutrients.map(n => [n.name, n])));
+const dailyFigure = habitLesson.querySelector(".habit-figure");
+const dailyCopy = habitLesson.querySelector(".habit-copy");
+let patternResults = [];
+let activePattern = 0;
+
+function assessPattern(stage, amount, profile, macroEnergy) {
+  const quantity = mealFormat.format(amount) + " " + stage.unit + "/วัน";
+  const result = (status, reference, effect, attention = false, organ) =>
+    ({ stage, organ, status, reference: quantity + " · " + reference, effect, attention });
+  if (stage.key === "sodium") {
+    if (amount < 1500) return result("ต่ำกว่าค่าอ้างอิง", "AI 1,500 มก./วัน",
+      "ตรวจว่ารวมโซเดียมจากอาหาร น้ำปลา ซอส และเครื่องปรุงแล้ว การประเมินสมดุลโซเดียมต้องพิจารณาการสูญเสียทางเหงื่อและปัจจัยอื่นด้วย");
+    const high = amount >= 2000;
+    return result(high ? "ถึงหรือเกินเกณฑ์จำกัด" : "ต่ำกว่าเกณฑ์จำกัด", "WHO แนะนำต่ำกว่า 2,000 มก./วัน",
+      high ? "ถ้ากินโซเดียมสูงเป็นประจำ ความดันเลือดอาจสูงขึ้น ทำให้หัวใจและหลอดเลือดรับภาระมากขึ้น" : "การจำกัดโซเดียมช่วยลดความเสี่ยงความดันเลือดสูง", high);
+  }
+  if (stage.key === "fat") {
+    if (!(macroEnergy > 0)) return result("ยังเทียบสัดส่วนไม่ได้", "ต้องทราบพลังงานจากอาหารหลักทั้งสามชนิด", stage.summary);
+    const share = amount * 9 / macroEnergy * 100;
+    const reference = "ประมาณ " + mealFormat.format(share) + "% ของพลังงาน · ช่วงอ้างอิง 20–35%";
+    if (share < 20) return result("ต่ำกว่าช่วงอ้างอิง", reference, stage.low, true);
+    if (share > 35) return result("สูงกว่าช่วงอ้างอิง", reference, "มื้อต่าง ๆ ให้พลังงานจากไขมันในสัดส่วนสูง ผลต่อหัวใจขึ้นกับชนิดไขมันด้วย โดยเฉพาะสัดส่วนของไขมันอิ่มตัว", true, riskMarkers.heart);
+    return result("อยู่ในช่วงอ้างอิง", reference, stage.summary);
+  }
+  const ref = dailyReferences.get(stage.label);
+  const target = dailyNutrientAmount(ref, profile);
+  const reference = ref.type + " " + mealFormat.format(target) + " " + stage.unit + "/วัน";
+  if (amount < target) return result("ต่ำกว่าค่าอ้างอิง", reference, stage.low, true);
+  const calciumLimit = profile.age < 51 ? 2500 : 2000;
+  if (stage.key === "calcium" && amount > calciumLimit) {
+    return result("เกินขีดจำกัดสูงสุด", "ขีดจำกัดตามวัย " + mealFormat.format(calciumLimit) + " มก./วัน", "แคลเซียมรวมจากอาหารและอาหารเสริมสูงกว่าขีดจำกัดตามวัย การได้มากเกินต่อเนื่อง โดยเฉพาะจากอาหารเสริม อาจเพิ่มความเสี่ยงนิ่วในไต", true, riskMarkers.kidneys);
+  }
+  if (stage.key === "vitaminA" && amount > 3000) {
+    return result("ควรดูแหล่งวิตามินเอ", reference, "ถ้าส่วนที่เป็นวิตามินเอสำเร็จรูปเกิน 3,000 ไมโครกรัม RAE ต่อวันต่อเนื่อง อาจเป็นอันตรายต่อตับ จึงต้องรู้แหล่งที่มาก่อนประเมินความเสี่ยงนี้", true, riskMarkers.liver);
+  }
+  if (macroEnergy > 0 && (stage.key === "carbs" || stage.key === "protein")) {
+    const share = amount * stage.kcalPerGram / macroEnergy * 100;
+    const upper = stage.key === "carbs" ? 65 : 35;
+    if (share > upper) return result("สัดส่วนพลังงานสูงกว่าช่วงอ้างอิง", reference,
+      "สารอาหารชนิดนี้ให้พลังงานประมาณ " + mealFormat.format(share) + "% ของพลังงานที่กรอก สูงกว่าขอบบนของช่วงอ้างอิง (" + upper +
+      "%) ถ้ากินแบบนี้เป็นประจำ สารอาหารหลักชนิดอื่นอาจมีสัดส่วนน้อยลง ผลขึ้นกับพลังงานรวมและอาหารที่เลือก", true);
+  }
+  return result("ถึงค่าอ้างอิง", reference, stage.summary);
+}
+
+function readPattern() {
+  const fields = mealForm.elements;
+  const profile = { age: fields.age.valueAsNumber, sex: fields.sex.value, weight: fields.weight.valueAsNumber };
+  const stages = healthyHabits.food.stages;
+  const amounts = mealInputs.map(input => input.valueAsNumber);
+  const macros = stages.filter(stage => stage.kcalPerGram);
+  const energy = macros.reduce((sum, stage) => sum + amounts[stages.indexOf(stage)] * stage.kcalPerGram, 0);
+  patternResults = stages.flatMap((stage, i) => Number.isFinite(amounts[i])
+    ? [assessPattern(stage, amounts[i], profile, energy)] : []);
+  patternResults.sort((a, b) => Number(b.attention) - Number(a.attention));
+  activePattern = 0;
+  document.querySelector("#daily-profile").textContent = (profile.sex === "male" ? "ชาย" : "หญิง") +
+    " อายุ " + profile.age + " ปี น้ำหนัก " + profile.weight + " กก. · เลือกผลเพื่อดูอวัยวะที่เกี่ยวข้อง";
+}
+
+function renderPattern() {
+  const ready = patternResults.length > 0;
+  mealResults.hidden = dailyFigure.hidden = dailyCopy.hidden = !ready;
+  const group = document.querySelector("#meal-breakdown");
+  group.replaceChildren();
+  if (!ready) return;
+  const buttons = patternResults.map((row, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "daily-finding";
+    button.dataset.attention = String(row.attention);
+    button.setAttribute("aria-controls", "habit-anatomy habit-stage-summary");
+    const title = document.createElement("strong");
+    title.textContent = row.stage.label + " · " + row.status;
+    const body = document.createElement("span");
+    body.textContent = row.effect;
+    const numbers = document.createElement("small");
+    numbers.textContent = row.reference;
+    button.append(title, body, numbers);
+    button.addEventListener("click", () => {
+      select(index);
+      dailyFigure.scrollIntoView({ block: "nearest" });
+    });
+    return button;
+  });
+  function select(index) {
+    activePattern = index;
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    const { stage, effect, status, organ } = patternResults[index];
+    const selectedStage = { ...stage, summary: stage.label + " · " + status + " — " + effect };
+    if (organ) {
+      selectedStage.markers = [{ ...organ, detail: effect }];
+      selectedStage.routes = [];
+    }
+    renderHabitStage(healthyHabits.food, selectedStage);
+  }
+  group.append(...buttons);
+  select(activePattern);
+}
+
 mealForm.addEventListener("input", () => {
-  if (!mealResults.hidden) mealMessage.textContent = "กดคำนวณอีกครั้งเพื่อดูผลจากปริมาณใหม่";
-  mealResults.hidden = true;
+  patternResults = [];
+  renderPattern();
+  mealMessage.textContent = "กดคำนวณเพื่อดูผลจากข้อมูลใหม่";
 });
 mealForm.addEventListener("submit", event => {
   event.preventDefault();
-  const calculatedMeal = healthyHabits.food.stages.map((stage, index) => {
-    const amount = mealInputs[index].valueAsNumber;
-    return { stage, index, amount, kcal: amount * (stage.kcalPerGram ?? 0) };
-  }).filter(item => item.amount > 0);
-  mealResults.hidden = calculatedMeal.length === 0;
-  mealMessage.textContent = calculatedMeal.length ? "" : "ใส่ปริมาณมากกว่า 0 อย่างน้อยหนึ่งช่อง";
-  const energy = calculatedMeal.reduce((sum, item) => sum + item.kcal, 0);
-  document.querySelector("#meal-energy").textContent = energy > 0
-    ? "พลังงานจากคาร์โบไฮเดรตที่ย่อยได้ โปรตีน และไขมันที่กรอก ≈ " + mealFormat.format(energy) + " kcal"
-    : "สัดส่วนเทียบกับค่าอ้างอิงต่อวันบนฉลากสหรัฐฯ";
-  const breakdown = document.querySelector("#meal-breakdown");
-  breakdown.replaceChildren();
-  for (const { stage, index, amount, kcal } of calculatedMeal) {
-    const result = document.createElement("button");
-    result.type = "button";
-    const quantity = mealFormat.format(amount) + " " + stage.unit;
-    const contribution = stage.kcalPerGram ? mealFormat.format(kcal) + " kcal"
-      : mealFormat.format(amount * 100 / stage.dailyValue) + "% ของค่าอ้างอิงต่อวัน";
-    result.textContent = stage.label + " " + quantity + " · " + contribution;
-    result.setAttribute("aria-controls", "habit-anatomy habit-organ-details");
-    result.addEventListener("click", () => {
-      const topic = habitSteps.children[index];
-      topic.click();
-      topic.focus();
-    });
-    breakdown.append(result);
-  }
-  if (calculatedMeal.length) habitSteps.children[calculatedMeal[0].index].click();
-  if (calculatedMeal.length) document.querySelector("#meal-result-title").focus();
+  readPattern();
+  renderPattern();
+  mealMessage.textContent = patternResults.length ? "" : "กรอกปริมาณสารอาหารอย่างน้อยหนึ่งช่อง";
+  if (patternResults.length) document.querySelector("#meal-result-title").focus();
   else mealInputs[0].focus();
 });
 
@@ -225,6 +318,14 @@ function showHealthyHabit(id) {
   setIssueTone(habitLesson, habit);
   for (const button of habitButtons) button.setAttribute("aria-pressed", String(button.dataset.habit === id));
   for (const section of habitGuidance) section.hidden = section.dataset.habitGuidance !== id;
+
+  habitSteps.hidden = id === "food";
+  if (id === "food") {
+    renderPattern();
+    return;
+  }
+  mealResults.hidden = true;
+  dailyFigure.hidden = dailyCopy.hidden = false;
 
   const stepButtons = habit.stages.map(({ label, effect }, index) => {
     const button = document.createElement("button");
@@ -256,4 +357,5 @@ for (const button of habitButtons) {
   });
 }
 
+readPattern();
 showHealthyHabit("food");
