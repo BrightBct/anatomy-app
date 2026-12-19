@@ -8,11 +8,11 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=643de2f525">
+  <link rel="stylesheet" href="./styles.css?v=b7890c1837">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
   <script src="./issues.js?v=c1be1bb6ca" defer></script>
-  <script src="./healthy-habits.js?v=0a4b0464ab" defer></script>
+  <script src="./healthy-habits.js?v=c974cb3392" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -270,13 +270,13 @@
           <section class="habit-guidance" data-habit-guidance="food">
             <h3>กินอาหารให้หลากหลาย</h3>
             <p>สลับชนิดของธัญพืช ผัก ผลไม้ และแหล่งโปรตีนในแต่ละมื้อหรือแต่ละวัน เพื่อให้ได้สารอาหารหลายชนิด ลองสลับมื้อแบบนี้ได้</p>
-            <p id="plate-instruction">แตะปลาย่างบนจานเพื่อตามดูว่าโปรตีนไปไหน</p>
+            <p id="plate-instruction">แตะปลานิลย่างบนจานเพื่อตามดูว่าโปรตีนไปไหน</p>
             <div class="meal-setting">
               <div class="meal-plate" role="group" aria-label="จานข้าวกล้อง ผักลวก และแหล่งโปรตีน">
                 <span class="plate-vegetables"><span aria-hidden="true">🥦</span>ผักลวก</span>
                 <span class="plate-rice"><span aria-hidden="true">🍚</span>ข้าวกล้อง</span>
                 <button type="button" id="plate-protein" data-food="fish" aria-describedby="plate-instruction" aria-controls="plate-result habit-anatomy habit-organ-details">
-                  <span class="plate-protein-art" aria-hidden="true"></span><span id="plate-food-name">ปลาย่าง</span>
+                  <span class="plate-protein-art" aria-hidden="true"></span><span id="plate-food-name">ปลานิลย่าง</span>
                 </button>
               </div>
               <span class="plate-fruit"><span aria-hidden="true">🍊</span>ส้ม</span>
@@ -290,18 +290,23 @@
         </div>
         <figure class="issue-figure habit-figure">
           <div id="plate-result" class="plate-result" hidden>
-            <h3>กินต่างกันแค่ไหน ถึงได้โปรตีนประมาณ 7 กรัม?</h3>
-            <div class="plate-options" role="group" aria-label="เลือกอาหารเพื่อดูบนแผนภาพ">
+            <h3>ถ้ากินน้ำหนักเท่ากัน จะได้โปรตีนเท่าไร?</h3>
+            <div class="plate-portion">
+              <label for="plate-grams">น้ำหนักอาหารแต่ละชนิด <strong id="plate-weight"></strong></label>
+              <input id="plate-grams" type="range" min="25" max="250" step="5" value="100" aria-controls="plate-values plate-explanation">
+            </div>
+            <div class="plate-options" id="plate-values" role="group" aria-label="เลือกอาหารเพื่อดูบนแผนภาพ">
               <button type="button" data-plate-choice="fish" data-food="fish" aria-pressed="true" aria-controls="habit-anatomy habit-organ-details">
                 <span class="plate-protein-art" aria-hidden="true"></span>
-                <strong>ปลาย่าง</strong><span>โปรตีนจากสัตว์</span><b>ประมาณ 30 กรัม</b>
+                <strong>ปลานิลย่าง</strong><span>โปรตีนจากสัตว์</span><b data-protein-grams></b>
               </button>
               <button type="button" data-plate-choice="tofu" data-food="tofu" aria-pressed="false" aria-controls="habit-anatomy habit-organ-details">
                 <span class="plate-protein-art" aria-hidden="true"></span>
-                <strong>เต้าหู้</strong><span>โปรตีนจากถั่วเหลือง</span><b>ประมาณ ¼ ถ้วยตวง</b>
+                <strong>เต้าหู้แข็ง</strong><span>โปรตีนจากถั่วเหลือง</span><b data-protein-grams></b>
               </button>
             </div>
-            <small>ตัวอย่างปริมาณอาหารจาก <a href="https://medlineplus.gov/ency/article/002467.htm">MedlinePlus</a> ปริมาณโปรตีนจริงขึ้นอยู่กับชนิดของปลาและเต้าหู้</small>
+            <p id="plate-explanation" role="status"></p>
+            <small>ค่าประมาณจาก USDA สำหรับ <a href="https://fdc.nal.usda.gov/food-details/175177/nutrients">เนื้อปลานิลสุกด้วยความร้อนแห้ง</a> และ <a href="https://fdc.nal.usda.gov/food-details/172475/nutrients">เต้าหู้แข็งชนิดใช้แคลเซียมซัลเฟต ก่อนปรุง</a></small>
             <strong id="plate-route-title" tabindex="-1"></strong>
             <span>ทั้งสองอย่างถูกย่อยเป็นกรดอะมิโน แล้วลำเลียงไปยังกล้ามเนื้อผ่านเส้นทางเดียวกัน</span>
           </div>

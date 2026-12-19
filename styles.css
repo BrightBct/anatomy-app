@@ -265,7 +265,11 @@ a { color: inherit; }
 .plate-options button { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 12px 4px; min-width: 0; border: 2px solid #bccdc3; border-radius: 12px; color: var(--ink); background: #fff; font: inherit; cursor: pointer; }
 .plate-options button[aria-pressed="true"] { border-color: var(--green); background: #e8f4e9; }
 .plate-options button[aria-pressed="true"]::after { content: "✓"; position: absolute; right: 6px; top: 4px; color: var(--green); font-weight: bold; }
-.plate-options b { font-size: .9rem; }
+.plate-options b { font-size: clamp(1rem, 2vw, 1.3rem); line-height: 1.35; color: var(--green); }
+.plate-portion, #plate-explanation { width: min(100%, 400px); }
+.plate-portion label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.plate-portion input[type="range"] { width: 100%; min-height: 32px; padding: 0; accent-color: var(--green); cursor: pointer; }
+.plate-result #plate-explanation { margin: 0; padding: 8px 12px; border-radius: 8px; background: #edf4eb; color: var(--ink); text-align: start; }
 .plate-result small { max-width: 400px; color: var(--muted); }
 #plate-route-title { margin-top: 4px; }
 .habit-lesson .habit-source { margin-top: 8px; font-size: .8rem; }

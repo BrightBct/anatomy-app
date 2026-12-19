@@ -148,7 +148,32 @@ const plateProtein = document.querySelector("#plate-protein");
 const plateResult = document.querySelector("#plate-result");
 const plateChoices = [...document.querySelectorAll("[data-plate-choice]")];
 const plateRouteTitle = document.querySelector("#plate-route-title");
-const plateFoods = { fish: "ปลาย่าง", tofu: "เต้าหู้" };
+const plateFoods = { fish: "ปลานิลย่าง", tofu: "เต้าหู้แข็ง" };
+const proteinPer100g = { fish: 26.15, tofu: 17.27 };
+const plateGrams = document.querySelector("#plate-grams");
+const gramFormat = new Intl.NumberFormat("th-TH", { maximumFractionDigits: 1 });
+
+function updatePlateAmounts() {
+  const weight = plateGrams.valueAsNumber;
+  const selected = plateProtein.dataset.food;
+  const alternative = selected === "fish" ? "tofu" : "fish";
+  const amounts = {};
+  for (const choice of plateChoices) {
+    const food = choice.dataset.plateChoice;
+    amounts[food] = proteinPer100g[food] * weight / 100;
+    choice.querySelector("[data-protein-grams]").textContent = "โปรตีน " + gramFormat.format(amounts[food]) + " กรัม";
+  }
+  document.querySelector("#plate-weight").textContent = weight + " กรัม";
+  plateGrams.setAttribute("aria-valuetext", weight + " กรัมต่อชนิด");
+  const difference = gramFormat.format(Math.abs(amounts[selected] - amounts[alternative]));
+  const direction = amounts[selected] > amounts[alternative] ? "มากกว่า" : "น้อยกว่า";
+  const equivalentWeight = Math.round(amounts[selected] * 100 / proteinPer100g[alternative]);
+  document.querySelector("#plate-explanation").textContent =
+    "ที่น้ำหนัก " + weight + " กรัม " + plateFoods[selected] + " ให้โปรตีน" + direction + plateFoods[alternative] +
+    " ประมาณ " + difference + " กรัม ถ้าต้องการโปรตีนใกล้เคียงกัน ให้เทียบกับ" +
+    plateFoods[alternative] + " ประมาณ " + equivalentWeight + " กรัม";
+}
+plateGrams.addEventListener("input", updatePlateAmounts);
 
 function showPlateProtein(food) {
   const habit = healthyHabits.food;
@@ -176,6 +201,7 @@ function showPlateProtein(food) {
     sources: [digestionSource, protein.source],
   });
   plateProtein.dataset.food = food;
+  updatePlateAmounts();
   document.querySelector("#plate-food-name").textContent = name;
   document.querySelector("#plate-instruction").textContent = "แตะ" + name + "บนจานเพื่อตามดูว่าโปรตีนไปไหน";
   plateRouteTitle.textContent = "เส้นทางโปรตีนจาก" + name;
@@ -212,7 +238,7 @@ function showHealthyHabit(id) {
   const habit = healthyHabits[id];
   plateProtein.dataset.food = "fish";
   document.querySelector("#plate-food-name").textContent = plateFoods.fish;
-  document.querySelector("#plate-instruction").textContent = "แตะปลาย่างบนจานเพื่อตามดูว่าโปรตีนไปไหน";
+  document.querySelector("#plate-instruction").textContent = "แตะปลานิลย่างบนจานเพื่อตามดูว่าโปรตีนไปไหน";
   habitAction.textContent = habit.title;
   setIssueTone(habitLesson, habit);
   for (const button of habitButtons) button.setAttribute("aria-pressed", String(button.dataset.habit === id));
