@@ -175,8 +175,15 @@ const mealInputs = healthyHabits.food.stages.map(stage => {
   input.step = "0.01";
   input.inputMode = "decimal";
   input.defaultValue = String(stage.sampleAmount);
-  label.append(input);
-  document.querySelector("#meal-fields").append(label);
+  input.id = "meal-" + stage.key;
+  label.htmlFor = input.id;
+  const reference = document.createElement("small");
+  reference.id = input.id + "-reference";
+  input.setAttribute("aria-describedby", reference.id);
+  const field = document.createElement("div");
+  field.className = "meal-nutrient";
+  field.append(label, input, reference);
+  document.querySelector("#meal-fields").append(field);
   return input;
 });
 
@@ -244,7 +251,7 @@ function renderDailyCalculations(stages, amounts, profile, energy) {
       if (energy > 0) {
         detail += "พลังงานจากคาร์โบไฮเดรต โปรตีน และไขมันที่กรอก = " + energyTerms.join(" + ") +
           " = " + fmt(energy) + " kcal/วัน เมื่อเทียบกับพลังงานนี้ ช่วงไขมัน = " + fmt(energy) +
-          " × (20–35%) ÷ 9 ≈ " + fmt(energy * .2 / 9) + "–" + fmt(energy * .35 / 9) +
+          " × (20–35%) ÷ 9 ≈ " + fatGramRange(energy) +
           " กรัม/วัน · " + intake + " คิดเป็น " + fmt(amount * 9 / energy * 100) + "%";
       } else {
         detail += intake + " · การแปลงเป็นกรัมต้องกรอกสารอาหารหลักทั้งสามชนิดและมีพลังงานรวมมากกว่าศูนย์";
@@ -271,13 +278,52 @@ function renderDailyCalculations(stages, amounts, profile, energy) {
   renderIssueSteps(document.querySelector("#daily-calculations"), rows);
 }
 
-function readPattern() {
+function readMealFields() {
   const fields = mealForm.elements;
   const profile = { age: fields.age.valueAsNumber, sex: fields.sex.value, weight: fields.weight.valueAsNumber };
   const stages = healthyHabits.food.stages;
   const amounts = mealInputs.map(input => input.valueAsNumber);
-  const macros = stages.filter(stage => stage.kcalPerGram);
-  const energy = macros.reduce((sum, stage) => sum + amounts[stages.indexOf(stage)] * stage.kcalPerGram, 0);
+  const energy = stages.reduce((sum, stage, index) => {
+    if (!stage.kcalPerGram) return sum;
+    return mealInputs[index].validity.valid ? sum + amounts[index] * stage.kcalPerGram : NaN;
+  }, 0);
+  return { stages, amounts, profile, energy };
+}
+
+function inlineMealReferences({ stages, profile, energy }) {
+  const fields = mealForm.elements;
+  stages.forEach((stage, index) => {
+    const hint = mealInputs[index].nextElementSibling;
+    if (!fields.age.validity.valid) {
+      hint.textContent = "กรอกอายุ 19–120 ปีเพื่อดูเกณฑ์";
+      return;
+    }
+    if (stage.key === "protein" && !fields.weight.validity.valid) {
+      hint.textContent = "กรอกน้ำหนักตัวเพื่อดูปริมาณที่แนะนำ";
+      return;
+    }
+    if (stage.key === "fat") {
+      hint.textContent = energy > 0
+        ? "ช่วงอ้างอิง ≈ " + fatGramRange(energy) + " กรัม/วัน (20–35% ของพลังงานที่กรอก)"
+        : "ช่วงอ้างอิง 20–35% ของพลังงานต่อวัน";
+      return;
+    }
+    const ref = dailyReferences.get(stage.label);
+    const amount = mealFormat.format(dailyNutrientAmount(ref, profile));
+    const prefix = ref.type === "AI" ? "ค่าอ้างอิง " : "แนะนำ ";
+    hint.textContent = prefix + amount + " " + stage.unit + "/วัน";
+    if (stage.key === "sodium") hint.textContent += " · WHO แนะนำต่ำกว่า 2,000 มก./วัน";
+  });
+}
+
+function fatGramRange(energy) {
+  return mealFormat.format(energy * .2 / 9) + "–" + mealFormat.format(energy * .35 / 9);
+}
+
+function readPattern() {
+  const data = readMealFields();
+  inlineMealReferences(data);
+  const { stages, amounts, profile, energy } = data;
   patternResults = stages.flatMap((stage, i) => Number.isFinite(amounts[i])
     ? [assessPattern(stage, amounts[i], profile, energy)] : []);
   patternResults.sort((a, b) => Number(b.attention) - Number(a.attention));
@@ -389,6 +435,7 @@ function renderPattern() {
 }
 
 mealForm.addEventListener("input", () => {
+  inlineMealReferences(readMealFields());
   patternResults = [];
   renderPattern();
   mealMessage.textContent = "กดคำนวณเพื่อดูผลจากข้อมูลใหม่";

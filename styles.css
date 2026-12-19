@@ -253,6 +253,10 @@ a { color: inherit; }
 .daily-profile-fields { background: #f4f8f3; }
 #meal-form .daily-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #meal-form .daily-intake-fields .daily-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#meal-fields .meal-nutrient { display: grid; align-self: stretch; align-items: start; min-width: 0; grid-row: span 3; grid-template-rows: subgrid; row-gap: 4px; }
+#meal-fields .meal-nutrient label { align-self: end; }
+#meal-fields .meal-nutrient input { margin: 0; }
+#meal-fields .meal-nutrient small { color: var(--green); font-size: .81rem; line-height: 1.5; }
 .daily-actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 16px; }
 #meal-form .play-button { background: var(--green); color: white; }
 #meal-results { grid-area: findings; min-width: 0; padding-top: 18px; border-top: 1px solid var(--line); }
