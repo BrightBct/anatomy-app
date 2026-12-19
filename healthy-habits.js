@@ -10,6 +10,8 @@ const healthyHabits = {
       {
         label: "คาร์โบไฮเดรตที่ย่อยได้", effect: "ให้พลังงานแก่สมอง", unit: "กรัม", kcalPerGram: 4,
         key: "carbs", sampleAmount: 240,
+        shortTerm: "หลังย่อย คาร์โบไฮเดรตให้กลูโคสที่สมองและกล้ามเนื้อใช้เป็นพลังงาน ปริมาณรวมต่อวันบอกระดับน้ำตาลหลังมื้อหนึ่งไม่ได้",
+        usualLongTerm: "คาร์โบไฮเดรตเป็นแหล่งพลังงานประจำวันของสมองและกล้ามเนื้อ ผลต่อสุขภาพยังขึ้นกับชนิดอาหารและพลังงานรวม",
         low: "ถ้าได้รับคาร์โบไฮเดรตน้อยมากเป็นประจำ ร่างกายจะพึ่งไขมันเป็นแหล่งพลังงานมากขึ้น",
         summary: "คาร์โบไฮเดรตที่ย่อยได้ให้กลูโคส ซึ่งเป็นแหล่งพลังงานสำคัญของสมองและกล้ามเนื้อ",
         markers: [
@@ -22,6 +24,8 @@ const healthyHabits = {
       {
         label: "โปรตีน", effect: "สร้างและซ่อมแซมกล้ามเนื้อ", unit: "กรัม", kcalPerGram: 4,
         key: "protein", sampleAmount: 65,
+        shortTerm: "เมื่อมื้ออาหารมีโปรตีน ร่างกายจะย่อยเป็นกรดอะมิโนที่กล้ามเนื้อนำไปใช้สร้างและซ่อมแซมเนื้อเยื่อ",
+        usualLongTerm: "การได้รับโปรตีนและพลังงานเพียงพอเป็นประจำช่วยให้ร่างกายมีวัตถุดิบสำหรับรักษามวลกล้ามเนื้อ",
         low: "ถ้าโปรตีนไม่พอต่อความต้องการจริงเป็นเวลานาน กล้ามเนื้ออาจซ่อมแซมได้ไม่เต็มที่ โดยเฉพาะเมื่อได้รับพลังงานไม่พอด้วย",
         summary: "ร่างกายใช้กรดอะมิโนจากโปรตีนเพื่อสร้างและซ่อมแซมเนื้อเยื่อ รวมถึงกล้ามเนื้อ",
         markers: [
@@ -34,6 +38,8 @@ const healthyHabits = {
       {
         label: "ไขมัน", effect: "ช่วยลำไส้ดูดซึมวิตามิน", unit: "กรัม", kcalPerGram: 9,
         key: "fat", sampleAmount: 65,
+        shortTerm: "ไขมันในมื้ออาหารช่วยให้ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K ได้ ปริมาณที่ดูดซึมขึ้นกับอาหารในมื้อนั้น",
+        usualLongTerm: "ไขมันช่วยให้ได้รับกรดไขมันจำเป็นอย่างต่อเนื่อง ผลต่อหัวใจยังขึ้นกับชนิดของไขมันที่เลือกกิน",
         low: "ถ้ากินไขมันน้อยมากต่อเนื่อง อาจได้รับกรดไขมันจำเป็นไม่พอ และดูดซึมวิตามินที่ละลายในไขมันได้ยากขึ้น",
         summary: "ร่างกายใช้ไขมันเป็นแหล่งพลังงาน ไขมันในมื้ออาหารยังช่วยให้ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K",
         markers: [{ ...riskMarkers.intestine, detail: "เมื่อมีไขมันในมื้ออาหาร ลำไส้เล็กดูดซึมวิตามิน A, D, E และ K ได้ง่ายขึ้น" }],
@@ -42,6 +48,8 @@ const healthyHabits = {
       {
         label: "ใยอาหาร", effect: "ช่วยให้ขับถ่ายง่ายขึ้น", unit: "กรัม",
         key: "fiber", sampleAmount: 16,
+        shortTerm: "ใยอาหารบางชนิดช่วยอุ้มน้ำและเพิ่มปริมาตรอุจจาระเมื่ออาหารผ่านลำไส้ ผลต่อการขับถ่ายขึ้นกับน้ำที่ดื่มด้วย",
+        usualLongTerm: "การได้รับใยอาหารพร้อมน้ำเพียงพอเป็นประจำช่วยให้ขับถ่ายสม่ำเสมอ",
         low: "ถ้ากินใยอาหารน้อยเป็นประจำ อุจจาระอาจแข็งและขับถ่ายยากขึ้น ปริมาณน้ำที่ดื่มก็มีส่วน",
         summary: "ใยอาหารจากพืชช่วยให้อุจจาระนิ่มและขับถ่ายง่ายขึ้น โดยเฉพาะเมื่อดื่มน้ำเพียงพอ",
         markers: [{ organ: "colon", name: "ลำไส้ใหญ่", point: [261, 373], label: [326, 370], detail: "ใยอาหารบางชนิดช่วยเพิ่มปริมาตรอุจจาระ ทำให้ลำไส้ใหญ่เคลื่อนอุจจาระได้ง่ายขึ้น" }],
@@ -50,6 +58,8 @@ const healthyHabits = {
       {
         label: "วิตามินเอ", effect: "ช่วยให้มองเห็นในที่แสงน้อย", unit: "ไมโครกรัม RAE",
         key: "vitaminA", sampleAmount: 750,
+        shortTerm: "ร่างกายใช้วิตามินเอที่สะสมไว้ในตับได้ ปริมาณที่กินวันเดียวจึงบอกได้ยากว่าจะมีผลต่อการมองเห็นหรือไม่",
+        usualLongTerm: "การได้รับวิตามินเอเพียงพอต่อเนื่องช่วยรักษาการมองเห็นในที่แสงน้อย",
         low: "ถ้าได้รับวิตามินเอไม่พอต่อเนื่องจนเกิดภาวะขาด การมองเห็นในที่แสงน้อยอาจแย่ลง",
         summary: "วิตามินเอช่วยให้จอประสาทตาทำงานและมองเห็นในที่แสงน้อย",
         markers: [{ ...riskMarkers.eyes, detailName: "ดวงตา", detail: "จอประสาทตาใช้สารที่สร้างจากวิตามินเอในการรับแสง" }],
@@ -58,6 +68,8 @@ const healthyHabits = {
       {
         label: "แคลเซียม", effect: "เป็นส่วนประกอบของกระดูกและฟัน", unit: "มก.",
         key: "calcium", sampleAmount: 900,
+        shortTerm: "ร่างกายควบคุมระดับแคลเซียมในเลือดเพื่อให้ประสาทและกล้ามเนื้อทำงานได้ ความแข็งแรงของกระดูกดูจากอาหารวันเดียวไม่ได้",
+        usualLongTerm: "การได้รับแคลเซียมเพียงพอเป็นประจำช่วยรักษาโครงสร้างกระดูก",
         low: "ถ้าได้รับแคลเซียมไม่พอต่อเนื่อง ร่างกายอาจดึงแคลเซียมจากกระดูกมาใช้ ส่งผลให้กระดูกบางลงในระยะยาว",
         summary: "ร่างกายใช้แคลเซียมเป็นส่วนประกอบของกระดูกและฟัน",
         markers: [{ ...riskMarkers.bone, detail: "กระดูกสะสมแคลเซียมไว้ในโครงสร้าง ทำให้กระดูกแข็งแรง" }],
@@ -65,13 +77,17 @@ const healthyHabits = {
       },
       {
         key: "sodium", label: "โซเดียม", unit: "มก.", sampleAmount: 2600,
+        shortTerm: "ไตช่วยปรับปริมาณโซเดียมและน้ำในร่างกาย หลังมื้อเค็มร่างกายอาจกักน้ำมากขึ้น",
         effect: "เกี่ยวข้องกับความดันเลือด",
         summary: "โซเดียมมีส่วนช่วยรักษาสมดุลของเหลวและการส่งสัญญาณประสาท",
         markers: [
           { ...riskMarkers.vessels, detail: "เมื่อความดันเลือดสูง ผนังหลอดเลือดต้องรับแรงดันมากขึ้น" },
           { ...riskMarkers.heart, detail: "ถ้าความดันเลือดสูงต่อเนื่อง หัวใจต้องออกแรงสูบฉีดมากขึ้น" },
         ],
-        source: ["โซเดียมและความดันเลือด · WHO", "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction"],
+        sources: [
+          ["โซเดียมกับสมดุลน้ำ · American Heart Association", "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sodium/sodium-and-salt"],
+          ["โซเดียมและความดันเลือด · WHO", "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction"],
+        ],
       },
     ],
   },
@@ -191,6 +207,7 @@ const dailyReferences = new Map(dailyNutrientGroups.flatMap(group => group.nutri
 const dailyFigure = habitLesson.querySelector(".habit-figure");
 const dailyCopy = habitLesson.querySelector(".habit-copy");
 let patternResults = [];
+let lastSubmittedMeal;
 let activePattern = null;
 let overviewMarkers = [];
 const diagramHitContext = document.createElement("canvas").getContext("2d");
@@ -198,7 +215,7 @@ const diagramHitContext = document.createElement("canvas").getContext("2d");
 function assessPattern(stage, amount, profile, macroEnergy) {
   const quantity = mealFormat.format(amount) + " " + stage.unit + "/วัน";
   const result = (status, reference, effect, attention = false, organ) =>
-    ({ stage, organ, status, reference: quantity + " · " + reference, effect, attention });
+    ({ stage, organ, amount, benchmark: reference, status, reference: quantity + " · " + reference, effect, attention });
   if (stage.key === "sodium") {
     if (amount < 1500) return { needsContext: true, ...result("ต่ำกว่าค่าอ้างอิง", "AI 1,500 มก./วัน",
       "ตรวจว่ารวมโซเดียมจากอาหาร น้ำปลา ซอส และเครื่องปรุงแล้ว การประเมินสมดุลโซเดียมต้องพิจารณาการสูญเสียทางเหงื่อและปัจจัยอื่นด้วย") };
@@ -229,7 +246,7 @@ function assessPattern(stage, amount, profile, macroEnergy) {
   if (macroEnergy > 0 && (stage.key === "carbs" || stage.key === "protein")) {
     const share = amount * stage.kcalPerGram / macroEnergy * 100;
     const upper = stage.key === "carbs" ? 65 : 35;
-    if (share > upper) return result("สัดส่วนพลังงานสูงกว่าช่วงอ้างอิง", reference,
+    if (share > upper) return result("สัดส่วนพลังงานสูงกว่าช่วงอ้างอิง", reference + " · พลังงาน " + mealFormat.format(share) + "% (ขอบบน " + upper + "%)",
       "สารอาหารชนิดนี้ให้พลังงานประมาณ " + mealFormat.format(share) + "% ของพลังงานที่กรอก สูงกว่าขอบบนของช่วงอ้างอิง (" + upper +
       "%) ถ้ากินแบบนี้เป็นประจำ สารอาหารหลักชนิดอื่นอาจมีสัดส่วนน้อยลง ผลขึ้นกับพลังงานรวมและอาหารที่เลือก", true);
   }
@@ -332,11 +349,100 @@ function readPattern() {
   renderDailyCalculations(stages, amounts, profile, energy);
   document.querySelector("#daily-profile").textContent = (profile.sex === "male" ? "ชาย" : "หญิง") +
     " อายุ " + profile.age + " ปี น้ำหนัก " + profile.weight + " กก.";
+  return { profile, rows: patternResults, energy };
 }
 
 function patternMarkers(row) {
   // Blood transports nutrients to their destinations. Sodium also affects the vessels themselves.
   return row.organ ? [row.organ] : row.stage.markers.filter(marker => marker.name !== riskMarkers.blood.name);
+}
+
+function mealOrganGroups(rows) {
+  const groups = new Map();
+  for (const row of rows.filter(row => row.attention)) {
+    for (const marker of patternMarkers(row)) {
+      if (!groups.has(marker.organ)) groups.set(marker.organ, { marker, rows: [] });
+      groups.get(marker.organ).rows.push(row);
+    }
+  }
+  return groups;
+}
+
+function renderMealComparison(before, after) {
+  const panel = document.querySelector("#meal-comparison");
+  panel.hidden = false;
+  if (!before) {
+    document.querySelector("#meal-organ-changes").replaceChildren();
+    document.querySelector("#meal-changes").textContent = "ใช้ผลนี้เป็นรอบแรก ลองปรับค่าแล้วกดคำนวณอีกครั้งเพื่อดูว่าอวัยวะใดเปลี่ยน";
+    return;
+  }
+  const changes = [];
+  const fmt = number => mealFormat.format(number);
+  for (const [key, label, unit] of [["age", "อายุ", "ปี"], ["weight", "น้ำหนัก", "กก."], ["sex", "เพศที่ใช้เทียบเกณฑ์", ""]]) {
+    if (before.profile[key] === after.profile[key]) continue;
+    const value = p => key === "sex" ? (p.sex === "male" ? "ชาย" : "หญิง") : fmt(p[key]);
+    changes.push(label + " " + value(before.profile) + " → " + value(after.profile) + " " + unit);
+  }
+  for (const stage of healthyHabits.food.stages) {
+    const previous = before.rows.find(row => row.stage === stage);
+    const current = after.rows.find(row => row.stage === stage);
+    if (previous?.amount === current?.amount) continue;
+    const value = row => row ? fmt(row.amount) + " " + stage.unit : "ไม่ได้กรอก";
+    changes.push(stage.label + " " + value(previous) + " → " + value(current));
+  }
+  document.querySelector("#meal-changes").textContent = changes.length
+    ? changes.join(" • ") : "ข้อมูลที่กรอกเหมือนรอบก่อน ผลบนแผนภาพจึงเหมือนเดิม";
+  const list = document.querySelector("#meal-organ-changes");
+  list.replaceChildren();
+  const oldGroups = mealOrganGroups(before.rows);
+  const newGroups = mealOrganGroups(after.rows);
+  const ids = [...new Set([...oldGroups.keys(), ...newGroups.keys()])];
+  const retained = id => oldGroups.has(id) && newGroups.has(id);
+  ids.sort((a, b) => Number(retained(a)) - Number(retained(b)));
+  for (const id of ids) {
+    const prior = oldGroups.get(id);
+    const next = newGroups.get(id);
+    const reasons = [];
+    for (const row of next?.rows ?? []) {
+      reasons.push(row.stage.label + row.status + " (" + row.reference + ")");
+    }
+    for (const row of prior?.rows ?? []) {
+      if (next?.rows.some(current => current.stage === row.stage)) continue;
+      const current = after.rows.find(current => current.stage === row.stage);
+      let reason = "รอบนี้เว้นช่องว่าง จึงยังประเมินไม่ได้";
+      if (current) {
+        reason = current.status + " (" + current.reference + ")";
+        if (current.attention) reason += " รอบนี้เกี่ยวข้องกับ" + patternMarkers(current).map(marker => marker.name).join("และ");
+        if (row.status === "สัดส่วนพลังงานสูงกว่าช่วงอ้างอิง" && !(after.energy > 0)) reason += " แต่ข้อมูลยังไม่พอเทียบสัดส่วนพลังงาน";
+      }
+      reasons.push(row.stage.label + "ที่เคยทำให้เน้นอวัยวะนี้ · " + reason);
+    }
+    const item = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = (next ?? prior).marker.name + " · " + (next ? (prior ? "ยังเน้นอยู่" : "เน้นเพิ่ม") : "เลิกเน้นในรอบนี้");
+    item.append(title, document.createTextNode(reasons.join(" • ")));
+    list.append(item);
+  }
+  if (!ids.length && changes.length) {
+    document.querySelector("#meal-changes").append(" · ทั้งสองรอบไม่มีอวัยวะที่เข้าเกณฑ์เน้นจากข้อมูลที่ประเมินได้");
+  }
+}
+
+function mealTimeEffects(row) {
+  const block = document.createElement("div");
+  block.className = "meal-time-effects";
+  const periods = row.needsContext ? [["ข้อมูลที่ต้องดูเพิ่ม", row.effect]] : [
+    ["ระยะสั้น", row.stage.shortTerm],
+    ["ระยะยาว หากกินแบบนี้เป็นประจำ", row.attention ? row.effect : (row.stage.usualLongTerm ?? row.effect)],
+  ];
+  for (const [label, text] of periods) {
+    const line = document.createElement("p");
+    const term = document.createElement("strong");
+    term.textContent = label;
+    line.append(term, document.createTextNode(text));
+    block.append(line);
+  }
+  return block;
 }
 
 function renderMealImpacts() {
@@ -358,11 +464,12 @@ function renderMealImpacts() {
     const effect = document.createElement("p");
     if (row.attention) {
       const organ = document.createElement("strong");
-      organ.textContent = patternMarkers(row).map(marker => marker.name).join("และ") + " — ";
+      organ.textContent = patternMarkers(row).map(marker => marker.name).join("และ");
       effect.append(organ);
     }
-    effect.append(row.effect);
-    card.append(title, amounts, effect);
+    card.append(title, amounts);
+    if (row.attention) card.append(effect);
+    card.append(mealTimeEffects(row));
     cards.append(card);
   }
   const note = document.querySelector("#meal-impact-note");
@@ -383,14 +490,9 @@ function renderMealImpacts() {
 }
 
 function renderPatternOverview() {
-  const groups = new Map();
+  const groups = mealOrganGroups(patternResults);
   const findings = patternResults.filter(row => row.attention);
-  for (const row of findings) {
-    for (const marker of patternMarkers(row)) {
-      if (!groups.has(marker.organ)) groups.set(marker.organ, { marker, rows: [] });
-      groups.get(marker.organ).rows.push(row);
-    }
-  }
+  document.querySelector("#daily-nutrient-times").replaceChildren();
   habitDetails.replaceChildren();
   habitBodySources.replaceChildren();
   document.querySelector("#daily-reference").textContent = "";
@@ -406,10 +508,11 @@ function renderPatternOverview() {
     for (const label of labels) label.setAttribute("aria-pressed", String(label.textContent === marker.name));
     renderIssueSteps(habitDetails, rows.map(row => ({
       name: marker.name + " · " + row.stage.label,
-      detail: row.status + " · " + row.reference + " — " + row.effect +
+      detail: row.status + " · " + row.reference +
         (row.stage.key === "sodium" ? " " + marker.detail : ""),
     })));
-    renderHabitSources(rows.map(row => row.stage.source));
+    [...habitDetails.querySelectorAll("dd")].forEach((element, index) => element.append(mealTimeEffects(rows[index])));
+    renderHabitSources(rows.flatMap(row => row.stage.sources ?? [row.stage.source]));
     habitDetails.tabIndex = -1;
     habitDetails.focus({ preventScroll: true });
     habitDetails.scrollIntoView({ block: "nearest" });
@@ -471,12 +574,13 @@ function renderPattern() {
     }
     const { stage, effect, status, organ, reference } = patternResults[index];
     document.querySelector("#daily-reference").textContent = reference;
-    const selectedStage = { ...stage, summary: stage.label + " · " + status + " — " + effect };
+    const selectedStage = { ...stage, summary: stage.label + " · " + status };
     if (organ) {
       selectedStage.markers = [{ ...organ, detail: effect }];
       selectedStage.routes = [];
     }
     renderHabitStage(healthyHabits.food, selectedStage);
+    document.querySelector("#daily-nutrient-times").append(mealTimeEffects(patternResults[index]));
   }
   group.append(overview, ...buttons);
   select(activePattern);
@@ -490,7 +594,11 @@ mealForm.addEventListener("input", () => {
 });
 mealForm.addEventListener("submit", event => {
   event.preventDefault();
-  readPattern();
+  const submitted = readPattern();
+  if (submitted.rows.length) {
+    renderMealComparison(lastSubmittedMeal, submitted);
+    lastSubmittedMeal = submitted;
+  }
   document.querySelector("#meal-choices").open = false;
   renderPattern();
   mealMessage.textContent = patternResults.length ? "" : "กรอกปริมาณสารอาหารอย่างน้อยหนึ่งช่อง";
@@ -499,6 +607,7 @@ mealForm.addEventListener("submit", event => {
 });
 
 function renderHabitStage(habit, stage) {
+  document.querySelector("#daily-nutrient-times").replaceChildren();
   overviewMarkers = [];
   habitSummary.textContent = stage.summary;
   const names = stage.markers.map(({ name }) => name).join(" และ");

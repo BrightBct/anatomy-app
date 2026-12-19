@@ -8,11 +8,11 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=8c87c4d398">
+  <link rel="stylesheet" href="./styles.css?v=2da4f149ff">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
   <script src="./issues.js?v=d1c9e3d3ef" defer></script>
-  <script src="./healthy-habits.js?v=5cb2445729" defer></script>
+  <script src="./healthy-habits.js?v=194faac61b" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -295,6 +295,11 @@
         <section id="meal-results" hidden>
           <h3 id="meal-result-title" tabindex="-1">ถ้ากินแบบนี้เป็นประจำ</h3>
           <p id="daily-profile"></p>
+          <section id="meal-comparison" hidden aria-labelledby="meal-comparison-title">
+            <h4 id="meal-comparison-title">เทียบกับครั้งก่อนที่กดคำนวณ</h4>
+            <p id="meal-changes"></p>
+            <ul id="meal-organ-changes"></ul>
+          </section>
           <ul id="meal-impacts" aria-label="ผลที่อาจเกิดขึ้นเมื่อกินแบบนี้ต่อเนื่อง"></ul>
           <div id="meal-impact-note"></div>
           <details id="meal-choices"><summary>ดูผลแยกตามสารอาหาร</summary>
@@ -314,6 +319,7 @@
         </figure>
         <div class="habit-copy">
           <p id="habit-stage-summary" role="status"></p>
+          <div id="daily-nutrient-times"></div>
           <p id="daily-reference" class="impact-muted" hidden></p>
           <dl id="habit-organ-details" class="factor-examples"></dl>
           <p id="habit-body-sources" class="impact-muted habit-source"></p>

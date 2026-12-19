@@ -267,6 +267,13 @@ a { color: inherit; }
 #meal-impacts li[data-tone="incomplete"] { border-color: #567085; background: #eff4f7; }
 #meal-impacts h4, #meal-impacts p { margin: 0; }
 #meal-impacts small { display: block; color: var(--muted); margin: 3px 0 6px; }
+#meal-comparison { background: #f4f8f3; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; }
+#meal-comparison h4, #meal-changes { margin: 0 0 4px; }
+#meal-organ-changes { display: grid; gap: 6px 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); margin: 0; padding: 0; list-style: none; }
+#meal-organ-changes li { font-size: .86rem; border-top: 1px solid var(--line); padding-top: 6px; }
+#meal-organ-changes strong, .meal-time-effects strong { display: block; }
+.meal-time-effects { display: grid; gap: 6px; margin-top: 5px; }
+.meal-time-effects p { margin: 0; }
 #meal-impact-note p { margin: 5px 0 9px; font-size: .88rem; }
 #meal-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 6px; }
 .daily-finding { display: grid; align-content: center; gap: 2px; min-height: 52px; padding: 7px 10px; text-align: start; background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; font: inherit; cursor: pointer; }
