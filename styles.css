@@ -260,7 +260,14 @@ a { color: inherit; }
 .plate-fruit { padding-bottom: 10px; }
 .plate-result { width: 100%; padding: 6px 12px 10px; display: grid; justify-items: center; gap: 4px; text-align: center; color: var(--green); }
 .plate-result span { font-size: .88rem; }
-.plate-result button { min-height: 44px; }
+.plate-result { padding: 12px; gap: 8px; }
+.plate-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, 400px); }
+.plate-options button { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 12px 4px; min-width: 0; border: 2px solid #bccdc3; border-radius: 12px; color: var(--ink); background: #fff; font: inherit; cursor: pointer; }
+.plate-options button[aria-pressed="true"] { border-color: var(--green); background: #e8f4e9; }
+.plate-options button[aria-pressed="true"]::after { content: "✓"; position: absolute; right: 6px; top: 4px; color: var(--green); font-weight: bold; }
+.plate-options b { font-size: .9rem; }
+.plate-result small { max-width: 400px; color: var(--muted); }
+#plate-route-title { margin-top: 4px; }
 .habit-lesson .habit-source { margin-top: 8px; font-size: .8rem; }
 #habit-body-sources { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 @media (max-width: 700px) {

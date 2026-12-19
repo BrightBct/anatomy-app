@@ -146,7 +146,7 @@ issueResize.observe(habitLabels);
 
 const plateProtein = document.querySelector("#plate-protein");
 const plateResult = document.querySelector("#plate-result");
-const plateSwap = document.querySelector("#plate-swap");
+const plateChoices = [...document.querySelectorAll("[data-plate-choice]")];
 const plateRouteTitle = document.querySelector("#plate-route-title");
 const plateFoods = { fish: "ปลาย่าง", tofu: "เต้าหู้" };
 
@@ -154,7 +154,7 @@ function showPlateProtein(food) {
   const habit = healthyHabits.food;
   const protein = habit.stages.find(stage => stage.label === "โปรตีน");
   const name = plateFoods[food];
-  const other = food === "fish" ? "tofu" : "fish";
+  for (const choice of plateChoices) choice.setAttribute("aria-pressed", String(choice.dataset.plateChoice === food));
   for (const button of habitSteps.children) {
     button.setAttribute("aria-pressed", String(button.textContent === protein.label));
   }
@@ -169,7 +169,7 @@ function showPlateProtein(food) {
       protein.markers.find(marker => marker.organ === "leg-muscle"),
     ],
     routes: [
-      { points: [riskMarkers.stomach.point, ...swallowedPath.slice(5)], text: "โปรตีนที่ย่อยบางส่วน" },
+      { points: [riskMarkers.stomach.point, ...swallowedPath.slice(5)], text: "โปรตีนจาก" + name },
       { points: [riskMarkers.intestine.point, [186, 335], [173, 303], riskMarkers.liver.point], text: "กรดอะมิโนไปตับ" },
       { points: [riskMarkers.liver.point, [128, 282], [112, 320], [137, 385], riskMarkers.legMuscle.point], text: "กรดอะมิโนไปกล้ามเนื้อ" },
     ],
@@ -179,10 +179,6 @@ function showPlateProtein(food) {
   document.querySelector("#plate-food-name").textContent = name;
   document.querySelector("#plate-instruction").textContent = "แตะ" + name + "บนจานเพื่อตามดูว่าโปรตีนไปไหน";
   plateRouteTitle.textContent = "เส้นทางโปรตีนจาก" + name;
-  document.querySelector("#plate-comparison").textContent = food === "fish"
-    ? "ปลาย่างให้โปรตีนจากสัตว์ ลองสลับเป็นเต้าหู้เพื่อเปรียบเทียบเส้นทาง"
-    : "เต้าหู้ให้โปรตีนจากถั่วเหลือง ร่างกายย่อยและลำเลียงกรดอะมิโนตามเส้นทางเดียวกับปลาย่าง";
-  plateSwap.textContent = "เปลี่ยนเป็น" + plateFoods[other];
   plateResult.hidden = false;
 }
 
@@ -191,13 +187,11 @@ plateProtein.addEventListener("click", () => {
   plateRouteTitle.focus({ preventScroll: true });
   plateResult.closest("figure").scrollIntoView({ block: "nearest" });
 });
-plateSwap.addEventListener("click", () => {
-  showPlateProtein(plateProtein.dataset.food === "fish" ? "tofu" : "fish");
-  plateSwap.focus({ preventScroll: true });
-});
+for (const choice of plateChoices) {
+  choice.addEventListener("click", () => showPlateProtein(choice.dataset.plateChoice));
+}
 
 function renderHabitStage(habit, stage) {
-  plateResult.hidden = true;
   habitFoodExamples.hidden = !stage.foods;
   habitFoodExamples.querySelector("span").textContent = stage.foods ?? "";
   habitSummary.textContent = stage.summary;
@@ -231,6 +225,11 @@ function showHealthyHabit(id) {
     button.setAttribute("aria-controls", "habit-anatomy habit-organ-details");
     button.setAttribute("aria-pressed", String(index === 0));
     button.addEventListener("click", () => {
+      if (id === "food" && label === "โปรตีน") {
+        showPlateProtein(plateProtein.dataset.food);
+        return;
+      }
+      plateResult.hidden = true;
       for (const step of stepButtons) step.setAttribute("aria-pressed", String(step === button));
       renderHabitStage(habit, habit.stages[index]);
     });
@@ -238,7 +237,11 @@ function showHealthyHabit(id) {
   });
 
   habitSteps.replaceChildren(...stepButtons);
-  renderHabitStage(habit, habit.stages[0]);
+  if (id === "food") showPlateProtein("fish");
+  else {
+    plateResult.hidden = true;
+    renderHabitStage(habit, habit.stages[0]);
+  }
 }
 
 for (const button of habitButtons) {
