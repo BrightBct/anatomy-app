@@ -144,7 +144,60 @@ const habitLabels = document.querySelector("#habit-labels");
 const habitDiagramContext = anatomyContext(document.querySelector("#habit-anatomy"));
 issueResize.observe(habitLabels);
 
+const plateProtein = document.querySelector("#plate-protein");
+const plateResult = document.querySelector("#plate-result");
+const plateSwap = document.querySelector("#plate-swap");
+const plateRouteTitle = document.querySelector("#plate-route-title");
+const plateFoods = { fish: "ปลาย่าง", tofu: "เต้าหู้" };
+
+function showPlateProtein(food) {
+  const habit = healthyHabits.food;
+  const protein = habit.stages.find(stage => stage.label === "โปรตีน");
+  const name = plateFoods[food];
+  const other = food === "fish" ? "tofu" : "fish";
+  for (const button of habitSteps.children) {
+    button.setAttribute("aria-pressed", String(button.textContent === protein.label));
+  }
+  renderHabitStage(habit, {
+    label: "โปรตีนจาก" + name,
+    foods: protein.foods,
+    summary: "โปรตีนจาก" + name + "เริ่มย่อยในกระเพาะอาหาร เมื่อย่อยต่อในลำไส้เล็ก กรดอะมิโนจะถูกดูดซึมเข้าสู่เลือด ผ่านตับ แล้วส่งไปให้เซลล์ต่าง ๆ รวมถึงกล้ามเนื้อ",
+    markers: [
+      { ...riskMarkers.stomach, detail: "กรดและเอนไซม์ในกระเพาะช่วยให้โปรตีนจาก" + name + "แตกเป็นสายสั้น ๆ" },
+      { ...riskMarkers.intestine, detail: "เอนไซม์ย่อยโปรตีนต่อจนได้กรดอะมิโน ซึ่งผ่านผนังลำไส้เล็กเข้าสู่เลือด" },
+      { ...riskMarkers.liver, detail: "เลือดจากลำไส้พากรดอะมิโนมาที่ตับ ตับใช้บางส่วน ส่วนที่เหลือไหลเวียนไปยังเนื้อเยื่อต่าง ๆ" },
+      protein.markers.find(marker => marker.organ === "leg-muscle"),
+    ],
+    routes: [
+      { points: [riskMarkers.stomach.point, ...swallowedPath.slice(5)], text: "โปรตีนที่ย่อยบางส่วน" },
+      { points: [riskMarkers.intestine.point, [186, 335], [173, 303], riskMarkers.liver.point], text: "กรดอะมิโนไปตับ" },
+      { points: [riskMarkers.liver.point, [128, 282], [112, 320], [137, 385], riskMarkers.legMuscle.point], text: "กรดอะมิโนไปกล้ามเนื้อ" },
+    ],
+    sources: [digestionSource, protein.source],
+  });
+  plateProtein.dataset.food = food;
+  document.querySelector("#plate-food-name").textContent = name;
+  document.querySelector("#plate-instruction").textContent = "แตะ" + name + "บนจานเพื่อตามดูว่าโปรตีนไปไหน";
+  plateRouteTitle.textContent = "เส้นทางโปรตีนจาก" + name;
+  document.querySelector("#plate-comparison").textContent = food === "fish"
+    ? "ปลาย่างให้โปรตีนจากสัตว์ ลองสลับเป็นเต้าหู้เพื่อเปรียบเทียบเส้นทาง"
+    : "เต้าหู้ให้โปรตีนจากถั่วเหลือง ร่างกายย่อยและลำเลียงกรดอะมิโนตามเส้นทางเดียวกับปลาย่าง";
+  plateSwap.textContent = "เปลี่ยนเป็น" + plateFoods[other];
+  plateResult.hidden = false;
+}
+
+plateProtein.addEventListener("click", () => {
+  showPlateProtein(plateProtein.dataset.food);
+  plateRouteTitle.focus({ preventScroll: true });
+  plateResult.closest("figure").scrollIntoView({ block: "nearest" });
+});
+plateSwap.addEventListener("click", () => {
+  showPlateProtein(plateProtein.dataset.food === "fish" ? "tofu" : "fish");
+  plateSwap.focus({ preventScroll: true });
+});
+
 function renderHabitStage(habit, stage) {
+  plateResult.hidden = true;
   habitFoodExamples.hidden = !stage.foods;
   habitFoodExamples.querySelector("span").textContent = stage.foods ?? "";
   habitSummary.textContent = stage.summary;
@@ -163,6 +216,9 @@ function renderHabitStage(habit, stage) {
 
 function showHealthyHabit(id) {
   const habit = healthyHabits[id];
+  plateProtein.dataset.food = "fish";
+  document.querySelector("#plate-food-name").textContent = plateFoods.fish;
+  document.querySelector("#plate-instruction").textContent = "แตะปลาย่างบนจานเพื่อตามดูว่าโปรตีนไปไหน";
   habitAction.textContent = habit.title;
   setIssueTone(habitLesson, habit);
   for (const button of habitButtons) button.setAttribute("aria-pressed", String(button.dataset.habit === id));
