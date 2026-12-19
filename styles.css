@@ -1066,3 +1066,45 @@ a { color: inherit; }
   .diagram[data-zoomed] .route-destinations .route-label { font-size: calc(var(--route-label-size, .72rem) * var(--label-zoom, 1)); }
   .diagram[data-part-closeup] { --route-label-size: .79rem; --organ-label-size: .78rem; }
 }
+
+#meal-mobile-nav { display: none; }
+@media (max-width: 700px) {
+  #habit-lesson[data-habit-view="food"] {
+    grid-template-areas: "navigation" "controls" "findings" "diagram" "details";
+    grid-template-rows: auto;
+    gap: 0;
+  }
+  #habit-lesson[data-habit-view="food"] #meal-mobile-nav {
+    display: grid;
+    grid-area: navigation;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 5px;
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #f4f8f3;
+  }
+  #meal-mobile-nav button { min-height: 44px; border: 0; border-radius: 6px; background: transparent; color: var(--green); font-size: .92rem; font-weight: 700; }
+  #meal-mobile-nav button[aria-pressed="true"] { background: var(--green); color: white; }
+  #meal-mobile-nav button:disabled { color: #647268; opacity: .65; }
+  #habit-lesson[data-habit-view="food"]:not([data-meal-view="inputs"]) .habit-controls,
+  #habit-lesson[data-habit-view="food"]:not([data-meal-view="results"]) #meal-results,
+  #habit-lesson[data-habit-view="food"]:not([data-meal-view="body"]) :is(.habit-figure, .habit-copy) { display: none; }
+  #meal-results { padding-top: 0; border: 0; }
+  #meal-fields .meal-nutrient { grid-row: auto; grid-template-columns: minmax(0, 1fr) minmax(70px, 26%); grid-template-rows: auto auto; align-items: center; column-gap: 10px; row-gap: 0; padding-block: 5px; border-bottom: 1px solid var(--line); }
+  #meal-fields .meal-nutrient:last-child { border: none; }
+  #meal-form .daily-intake-fields #meal-fields { grid-template-columns: 1fr; gap: 0; }
+  #meal-fields .meal-nutrient input { grid-row: 1 / 3; grid-column: 2; text-align: center; }
+  #meal-fields .meal-nutrient small { grid-column: 1; align-self: start; }
+  #meal-form input, #meal-form select { min-height: 44px; font-size: 16px; }
+  #meal-form .daily-actions { position: sticky; bottom: 0; z-index: 2; background: white; padding: 6px 0 max(6px, env(safe-area-inset-bottom)); gap: 2px; }
+  #meal-message:empty { display: none; }
+  #habit-lesson[data-meal-view="body"] .habit-copy { margin-top: 10px; }
+  #meal-choices summary, #daily-method summary { padding-block: 10px; min-height: 44px; }
+  #habit-labels .route-destinations .route-label { padding: 5px 7px; min-height: 30px; font-size: .8rem; }
+  #habit-lesson :is(input, select, #habit-organ-details, [data-issue-detail]) { scroll-margin-block: 65px 85px; }
+}

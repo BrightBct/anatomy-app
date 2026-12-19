@@ -537,12 +537,33 @@ dailyFigure.querySelector(".issue-diagram").addEventListener("click", event => {
   marker?.onSelect();
 });
 
+const phoneMealLayout = window.matchMedia("(max-width: 700px)");
+const mealMobileNav = document.querySelector("#meal-mobile-nav");
+
+function showMealView(view, jump = false) {
+  habitLesson.dataset.mealView = view;
+  for (const button of mealMobileNav.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.mealView === view));
+    button.disabled = button.dataset.mealView !== "inputs" && !patternResults.length;
+  }
+  if (jump && phoneMealLayout.matches) {
+    const active = mealMobileNav.querySelector('[aria-pressed="true"]');
+    active.focus({ preventScroll: true });
+    habitLesson.scrollIntoView({ block: "start" });
+  }
+}
+
+for (const button of mealMobileNav.querySelectorAll("button")) {
+  button.addEventListener("click", () => showMealView(button.dataset.mealView, true));
+}
+
 function renderPattern() {
   const ready = patternResults.length > 0;
   mealResults.hidden = dailyFigure.hidden = dailyCopy.hidden = !ready;
   const group = document.querySelector("#meal-breakdown");
   group.replaceChildren();
   overviewMarkers = [];
+  showMealView(ready ? habitLesson.dataset.mealView : "inputs");
   if (!ready) return;
   renderMealImpacts();
   const buttons = patternResults.map((row, index) => {
@@ -556,14 +577,20 @@ function renderPattern() {
     const status = document.createElement("span");
     status.textContent = row.status;
     button.append(title, status);
-    button.addEventListener("click", () => select(index));
+    button.addEventListener("click", () => {
+      select(index);
+      if (phoneMealLayout.matches) showMealView("body", true);
+    });
     return button;
   });
   const overview = document.createElement("button");
   overview.type = "button";
   overview.className = "daily-finding";
   overview.textContent = "ภาพรวมทุกอวัยวะ";
-  overview.addEventListener("click", () => select(null));
+  overview.addEventListener("click", () => {
+    select(null);
+    if (phoneMealLayout.matches) showMealView("body", true);
+  });
   function select(index) {
     activePattern = index;
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
@@ -602,8 +629,10 @@ mealForm.addEventListener("submit", event => {
   document.querySelector("#meal-choices").open = false;
   renderPattern();
   mealMessage.textContent = patternResults.length ? "" : "กรอกปริมาณสารอาหารอย่างน้อยหนึ่งช่อง";
-  if (patternResults.length) document.querySelector("#meal-result-title").focus();
-  else mealInputs[0].focus();
+  if (patternResults.length) {
+    showMealView("results", true);
+    if (!phoneMealLayout.matches) document.querySelector("#meal-result-title").focus();
+  } else mealInputs[0].focus();
 });
 
 function renderHabitStage(habit, stage) {

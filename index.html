@@ -8,11 +8,11 @@
   <title>สำรวจร่างกายมนุษย์</title>
   <script src="./nutrition-reference.js?v=c06aaa5443" defer></script>
   <script src="./food-effects.js?v=a9ed18c7b1" defer></script>
-  <link rel="stylesheet" href="./styles.css?v=2da4f149ff">
+  <link rel="stylesheet" href="./styles.css?v=1e2c1d3de8">
   <script src="./anatomy-art.js?v=159c8f5bb6" defer></script>
   <script src="./app.js?v=6d718e01f9" defer></script>
   <script src="./issues.js?v=d1c9e3d3ef" defer></script>
-  <script src="./healthy-habits.js?v=194faac61b" defer></script>
+  <script src="./healthy-habits.js?v=7f26fffd46" defer></script>
   <script src="./lessons.js?v=ba3ae536b8" defer></script>
   <script src="./journey.js?v=9b5351b760" defer></script>
   <script src="./weight-pathways.js?v=6e674c87e3" defer></script>
@@ -265,7 +265,12 @@
         <button type="button" data-habit="movement" aria-controls="habit-lesson" aria-pressed="false">การออกกำลังกาย</button>
         <button type="button" data-habit="sleep" aria-controls="habit-lesson" aria-pressed="false">การนอน</button>
       </div>
-      <section id="habit-lesson" class="impact-card habit-lesson" aria-labelledby="habit-action">
+      <section id="habit-lesson" class="impact-card habit-lesson" data-meal-view="inputs" aria-labelledby="habit-action">
+        <div id="meal-mobile-nav" role="group" aria-label="เลือกส่วนของการคำนวณสารอาหาร">
+          <button type="button" data-meal-view="inputs" aria-controls="meal-form" aria-pressed="true">ปรับข้อมูล</button>
+          <button type="button" data-meal-view="results" aria-controls="meal-results" aria-pressed="false">ผลคำนวณ</button>
+          <button type="button" data-meal-view="body" aria-controls="habit-anatomy habit-organ-details" aria-pressed="false">แผนภาพ</button>
+        </div>
         <div class="habit-controls">
           <h3 id="habit-action"></h3>
           <div id="meal-calculator" hidden>
