@@ -261,6 +261,13 @@ a { color: inherit; }
 #meal-form .play-button { background: var(--green); color: white; }
 #meal-results { grid-area: findings; min-width: 0; padding-top: 18px; border-top: 1px solid var(--line); }
 #meal-results #daily-profile { font-size: .88rem; }
+#meal-impacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; padding: 0; margin: 10px 0; list-style: none; }
+#meal-impacts li { padding: 12px; border-inline-start: 4px solid var(--green); background: #f0f6f1; border-radius: 6px; }
+#meal-impacts li[data-tone="review"] { border-color: #964610; background: #fff3e7; }
+#meal-impacts li[data-tone="incomplete"] { border-color: #567085; background: #eff4f7; }
+#meal-impacts h4, #meal-impacts p { margin: 0; }
+#meal-impacts small { display: block; color: var(--muted); margin: 3px 0 6px; }
+#meal-impact-note p { margin: 5px 0 9px; font-size: .88rem; }
 #meal-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 6px; }
 .daily-finding { display: grid; align-content: center; gap: 2px; min-height: 52px; padding: 7px 10px; text-align: start; background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; font: inherit; cursor: pointer; }
 .daily-finding span { color: var(--muted); font-size: .78rem; }

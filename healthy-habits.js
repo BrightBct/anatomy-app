@@ -200,14 +200,15 @@ function assessPattern(stage, amount, profile, macroEnergy) {
   const result = (status, reference, effect, attention = false, organ) =>
     ({ stage, organ, status, reference: quantity + " · " + reference, effect, attention });
   if (stage.key === "sodium") {
-    if (amount < 1500) return result("ต่ำกว่าค่าอ้างอิง", "AI 1,500 มก./วัน",
-      "ตรวจว่ารวมโซเดียมจากอาหาร น้ำปลา ซอส และเครื่องปรุงแล้ว การประเมินสมดุลโซเดียมต้องพิจารณาการสูญเสียทางเหงื่อและปัจจัยอื่นด้วย");
+    if (amount < 1500) return { needsContext: true, ...result("ต่ำกว่าค่าอ้างอิง", "AI 1,500 มก./วัน",
+      "ตรวจว่ารวมโซเดียมจากอาหาร น้ำปลา ซอส และเครื่องปรุงแล้ว การประเมินสมดุลโซเดียมต้องพิจารณาการสูญเสียทางเหงื่อและปัจจัยอื่นด้วย") };
     const high = amount >= 2000;
     return result(high ? "ถึงหรือเกินเกณฑ์จำกัด" : "ต่ำกว่าเกณฑ์จำกัด", "WHO แนะนำต่ำกว่า 2,000 มก./วัน",
       high ? "ถ้ากินโซเดียมสูงเป็นประจำ ความดันเลือดอาจสูงขึ้น ทำให้หัวใจและหลอดเลือดรับภาระมากขึ้น" : "การจำกัดโซเดียมช่วยลดความเสี่ยงความดันเลือดสูง", high);
   }
   if (stage.key === "fat") {
-    if (!(macroEnergy > 0)) return result("ยังเทียบสัดส่วนไม่ได้", "ต้องทราบพลังงานจากอาหารหลักทั้งสามชนิด", stage.summary);
+    if (!(macroEnergy > 0)) return { needsContext: true, ...result("ยังเทียบสัดส่วนไม่ได้", "ต้องทราบพลังงานจากอาหารหลักทั้งสามชนิด",
+      "ต้องมีปริมาณคาร์โบไฮเดรต โปรตีน และไขมันครบ และมีพลังงานรวมมากกว่าศูนย์ จึงจะเทียบสัดส่วนไขมันได้") };
     const share = amount * 9 / macroEnergy * 100;
     const reference = "ประมาณ " + mealFormat.format(share) + "% ของพลังงาน · ช่วงอ้างอิง 20–35%";
     if (share < 20) return result("ต่ำกว่าช่วงอ้างอิง", reference, stage.low, true);
@@ -333,13 +334,59 @@ function readPattern() {
     " อายุ " + profile.age + " ปี น้ำหนัก " + profile.weight + " กก.";
 }
 
+function patternMarkers(row) {
+  // Blood transports nutrients to their destinations. Sodium also affects the vessels themselves.
+  return row.organ ? [row.organ] : row.stage.markers.filter(marker => marker.name !== riskMarkers.blood.name);
+}
+
+function renderMealImpacts() {
+  const cards = document.querySelector("#meal-impacts");
+  const allWithin = patternResults.every(row => !row.attention && !row.needsContext);
+  const supported = [];
+  cards.replaceChildren();
+  for (const row of patternResults) {
+    if (!allWithin && !row.attention && !row.needsContext) {
+      supported.push(row.stage.label + " (" + row.status + ")");
+      continue;
+    }
+    const card = document.createElement("li");
+    card.dataset.tone = row.attention ? "review" : row.needsContext ? "incomplete" : "within";
+    const title = document.createElement("h4");
+    title.textContent = row.stage.label + " · " + row.status;
+    const amounts = document.createElement("small");
+    amounts.textContent = "ที่กรอก " + row.reference;
+    const effect = document.createElement("p");
+    if (row.attention) {
+      const organ = document.createElement("strong");
+      organ.textContent = patternMarkers(row).map(marker => marker.name).join("และ") + " — ";
+      effect.append(organ);
+    }
+    effect.append(row.effect);
+    card.append(title, amounts, effect);
+    cards.append(card);
+  }
+  const note = document.querySelector("#meal-impact-note");
+  const missing = healthyHabits.food.stages.filter(stage => !patternResults.some(row => row.stage === stage));
+  note.replaceChildren();
+  if (allWithin || supported.length) {
+    const line = document.createElement("p");
+    line.textContent = allWithin ? "จากรายการที่ประเมินได้ ยังไม่พบปริมาณที่ต้องเฝ้าระวังตามเกณฑ์นี้"
+      : "รายการที่เข้าเกณฑ์ที่ใช้เปรียบเทียบ · " + supported.join(" • ");
+    note.append(line);
+  }
+  if (missing.length) {
+    const line = document.createElement("p");
+    line.textContent = "ยังไม่ได้ประเมิน เพราะเว้นช่องว่าง · " + missing.map(stage => stage.label).join(" • ");
+    note.append(line);
+  }
+
+}
+
 function renderPatternOverview() {
   const groups = new Map();
   const findings = patternResults.filter(row => row.attention);
   for (const row of findings) {
-    // Blood transports nutrients to these destinations. Sodium directly involves both vessels and heart.
-    const markers = row.organ ? [row.organ] : row.stage.markers.filter(marker => marker.name !== riskMarkers.blood.name);
-    for (const marker of markers) {
+    for (const marker of patternMarkers(row)) {
       if (!groups.has(marker.organ)) groups.set(marker.organ, { marker, rows: [] });
       groups.get(marker.organ).rows.push(row);
     }
@@ -369,7 +416,7 @@ function renderPatternOverview() {
   }
   overviewMarkers = [...groups.values()].map(group => ({ ...group.marker, onSelect: () => explain(group) }));
   habitDiagramContext.canvas.setAttribute("aria-label", "ภาพรวมอวัยวะที่เกี่ยวข้อง " + overviewMarkers.map(marker => marker.name).join(" "));
-  renderIssueDiagram(habitDiagramContext, habitLabels, overviewMarkers, [], healthyHabits.food.color, habitDetails);
+  renderIssueDiagram(habitDiagramContext, habitLabels, overviewMarkers, [], "#964610", habitDetails);
   for (const label of habitLabels.querySelectorAll(".route-destinations button")) label.setAttribute("aria-pressed", "false");
 }
 
@@ -394,6 +441,7 @@ function renderPattern() {
   group.replaceChildren();
   overviewMarkers = [];
   if (!ready) return;
+  renderMealImpacts();
   const buttons = patternResults.map((row, index) => {
     const button = document.createElement("button");
     button.type = "button";
